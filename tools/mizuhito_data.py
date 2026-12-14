@@ -18,4 +18,4 @@ script+='window.CHARACTERS='+json.dumps({'mizuhito':char},ensure_ascii=False,sep
 script+='window.ASSETS='+json.dumps(assets,ensure_ascii=False,separators=(',',':'))+';\n'
 script+="window.PLAYER={displayName:'',names:{},realName:'',route:'野宫瑞人 · 陪伴',quiz:[],notes:[]};\n"
 script+='window.CORPUS='+json.dumps({'mizuhito':[v['text'] for v in voices]},ensure_ascii=False,separators=(',',':'))+';\nwindow.PERSONA_PRESETS=[];\n'
-(R/'EmptyBox/Resources/Web/data/mizuhito-game.js').write_text(script,encoding='utf8')
+out=R/'EmptyBox/Resources/Web/data/mizuhito-game.js';out.parent.mkdir(parents=True,exist_ok=True);out.write_text(script,encoding='utf8')
