@@ -37,11 +37,12 @@ final class ProactiveService {
         query[kSecMatchLimit as String] = kSecMatchLimitOne
         var result: CFTypeRef?
         guard SecItemCopyMatching(query as CFDictionary, &result) == errSecSuccess, let data = result as? Data else { return "" }
-        return String(data: data, encoding: .utf8) ?? ""
+        return String(decoding: data, as: UTF8.self)
     }
 
     func sync(_ raw: String) {
-        guard let data = raw.data(using: .utf8), var context = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] else { return }
+        let data = Data(raw.utf8)
+        guard var context = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] else { return }
         let key = context.removeValue(forKey: "key") as? String ?? ""
         saveKey(key)
         defaults.set(context, forKey: "emptybox.context")
@@ -65,7 +66,7 @@ final class ProactiveService {
         let endpoint=config["endpoint"] as? String ?? ""
         let base=endpoint.hasSuffix("/chat/completions") ? String(endpoint.dropLast(17)) : endpoint
         let context:[String:Any]=["key":config["apiKey"] as? String ?? "","base":base,"model":config["model"] as? String ?? "deepseek-chat","persona":config["system"] as? String ?? "","user":"你","lastChat":Date().timeIntervalSince1970*1000,"character":config["character"] as? String ?? "mizuhito","companion":true]
-        if let data=try? JSONSerialization.data(withJSONObject:context),let raw=String(data:data,encoding:.utf8){sync(raw)}
+        if let data=try? JSONSerialization.data(withJSONObject:context){sync(String(decoding:data,as:UTF8.self))}
         setEnabled(enabled)
     }
 
@@ -126,12 +127,13 @@ final class ProactiveService {
         let user = "距离上次说话约 \(Int((Date().timeIntervalSince1970 * 1000 - lastChat) / 60000)) 分钟。\n你们最近聊过：\(recent)\n其他角色最近对话：\(others)\n你最近主动发给她的：\(history.joined(separator: "\n"))\n如果不想打扰她，只输出：SKIP；如果想找她，就写要发的那句话。"
         var payload: [String: Any] = ["model": context["model"] as? String ?? "deepseek-flash", "messages": [["role": "system", "content": system], ["role": "user", "content": user]], "temperature": 1.0, "max_tokens": 120, "stream": false]
         if base.contains("deepseek.com") { payload["thinking"] = ["type": "disabled"] }
-        guard let bytes = try? JSONSerialization.data(withJSONObject: payload), let body = String(data: bytes, encoding: .utf8) else { completion(false); return nil }
+         guard let bytes = try? JSONSerialization.data(withJSONObject: payload) else { completion(false); return nil }
+         let body = String(decoding: bytes, as: UTF8.self)
         guard let endpoint=ModelEndpoint.url(base) else{completion(false);return nil}
         return HTTPClient.post(url: endpoint, headers: ["Content-Type": "application/json", "Authorization": "Bearer " + key], body: body) { result in
             guard case .success(let response) = result, let status = response["status"] as? Int, (200...299).contains(status),
-                  let text = response["text"] as? String, let data = text.data(using: .utf8),
-                  let json = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any],
+                  let text = response["text"] as? String,
+                  let json = (try? JSONSerialization.jsonObject(with: Data(text.utf8))) as? [String: Any],
                   let choices = json["choices"] as? [[String: Any]], let message = choices.first?["message"] as? [String: Any],
                   let raw = message["content"] as? String else { completion(false); return }
             let line = raw.trimmingCharacters(in: .whitespacesAndNewlines).trimmingCharacters(in: CharacterSet(charactersIn: "\"'“”"))

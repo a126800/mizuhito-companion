@@ -7,7 +7,7 @@ xcrun simctl list devices available --json > build/logs/simulators.json
 DEVICE=$(python3 - <<'PY'
 import json
 items=json.load(open('build/logs/simulators.json'))['devices']
-devices=[d for runtime,ds in sorted(items.items(),reverse=True) if 'iOS' in runtime and tuple(map(int,runtime.split('iOS-')[-1].split('-'))) >= (26,6) for d in ds if 'iPhone' in d['name'] and d['isAvailable']]
+devices=[d for runtime,ds in sorted(items.items(),reverse=True) if 'iOS' in runtime and tuple(map(int,runtime.split('iOS-')[-1].split('-'))) >= (16,6) for d in ds if 'iPhone' in d['name'] and d['isAvailable']]
 if not devices: raise SystemExit('No available iPhone simulator')
 print(next((d for d in devices if d['name']=='iPhone 11'),devices[0])['udid'])
 PY

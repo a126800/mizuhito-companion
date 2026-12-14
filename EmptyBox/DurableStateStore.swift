@@ -18,7 +18,8 @@ final class DurableStateStore {
     private func checksum(_ value:String)->String { SHA256.hash(data:Data(value.utf8)).map{String(format:"%02x",$0)}.joined() }
     private func failure(_ message:String)->NSError { NSError(domain:"EmptyBoxState",code:1,userInfo:[NSLocalizedDescriptionKey:message]) }
     private func validate(_ value:String)throws {
-        guard let data=value.data(using:.utf8),(try JSONSerialization.jsonObject(with:data)) is [String:Any] else { throw failure("存档格式损坏，原文件已保留，未覆盖。") }
+        let data=Data(value.utf8)
+        guard (try JSONSerialization.jsonObject(with:data)) is [String:Any] else { throw failure("存档格式损坏，原文件已保留，未覆盖。") }
     }
     private func decode(_ url:URL)throws->Record {
         let record=try JSONDecoder().decode(Record.self,from:Data(contentsOf:url))

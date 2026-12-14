@@ -12,7 +12,7 @@ enum HTTPClient {
             guard let http=response as? HTTPURLResponse else{completion(.failure(NSError(domain:"EmptyBox.HTTP",code:2,userInfo:[NSLocalizedDescriptionKey:"没有 HTTP 响应"])));return}
             let bytes=data ?? Data();var values:[String:String]=[:]
             for(key,value)in http.allHeaderFields{values[String(describing:key)]=String(describing:value)}
-            completion(.success(["status":http.statusCode,"headers":values,"bodyBase64":bytes.base64EncodedString(),"text":String(data:bytes,encoding:.utf8) ?? ""]))
+            completion(.success(["status":http.statusCode,"headers":values,"bodyBase64":bytes.base64EncodedString(),"text":String(decoding:bytes,as:UTF8.self)]))
         };task.resume();return task
     }
     static func post(url: String, headers: [String: String], body: String, completion: @escaping (Result<[String: Any], Error>) -> Void) -> URLSessionDataTask? {
@@ -22,7 +22,7 @@ enum HTTPClient {
         }
         var request = URLRequest(url: target, timeoutInterval: 180)
         request.httpMethod = "POST"
-        request.httpBody = body.data(using: .utf8)
+        request.httpBody = Data(body.utf8)
         request.setValue("application/json", forHTTPHeaderField: "Accept")
         for (key, value) in headers { request.setValue(value, forHTTPHeaderField: key) }
         let task = URLSession.shared.dataTask(with: request) { data, response, error in
@@ -32,7 +32,7 @@ enum HTTPClient {
                 return
             }
             let bytes = data ?? Data()
-            completion(.success(["status": response.statusCode, "text": String(data: bytes, encoding: .utf8) ?? ""]))
+            completion(.success(["status": response.statusCode, "text": String(decoding: bytes, as: UTF8.self)]))
         }
         task.resume()
         return task

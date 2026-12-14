@@ -30,9 +30,9 @@
 只播放当前游戏原始日语录音。AI 新生成且没有对应原声的句子保留文字，不使用合成音。原音乐面板提供配乐与原声播放、暂停、继续、停止；BGM 由独立单一原生播放器管理。
 
 ## 兼容与安装
-最低系统设置为 iOS 26.5.2，实际构建结果、验证范围和未执行项见 docs/BUILD-STATUS.md。TrollStore 官方支持范围不包含 iOS 26.5.2，不能宣称该系统可用 TrollStore 安装。
+最低系统设为 iOS 16.6；依据用户提供的 iOS 16.6 崩溃报告移除了启动期 Foundation 缺失符号并降低最低系统。见 docs/BUILD-STATUS.md。
 
 IPA 采用 ad-hoc 签名结构，无需开发者账号或 provisioning profile；检查 Mach-O 的签名结构不代表真机安装通过。
 
 ## 输出
-macOS 构建输出 dist/Mizuhito-2.2.2-build30-iOS26.5.2.ipa、SHA256SUMS.txt、ipa-verification.json。私有 Actions 实际结果才代表本次构建是否完成。
+macOS 构建输出 dist/Mizuhito-2.2.2-build31-iOS16.6.ipa、SHA256SUMS.txt、ipa-verification.json。私有 Actions 实际结果才代表本次构建是否完成。

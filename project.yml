@@ -2,12 +2,12 @@ name: EmptyBox
 options:
   bundleIdPrefix: com.lily
   deploymentTarget:
-    iOS: '26.5.2'
+    iOS: '16.6'
   xcodeVersion: '26.6'
 settings:
   base:
     SWIFT_VERSION: '5.0'
-    IPHONEOS_DEPLOYMENT_TARGET: '26.5.2'
+    IPHONEOS_DEPLOYMENT_TARGET: '16.6'
     TARGETED_DEVICE_FAMILY: '1'
     ENABLE_USER_SCRIPT_SANDBOXING: NO
     CODE_SIGNING_ALLOWED: NO
@@ -39,7 +39,7 @@ targets:
         GENERATE_INFOPLIST_FILE: NO
         PRODUCT_NAME: EmptyBox
         MARKETING_VERSION: '2.2.2'
-        CURRENT_PROJECT_VERSION: '30'
+        CURRENT_PROJECT_VERSION: '31'
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
     scheme:
       testTargets: [EmptyBoxTests, EmptyBoxUITests]

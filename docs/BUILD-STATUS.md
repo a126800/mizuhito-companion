@@ -10,16 +10,17 @@
 - 旧聊天和记忆完整封存于导出存档的 `legacyArchive.data`；瑞人活动数据使用独立 `mizuhito` 键，不会将旧聊天改名迁入。
 - 私有 Actions run `49404144358`（UI 整理后）：资源注入 370 项、源码检查通过；浏览器 10 项全部通过，覆盖单人入口、存档迁移隔离、4 套服装/6 个场景、MiniMax 请求配置、原始配音控制、BGM 控制与无运行时错误。
 - 原生 XCTest/UI 测试已尝试，但 runner 返回 `No available iPhone simulator`，没有测试用例在模拟器运行；该步骤失败后 workflow 继续完成 IPA 构建。
-- IPA 构建通过：Xcode 26.6、iOS SDK 26.5.0、ARM64、最低系统 26.5.2；签名结构与 IPA 内 370 个私有资源的完整性校验通过。SHA-256：`74b938630a1ae4b3a1ccb20a28ed31ff18232b037e15ca4cd6284cd93de6afb3`，大小 116,535,239 bytes。真机安装未测试。
-- IPA 和 SHA256SUMS 已放入私有 Release `ipa-9`。Actions artifact 因 GitHub 存储配额满而未上传；私有 Release 已验证可下载。IPA 已下载到 `dist/Mizuhito-2.2.2-build30-iOS26.5.2.ipa` 并在本机复验。
+- 用户提供的 `EmptyBox-2026-12-15-063114.ips` 确认闪退发生在 `dyld` 启动阶段：iOS 16.6 / build 20G75 报 `EXC_CRASH / SIGABRT`、namespace `DYLD`、`Symbol missing`。缺失符号为 `_$sSS10FoundationE4data5using20allowLossyConversionAA4DataVSgSSAAE8EncodingV_SbtF`；报告注明进程是“built for iOS 26.5.2 which is newer than running OS”。这不是 WebView 页面错误。
+- 根因已定位为旧包最低系统设成 iOS 26.5.2，并在启动二进制中引用 iOS 16.6 Foundation 不提供的 `String.data(using:allowLossyConversion:)`。修复：最低系统下调至 iOS 16.6；UTF-8 编码/解码改为 `Data(string.utf8)` / `String(decoding:as:)`；构建号升至 31；IPA 验证器额外拒绝该缺失符号残留。
+- 旧版 build30 / 私有 Release `ipa-9` 与 iOS 16.6 不兼容，请勿再安装。build31 修复版正在重新编译及发布，完成后记录其实际哈希和启动验证情况。
 
 ## 系统与安装支持的区别
 
-构建机器报告 Xcode 26.6；IPA Mach-O 记录 iOS SDK 26.5.0、最低系统 26.5.2。实际编译成功，但 runner 没有可用 iPhone Simulator，且没有真机安装；因此仅验证了可编译产物的最低系统字段，不宣称设备运行范围。
+构建机器使用 Xcode 26.6。修复版目标最低 iOS 16.6，符合用户设备版本；TrollStore 上游支持版本范围包含 iOS 16.6。只有修复版构建检查通过并由用户在设备启动后，才能标记该设备已验证。
 
-TrollStore 上游 README 列出的范围是 iOS 14.0 beta 2–16.6.1、16.7 RC (20H18)、17.0。**不支持将 iOS 26.5.2 宣称为 TrollStore 可安装系统。**
+TrollStore 上游 README 列出的范围包含 iOS 14.0 beta 2–16.6.1。用户的 iOS 16.6 落在该范围内；先前无法启动的直接原因是安装包最低系统要求过高，而非 TrollStore 本身无法覆盖该版本。
 
-全能签官方页面列出 iOS 12+ 设备支持与 IPA 证书签名能力，但这不是对本次 IPA 在 iOS 26.5.2 上安装成功的验证。本 IPA 是 Ad-hoc 签名输出，正常侧载需用有效且适配设备的证书/配置文件重签；没有目标设备实测。
+构建输出仍使用 Ad-hoc 签名结构；TrollStore 设备启动情况需由修复版实测确认。
 
 IPA 以 `codesign --sign -` 生成 ad-hoc 签名结构并通过构建机 `codesign --verify`；离线检查确认 Mach-O `LC_CODE_SIGNATURE` 存在。无需开发者账号或 provisioning profile，不代表目标设备安装兼容性已验证。
 
@@ -29,4 +30,4 @@ IPA 以 `codesign --sign -` 生成 ad-hoc 签名结构并通过构建机 `codesi
 - TrollStore 官方范围：`https://github.com/opa334/TrollStore#readme`
 
 ## 未验证
-模拟器测试（runner 无 iPhone Simulator）、真机安装、iOS 26.5.2 全能签/TrollStore 安装、真实 MiniMax API Key 的响应与听感、后台定时可靠性、291 条配音逐条人工听校。TrollStore 上游范围不包含 iOS 26.5.2。未验证的项目不写为已支持。
+修复版 build31 的最终构建、设备启动、XCTest/UI 测试、真实 MiniMax API Key 的响应与听感、后台定时可靠性、291 条配音逐条人工听校。

@@ -96,7 +96,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         }
         config.userContentController = controller
         if companionRoute != nil {
-            if let seed=seedState,let data=try? JSONSerialization.data(withJSONObject:seed),let json=String(data:data,encoding:.utf8){
+            if let seed=seedState,let data=try? JSONSerialization.data(withJSONObject:seed){let json=String(decoding:data,as:UTF8.self)
                 controller.addUserScript(WKUserScript(source:"window.__legacySeed="+json+";window.__legacySeedSession='"+seedSession+"';",injectionTime:.atDocumentStart,forMainFrameOnly:true))
             }
 
@@ -238,7 +238,8 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
     }
 
     private func javascript(function: String, value: Any) {
-        guard let data = try? JSONSerialization.data(withJSONObject: value, options: [.fragmentsAllowed]), let json = String(data: data, encoding: .utf8) else { return }
+        guard let data = try? JSONSerialization.data(withJSONObject: value, options: [.fragmentsAllowed]) else { return }
+        let json = String(decoding: data, as: UTF8.self)
         DispatchQueue.main.async { self.webView?.evaluateJavaScript("\(function) && \(function)(\(json))", completionHandler: nil) }
     }
     private func reply(_ id: String, result: Any = NSNull(), error: String? = nil) {
@@ -277,7 +278,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
             let map=["mizuhito":"mizuhito"]
             let cid=map[args["character"] as? String ?? "mizuhito"] ?? "mizuhito"
             let payload=[cid,args["text"] as? String ?? ""]
-            guard let bytes=try? JSONSerialization.data(withJSONObject:payload),let json=String(data:bytes,encoding:.utf8) else{reply(id,error:"本地消息格式错误");return}
+            guard let bytes=try? JSONSerialization.data(withJSONObject:payload) else{reply(id,error:"本地消息格式错误");return};let json=String(decoding:bytes,as:UTF8.self)
             parent.webView.evaluateJavaScript("((a)=>Engine.reply(a[0],a[1],{place:'home'}))("+json+")"){value,error in
                 if let error=error{self.reply(id,error:error.localizedDescription)}else{self.reply(id,result:value ?? NSNull())}
             }
@@ -513,7 +514,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
                 guard !companionClosed,frame.isMainFrame,let url=frame.request.url,url.isFileURL,
                       let webRoot=Bundle.main.resourceURL?.appendingPathComponent("Web").standardizedFileURL.path,
                       url.standardizedFileURL.path.hasPrefix(webRoot+"/"),
-                      let bytes=defaultText?.data(using:.utf8),
+                      let bytes=defaultText.map({Data($0.utf8)}),
                       let command=try JSONSerialization.jsonObject(with:bytes) as? [String:Any],command["key"] as? String == "emptybox.daily.v3"
                 else {throw NSError(domain:"EmptyBoxState",code:2,userInfo:[NSLocalizedDescriptionKey:"存档请求不属于当前应用页面。"])}
                 let snapshot:DurableStateStore.Snapshot
@@ -523,7 +524,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
                 answer=["ok":true,"value":snapshot.value as Any? ?? NSNull(),"revision":snapshot.revision,"recovered":snapshot.recovered]
             } catch {answer=["ok":false,"error":error.localizedDescription]}
             let data=try? JSONSerialization.data(withJSONObject:answer)
-            completionHandler(data.flatMap{String(data:$0,encoding:.utf8)});return
+            completionHandler(data.map{String(decoding:$0,as:UTF8.self)});return
         }
         let alert=UIAlertController(title:"空盒子",message:prompt,preferredStyle:.alert)
         alert.addTextField{$0.text=defaultText}

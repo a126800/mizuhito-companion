@@ -2,7 +2,8 @@ import Foundation
 
 enum PersonaExport {
     static func data(from text: String) throws -> Data {
-        guard let raw = text.data(using: .utf8), raw.count <= 350_000,
+        let raw = Data(text.utf8)
+        guard raw.count <= 350_000,
               let json = try JSONSerialization.jsonObject(with: raw) as? [String: Any],
               json["format"] as? String == "emptybox.persona", json["version"] as? Int == 1,
               let persona = json["persona"] as? [String: Any],
