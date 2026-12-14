@@ -1,1 +1,1 @@
-{"name":"emptybox-port-verification","private":true,"version":"1.0.0","scripts":{"test:web":"node web-tests.cjs"},"devDependencies":{"playwright":"1.65.1"}}
+{"name":"mizuhito-verification","private":true,"scripts":{"test":"node mizuhito-tests.cjs"},"devDependencies":{"playwright":"1.66.0"}}

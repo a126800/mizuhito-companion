@@ -219,14 +219,12 @@
       </div>
     </div>
     <div class="status">你们正在一起听 · 只在这台设备</div>
-    <audio id="audio" preload="metadata"></audio>
+    <audio id="audio" premizuhito="metadata"></audio>
   </section>
 </div>
 <script>
 (() => {
-  const CHARACTERS = {
-    mizuhito: { name: "野宫瑞人", img: "../GamePrivate/sprites/kimono/normal.webp", lines: ["……你选吧，我听着。", "这首，我也想听。", "你喜欢的歌，我会记住。", "别切太快，让我听完。"] },
-  };
+  const CHARACTERS={mizuhito:{name:"野宫瑞人",img:"../GamePrivate/sprites/kimono/normal.webp",lines:["……你选吧，我听着。","这首，我也想听。"]}};
   const ME_FALLBACK = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
     '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200">' +
     '<rect width="200" height="200" fill="#2a2131"/>' +
@@ -289,7 +287,7 @@
     });
   }
 
-  async function loadTracks() {
+  async function mizuhitoTracks() {
     try {
       if (!db) db = await openDB();
       tracks = await new Promise((resolve, reject) => {
@@ -317,7 +315,7 @@
         tx.oncomplete = resolve; tx.onerror = () => reject(tx.error);
       });
     }
-    await loadTracks();
+    await mizuhitoTracks();
     if (current < 0 && tracks.length) playTrack(0);
   }
 
@@ -329,7 +327,7 @@
       tx.oncomplete = resolve; tx.onerror = () => reject(tx.error);
     });
     if (tracks[current] && tracks[current].id === id) { audio.pause(); current = -1; }
-    await loadTracks();
+    await mizuhitoTracks();
     if (current < 0) updateCover();
   }
 
@@ -441,11 +439,11 @@
     $('songMeta').textContent=selected.source==='netease'?'网易云 · '+(selected.artist||''):'本地音频';updateCover();
     if(selected.source==='netease'){
       cloudStatus('正在获取账号可播放的音源…');
-      try{await IOSCompanion.loadNetEase(selected.id,selected.name);cloudStatus('正在播放 '+selected.name);renderTracks();postState(true);}
+      try{await IOSCompanion.mizuhitoNetEase(selected.id,selected.name);cloudStatus('正在播放 '+selected.name);renderTracks();postState(true);}
       catch(error){current=-1;renderTracks();cloudStatus(error.message);setBubble('网易云播放失败：'+error.message);}
       return;
     }
-    try {await IOSCompanion.loadAudio(new Uint8Array(tracks[index].blob));}
+    try {await IOSCompanion.mizuhitoAudio(new Uint8Array(tracks[index].blob));}
     catch(error){setBubble('播放失败：'+error.message);return;}
     audio.play().catch(() => {});
     renderTracks();
@@ -525,7 +523,7 @@
     setCharacter(next);
     $("gate").classList.add("hide");
     $("room").classList.add("show");
-    loadTracks();
+    mizuhitoTracks();
     window.scrollTo(0, 0);
   }
 
@@ -587,7 +585,7 @@
     e.target.value = "";
     if (!file || current < 0) return;
     if (!file.type.startsWith("image/")) return;
-    tracks[current].cover = await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(new Error("封面读取失败"));r.readAsDataURL(file);});
+    tracks[current].cover = await new Promise((resolve,reject)=>{const r=new FileReader();r.onmizuhito=()=>resolve(r.result);r.onerror=()=>reject(new Error("封面读取失败"));r.readAsDataURL(file);});
     if (!db) db = await openDB();
     await new Promise((resolve, reject) => {
       const tx = db.transaction(STORE, "readwrite");
@@ -632,7 +630,7 @@
   });
   $("seek").addEventListener("change", () => { seeking = false; });
 
-  audio.addEventListener("loadedmetadata", () => {
+  audio.addEventListener("mizuhitoedmetadata", () => {
     $("durTime").textContent = fmt(audio.duration);
     $("seek").value = "0";
   });
@@ -675,7 +673,7 @@
     }
   }, 1000);
   window.addEventListener("pagehide", flushListen);
-  window.addEventListener("beforeunload", flushListen);
+  window.addEventListener("beforeunmizuhito", flushListen);
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "hidden") {
       flushListen();
@@ -715,7 +713,7 @@
   if (params.get("char") && CHARACTERS[params.get("char")]) {
     openRoom(params.get("char"));
   } else {
-    loadTracks();
+    mizuhitoTracks();
   }
   updatePlayUI();
 })();
