@@ -1,0 +1,45 @@
+name: Private resource iOS build
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.event.repository.private == true
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Require Xcode and private game pack
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sudo xcode-select -s /Applications/Xcode_26.6.app
+          mkdir -p work/private
+          gh release download game-pack-v1 --pattern game-pack.zip --dir work/private
+          unzip -q work/private/game-pack.zip -d work/private/pack
+          python3 tools/inject_resources.py --pack work/private/pack
+          python3 tools/check_mizuhito.py
+      - name: Browser regression
+        run: |
+          npm install --prefix work/browser --no-save playwright@1.66.0
+          work/browser/node_modules/.bin/playwright install chromium
+          PLAYWRIGHT_MODULE=../work/browser/node_modules/playwright node tools/mizuhito-tests.cjs
+      - name: Unit and UI tests
+        run: bash scripts/test-ios.sh
+      - name: Build ad-hoc ARM64 IPA
+        run: bash scripts/build-ipa.sh
+      - name: Keep IPA and evidence private
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mizuhito-private-build
+          path: |
+            dist/
+            build/logs/
+            build/iOS-Tests.xcresult
+          retention-days: 7

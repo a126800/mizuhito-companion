@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleDevelopmentRegion</key><string>zh_CN</string>
+<key>CFBundleDisplayName</key><string>蝶之毒华之锁.伴侣</string>
+<key>CFBundleExecutable</key><string>$(EXECUTABLE_NAME)</string>
+<key>CFBundleIdentifier</key><string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+<key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+<key>CFBundleName</key><string>EmptyBox</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleShortVersionString</key><string>$(MARKETING_VERSION)</string>
+<key>CFBundleVersion</key><string>$(CURRENT_PROJECT_VERSION)</string>
+<key>LSRequiresIPhoneOS</key><true/>
+<key>UILaunchScreen</key><dict/>
+<key>UIRequiredDeviceCapabilities</key><array><string>arm64</string></array>
+<key>UISupportedInterfaceOrientations</key><array><string>UIInterfaceOrientationPortrait</string><string>UIInterfaceOrientationLandscapeLeft</string><string>UIInterfaceOrientationLandscapeRight</string></array>
+<key>UIViewControllerBasedStatusBarAppearance</key><true/>
+<key>NSAppTransportSecurity</key><dict><key>NSAllowsArbitraryLoads</key><true/></dict>
+<key>NSCameraUsageDescription</key><string>仅当你选择拍照添加自定义 CG 时使用相机。</string>
+<key>NSMicrophoneUsageDescription</key><string>仅在你主动开始语音输入或角色通话时录音，完成后发送至你配置的语音识别服务。</string>
+<key>NSPhotoLibraryUsageDescription</key><string>仅用于你主动选择自定义 CG 图片。</string>
+<key>UIBackgroundModes</key><array><string>fetch</string><string>audio</string></array>
+<key>BGTaskSchedulerPermittedIdentifiers</key><array><string>com.lily.emptybox.ios21.refresh</string></array>
+</dict></plist>

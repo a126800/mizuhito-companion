@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#07060b">
+<title>蝶之毒华之锁 · 睡眠陪伴</title>
+<script>
+  // Xiaomi / MIUI built-in browsers often fail on the advanced fullscreen
+  // layout; send them to the simple compatible page automatically.
+  if (/MiuiBrowser|XiaoMi|MiBrowser|MIBrowser/i.test(navigator.userAgent)) {
+    location.replace("sleep-lite.html");
+  }
+</script>
+<style>
+  :root{--accent:#b9a7ff;--text:#f2edf8;--muted:#c8bfd6;--panel:rgba(8,7,13,.58)}
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html,body{height:100%;margin:0;background:#07060b;color:var(--text);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden}
+  button{font:inherit;color:inherit}
+  #room{position:fixed;inset:0;overflow:hidden;background:
+    radial-gradient(800px 500px at 30% 20%,rgba(100,78,140,.35),transparent 65%),
+    linear-gradient(160deg,#11101b,#07060b 60%,#0d0a14)}
+  #room.no-bg #bg{display:none}
+  #bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.9) brightness(.72);transform:scale(1.01)}
+  .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,3,8,.62) 0%,rgba(4,3,8,.12) 30%,rgba(4,3,8,.18) 58%,rgba(4,3,8,.8) 100%)}
+  header{position:absolute;left:0;right:0;top:0;display:flex;align-items:flex-start;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top)) 18px 0;z-index:3}
+  .who small{display:block;font-size:11px;letter-spacing:.18em;color:var(--muted)}
+  .who strong{font-size:22px;font-weight:600;letter-spacing:.08em}
+  .clock{text-align:right}
+  .clock strong{display:block;font-size:38px;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:.03em}
+  .clock small{font-size:11px;color:var(--muted);letter-spacing:.08em}
+  .exit{border:1px solid rgba(255,255,255,.18);background:rgba(8,7,13,.5);border-radius:999px;padding:8px 13px;font-size:12px;margin-left:10px}
+  .timers{position:absolute;left:50%;bottom:calc(72px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:12px;z-index:3;width:min(760px,calc(100vw - 32px))}
+  .timer{flex:1;background:var(--panel);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:12px 16px;backdrop-filter:blur(10px)}
+  .timer span{display:block;font-size:11px;letter-spacing:.12em;color:var(--muted);margin-bottom:5px}
+  .timer strong{font-size:26px;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+  .message{position:absolute;left:50%;bottom:calc(166px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(760px,calc(100vw - 40px));z-index:3;
+    background:rgba(8,7,13,.72);border:1px solid rgba(185,167,255,.25);border-radius:18px;padding:12px 16px;font-size:15px;line-height:1.55;backdrop-filter:blur(10px);
+    opacity:0;transition:opacity .35s ease,transform .35s ease;pointer-events:none}
+  .message.show{opacity:1;transform:translateX(-50%) translateY(-4px)}
+  .message b{color:var(--accent);font-weight:600;margin-right:6px}
+  .tabs{position:absolute;right:18px;top:calc(78px + env(safe-area-inset-top));display:flex;gap:6px;z-index:4}
+  .tab{border:1px solid rgba(255,255,255,.18);background:rgba(8,7,13,.5);border-radius:999px;padding:7px 12px;font-size:12px}
+  .tab.active{border-color:var(--accent);background:rgba(86,63,120,.7)}
+  .hint{position:absolute;left:50%;top:calc(50% - 40px);transform:translate(-50%,-50%);z-index:6;display:none;text-align:center;background:rgba(8,7,13,.86);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:22px 24px;width:min(420px,84vw)}
+  .hint.show{display:block}
+  .hint .icon{font-size:38px;margin-bottom:8px}
+  .hint p{font-size:14px;line-height:1.7;color:var(--muted);margin:6px 0 0}
+  .hint button{margin-top:14px;border:1px solid var(--accent);background:transparent;border-radius:999px;padding:9px 16px}
+
+  #gate{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:center;padding:24px;background:
+    radial-gradient(600px 500px at 20% 0,rgba(120,98,170,.25),transparent 65%),#07060b}
+  #gate h1{font-size:30px;letter-spacing:.12em;margin:0 0 6px}
+  #gate .sub{color:var(--muted);font-size:13px;line-height:1.7;margin:0 0 22px}
+  .choices{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  .choice{border:1px solid rgba(255,255,255,.16);background:#15121f;border-radius:14px;padding:12px 16px;font-size:15px}
+  .choice.active{border-color:var(--accent);background:#2c2140}
+  #enter{width:100%;max-width:460px;border:0;border-radius:16px;background:var(--accent);color:#171021;font-size:17px;font-weight:700;padding:15px}
+  #gate .note{font-size:12px;color:var(--muted);line-height:1.7;margin-top:16px;max-width:460px}
+  #gate .back-home{display:inline-block;margin-top:18px;color:var(--muted);font-size:13px;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.2);padding-bottom:2px}
+
+  @media (orientation:portrait){
+    .clock strong{font-size:30px}
+    .timers{bottom:calc(14px + env(safe-area-inset-bottom));flex-direction:column;gap:6px}
+    .timer{padding:8px 12px}
+    .timer strong{font-size:21px}
+    .message{bottom:calc(158px + env(safe-area-inset-bottom));font-size:13px}
+    .tabs{top:calc(104px + env(safe-area-inset-top));right:10px}
+    .tab{padding:6px 9px;font-size:11px}
+  }
+  @media (max-height:520px){
+    .clock strong{font-size:30px}
+    .timer strong{font-size:22px}
+    .timer{padding:9px 12px}
+    .timers{bottom:calc(56px + env(safe-area-inset-bottom))}
+    .message{bottom:calc(132px + env(safe-area-inset-bottom));font-size:13px}
+  }
+</style>
+<link rel="stylesheet" href="ios-companion.css">
+<script src="ios-adapter.js"></script>
+<link rel="stylesheet" href="../css/unified.css">
+</head>
+<body>
+
+<div id="room" hidden>
+  <img id="bg" alt="">
+  <div class="shade"></div>
+  <header>
+    <div class="who"><small>野宫瑞人 · 陪伴</small><strong id="name">Load</strong></div>
+    <div style="display:flex;align-items:flex-start">
+      <div class="clock"><strong id="clock">00:00:00</strong><small id="date"></small></div>
+      <button class="exit" id="fullscreen" style="margin-left:6px">全屏</button>
+      <button class="exit" id="exit">退出</button>
+    </div>
+  </header>
+  <div class="tabs" id="tabs"></div>
+  <div class="timers">
+    <div class="timer"><span>本次睡眠</span><strong id="session">00:00:00</strong></div>
+    <div class="timer"><span>累计睡眠</span><strong id="total">00:00:00</strong></div>
+  </div>
+  <div class="message" id="message"></div>
+  <div class="hint" id="rotateHint"><div class="icon">↻</div><b>请横屏使用</b><p>睡眠陪伴按横屏设计。把手机转成横屏，画面会自动适配。</p><button id="hideHint">继续使用</button></div>
+</div>
+
+<div id="gate">
+  <h1>睡眠陪伴</h1>
+  <p class="sub">选一个人陪你睡。进入后会显示真实时间、睡眠计时和全屏背景。</p>
+  <div class="choices" id="choices"></div>
+  <button id="enter">进入睡眠陪伴</button>
+  <p class="note">建议横屏使用。计时只保存在这台手机；累计时间会保留。<br>如果黑屏，请用 <a href="sleep-lite.html" style="color:#b9a7ff">兼容版</a>。</p>
+  <a class="back-home" href="index.html">返回主页面</a>
+</div>
+
+<script>
+(() => {
+  const CHARACTERS={mizuhito:{name:"野宫瑞人",bg:"../GamePrivate/scenes/room_night.webp",alt:"../GamePrivate/scenes/room.webp"}};
+  const LINES={mizuhito:["……你睡着了吗。我在这里。","今晚不用一个人。","你呼吸慢下来了。","如果醒来找不到我，就叫我的名字。"]};
+  const KEY = "eb_sleep_v1";
+  const WALL_KEY = "eb_sleep_wallpaper_v1";
+  const wallpapers = (() => {
+    try { return JSON.parse(localStorage.getItem(WALL_KEY)) || {}; } catch (e) { return {}; }
+  })();
+  let char = "mizuhito";
+  let sessionStart = 0;
+  let totalBase = 0;
+  let timer = null;
+  let msgTimer = null;
+  let lastMsg = 0;
+  let running = false;
+
+  const $ = (id) => document.getElementById(id);
+  const load = () => {
+    try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; }
+  };
+  const save = (v) => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} };
+  const fmt = (sec) => {
+    sec = Math.max(0, Math.floor(sec));
+    const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60;
+    return [h, m, s].map((n) => String(n).padStart(2, "0")).join(":");
+  };
+  const currentTotal = () => totalBase + (running ? (Date.now() - sessionStart) / 1000 : 0);
+
+  function build() {
+    const choices = $("choices");
+    choices.innerHTML = "";
+    for (const [id, c] of Object.entries(CHARACTERS)) {
+      const b = document.createElement("button");
+      b.className = "choice" + (id === char ? " active" : "");
+      b.textContent = c.name;
+      b.onclick = () => {
+        if (running) switchChar(id);
+        else { char = id; build(); }
+      };
+      choices.appendChild(b);
+    }
+    const tabs = $("tabs");
+    tabs.innerHTML = "";
+    for (const [id, c] of Object.entries(CHARACTERS)) {
+      const b = document.createElement("button");
+      b.className = "tab" + (id === char ? " active" : "");
+      b.textContent = c.name;
+      b.onclick = () => switchChar(id);
+      tabs.appendChild(b);
+    }
+    const w = document.createElement("button");
+    w.className = "tab wallpaper-tab";
+    w.textContent = "壁纸 " + (wallpapers[char] ? "2" : "1") + "/2";
+    w.title = "切换旧版 / 新版睡眠壁纸";
+    w.onclick = () => {
+      wallpapers[char] = wallpapers[char] ? 0 : 1;
+      try { localStorage.setItem(WALL_KEY, JSON.stringify(wallpapers)); } catch (e) {}
+      applyChar();
+    };
+    tabs.appendChild(w);
+    $("name").textContent = CHARACTERS[char].name;
+  }
+
+  function applyChar() {
+    const bg = $("bg");
+    bg.onerror = () => { $("room").classList.add("no-bg"); };
+    bg.onload = () => { $("room").classList.remove("no-bg"); };
+    bg.src = wallpapers[char] ? CHARACTERS[char].alt : CHARACTERS[char].bg;
+    $("name").textContent = CHARACTERS[char].name;
+    const all = load();
+    totalBase = Number(all[char] || 0);
+    $("total").textContent = fmt(totalBase);
+    build();
+  }
+
+  function switchChar(id) {
+    if (!CHARACTERS[id] || id === char) return;
+    persist();
+    char = id;
+    sessionStart = Date.now();
+    lastMsg = Date.now();
+    applyChar();
+    $("session").textContent = "00:00:00";
+  }
+
+  function tick() {
+    const now = new Date();
+    $("clock").textContent = now.toTimeString().slice(0, 8);
+    $("date").textContent = now.toLocaleDateString("zh-CN", { month: "2-digit", day: "2-digit", weekday: "short" });
+    if (running) {
+      $("session").textContent = fmt((Date.now() - sessionStart) / 1000);
+      $("total").textContent = fmt(currentTotal());
+      if (lastMsg && Date.now() - lastMsg > 120000) {
+        lastMsg = Date.now();
+        showMessage();
+      }
+    }
+  }
+
+  function showMessage() {
+    const pool = LINES[char] || [];
+    if (!pool.length) return;
+    const line = pool[Math.floor(Math.random() * pool.length)];
+    const box = $("message");
+    box.innerHTML = `<b>${CHARACTERS[char].name}</b>${line}`;
+    box.classList.add("show");
+    clearTimeout(showMessage._t);
+    showMessage._t = setTimeout(() => box.classList.remove("show"), 12000);
+  }
+
+  function persist() {
+    if (!running) return;
+    const all = load();
+    all[char] = currentTotal();
+    save(all);
+  }
+
+  async function lockLandscape() {
+    try {
+      const plugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.ScreenOrientation;
+      if (plugin) {
+        await plugin.lock({ orientation: "landscape" });
+        return;
+      }
+    } catch (e) {}
+    try {
+      if (screen.orientation && screen.orientation.lock) await screen.orientation.lock("landscape");
+    } catch (e) {}
+  }
+
+  async function goLandscape() {
+    try {
+      if (document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen();
+    } catch (e) {}
+    await lockLandscape();
+  }
+
+  async function start() {
+    applyChar();
+    sessionStart = Date.now();
+    running = true;
+    lastMsg = Date.now();
+    $("gate").hidden = true;
+    $("room").hidden = false;
+    tick();
+    timer = setInterval(tick, 1000);
+    setTimeout(showMessage, 2500);
+  }
+
+  function stop() {
+    persist();
+    running = false;
+    clearInterval(timer);
+    clearTimeout(showMessage._t);
+    $("room").hidden = true;
+    $("gate").hidden = false;
+    $("message").classList.remove("show");
+    try {
+      const plugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.ScreenOrientation;
+      if (plugin) plugin.unlock().catch(() => {});
+    } catch (e) {}
+    try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) {}
+    if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+  }
+
+  $("enter").onclick = start;
+  $("exit").onclick = stop;
+  $("fullscreen").onclick = goLandscape;
+  $("hideHint").onclick = () => $("rotateHint").classList.remove("show");
+  window.addEventListener("beforeunload", persist);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(); });
+  build();
+  tick();
+})();
+</script>
+</body>
+</html>

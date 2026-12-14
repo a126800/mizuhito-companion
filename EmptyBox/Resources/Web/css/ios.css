@@ -1,0 +1,22 @@
+/* Keep the full-height character stage fixed; only the conversation sheet moves. */
+html, body { overflow: hidden; width: 100%; }
+#app { top: 0; bottom: auto; height: var(--ios-layout-height, 100%); }
+input, textarea, select, .composer input { font-size: 16px !important; }
+#screen-chat .sprite { height: calc(var(--ios-layout-height, 100vh) * .88) !important; }
+#screen-chat .sprite-wrap.duo .sprite { height: calc(var(--ios-layout-height, 100vh) * .66) !important; }
+#ios-keyboard-done { display: none; flex: 0 0 34px; width: 34px; height: 38px; padding: 0; font-size: 24px; }
+.ios-chat-keyboard #ios-keyboard-done { display: inline-grid; }
+.ios-chat-keyboard #screen-chat .sheet {
+  bottom: var(--ios-keyboard-height, 0px);
+  height: auto !important; min-height: 0 !important;
+  max-height: calc(var(--ios-visible-height, 100vh) - var(--safe-t) - 72px) !important;
+  padding-bottom: 8px;
+}
+.ios-chat-keyboard #screen-chat .line-view { min-height: 0 !important; max-height: 74px; overflow-y: auto; padding: 4px 2px; }
+.ios-chat-keyboard #screen-chat .line-view .text { font-size: 14px !important; line-height: 1.5 !important; }
+.ios-chat-keyboard #screen-chat .sheet-grip,
+.ios-chat-keyboard #screen-chat .sheet-note { display: none; }
+.ios-chat-keyboard #screen-chat .chips { flex: 0 0 auto; max-height: 45px; padding: 3px 2px; }
+.ios-chat-keyboard #screen-chat .composer { flex: 0 0 auto; }
+.companion-entries { display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:20px 0; }
+.companion-entries .btn { padding:12px 4px;font-size:12px; }

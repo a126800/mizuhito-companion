@@ -1,0 +1,16 @@
+name: Public source checks (no game resources)
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python3 tools/check_mizuhito.py --source-only
+      - name: Ensure private assets are not tracked
+        run: |
+          python3 tools/check_public_tree.py

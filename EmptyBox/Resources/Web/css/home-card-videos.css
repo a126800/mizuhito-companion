@@ -1,0 +1,12 @@
+/* Keep the existing cards and tap routes; show the supplied movie frame within each card. */
+.home .character-pair{position:relative}
+.home .character-pair .card{isolation:isolate}
+.home .card .card-video-poster,.home .card .home-card-video{position:absolute;inset:0 0 0 auto;width:76%;height:100%;object-fit:cover;object-position:center 42%;pointer-events:none;z-index:0}
+.home .card .card-video-poster{opacity:.9}
+.home .card .home-card-video{opacity:0;transition:opacity .18s ease}
+.home .card.card-video-playing .home-card-video{opacity:1}
+.home .card.card-video-present::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,var(--ui-surface) 12%,rgba(24,22,32,.92) 38%,rgba(24,22,32,.12) 100%)}
+.home .card .meta,.home .card .art{z-index:2}
+.home .card.card-video-present .art{opacity:0}
+:root[data-theme=light] .home .card.card-video-present::before{background:linear-gradient(90deg,var(--ui-surface) 12%,rgba(255,255,255,.94) 38%,rgba(255,255,255,.12) 100%)}
+@media(prefers-reduced-motion:reduce){.home .card .home-card-video{transition:none}}

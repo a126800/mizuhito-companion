@@ -1,0 +1,66 @@
+name: EmptyBox
+options:
+  bundleIdPrefix: com.lily
+  deploymentTarget:
+    iOS: '26.5.2'
+  xcodeVersion: '26.6'
+settings:
+  base:
+    SWIFT_VERSION: '5.0'
+    IPHONEOS_DEPLOYMENT_TARGET: '26.5.2'
+    TARGETED_DEVICE_FAMILY: '1'
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+    CODE_SIGNING_ALLOWED: NO
+    CODE_SIGNING_REQUIRED: NO
+    CODE_SIGN_IDENTITY: ''
+    DEVELOPMENT_TEAM: ''
+targets:
+  EmptyBox:
+    type: application
+    platform: iOS
+    sources:
+      - path: EmptyBox
+        excludes: [Resources, Info.plist, Entitlements.plist]
+      - path: EmptyBox/Resources/Web
+        type: folder
+        buildPhase: resources
+      - path: EmptyBox/Resources/ios-bridge.js
+        buildPhase: resources
+      - path: EmptyBox/Resources/durable-storage.js
+        buildPhase: resources
+      - path: EmptyBox/Resources/companion-adapter.js
+        buildPhase: resources
+      - path: EmptyBox/Resources/netease-login.js
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lily.emptybox.ios21
+        INFOPLIST_FILE: EmptyBox/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        PRODUCT_NAME: EmptyBox
+        MARKETING_VERSION: '2.2.2'
+        CURRENT_PROJECT_VERSION: '30'
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    scheme:
+      testTargets: [EmptyBoxTests, EmptyBoxUITests]
+  EmptyBoxTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests]
+    dependencies:
+      - target: EmptyBox
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lily.emptybox.ios21.tests
+        GENERATE_INFOPLIST_FILE: YES
+  EmptyBoxUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies:
+      - target: EmptyBox
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lily.emptybox.ios21.uitests
+        TEST_TARGET_NAME: EmptyBox
+        GENERATE_INFOPLIST_FILE: YES

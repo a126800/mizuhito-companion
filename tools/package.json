@@ -1,0 +1,1 @@
+{"name":"emptybox-port-verification","private":true,"version":"1.0.0","scripts":{"test:web":"node web-tests.cjs"},"devDependencies":{"playwright":"1.65.1"}}

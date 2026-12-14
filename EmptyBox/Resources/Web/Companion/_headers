@@ -1,0 +1,4 @@
+/
+  Content-Security-Policy: script-src 'self'
+/index.html
+  Content-Security-Policy: script-src 'self'

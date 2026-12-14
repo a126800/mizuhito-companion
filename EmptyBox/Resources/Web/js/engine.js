@@ -1,0 +1,1 @@
+const Engine=(()=>{function reply(cid,text){return {text:'……我在听。慢慢说。',emotion:'normal',local:true};}return {reply,proactive:()=>({text:'……想陪你坐一会儿。',emotion:'normal'}),chipsFor:()=>['陪我坐一会儿','聊聊画画'],detect:()=>''};})();

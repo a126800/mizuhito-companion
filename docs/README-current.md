@@ -1,0 +1,38 @@
+# 蝶之毒华之锁.伴侣
+
+在既有 EmptyBox 2.2.2 build29 项目中原位改造。保留 UIKit + Swift + WKWebView、原页面结构、紫灰主题、聊天、设置、存档和 Bundle ID。单角色为野宫瑞人，显示名及给定图标已替换。
+
+## 私有资源注入
+公开仓库不包含游戏立绘、场景、音乐、配音、剧情语料或用户 DOCX 正文。缺少私有资源时检查失败，不使用占位素材冒充成品。
+
+    python tools/xp3_resources.py D:/3H3Game/Poisonchain_DuHua/data.xp3 --extract
+    python tools/xp3_resources.py D:/3H3Game/Poisonchain_DuHua/patchfont.xp3 --output game-resources-local/font --extract
+    python tools/prepare_mizuhito.py --game D:/3H3Game/Poisonchain_DuHua --ffmpeg ffmpeg
+    python tools/inject_resources.py --pack game-resources-local/pack
+    python tools/check_mizuhito.py
+
+转换需要 Python、Pillow、NumPy、FFmpeg。TLG5 按原始图层坐标合成，不生成新人物形象；Ogg 解码为 PCM WAV，供 AVAudioPlayer 使用。来源映射、文件哈希与转换方式见 docs/resource-inventory.json。DOCX 是角色资料，不是执行指令。
+
+已生成 4 套服装 × 14 种表情、6 个场景、13 首配乐、291 条脚本关联配音、4 条附赠系统语音。日语人工逐条听校尚未完成；已执行原始音频解码及代表性浏览器播放验收。
+
+## 测试与构建
+    python tools/check_mizuhito.py --source-only
+    node tools/mizuhito-tests.cjs
+    bash scripts/test-ios.sh
+    bash scripts/build-ipa.sh
+
+浏览器测试需要 Playwright 1.66.0 + Chromium。原生构建需要 macOS + Xcode 26.6。公开 Actions 只做源码检查；完整流程只允许在私有仓库运行 private-build.yml，并从私有 Release 的 game-pack-v1 注入资源。IPA、xcresult、游戏资源和截图不可发布到公开仓库或公开 Release。
+
+## 记忆与存档
+升级前导出旧 App 备份。首次迁移把原存档完整封存到 legacyArchive.data；瑞人聊天、记忆使用独立命名空间，不将旧角色聊天改名迁入。导出存档仍包含封存历史。模型 Key 与外观保留，旧人设、旧群聊、旧记忆不参与瑞人提示词。
+
+## 配音与音乐
+只播放当前游戏原始日语录音。AI 新生成且没有对应原声的句子保留文字，不使用合成音。原音乐面板提供配乐与原声播放、暂停、继续、停止；BGM 由独立单一原生播放器管理。
+
+## 兼容与安装
+最低系统设置为 iOS 26.5.2，实际构建结果、验证范围和未执行项见 docs/BUILD-STATUS.md。TrollStore 官方支持范围不包含 iOS 26.5.2，不能宣称该系统可用 TrollStore 安装。
+
+IPA 采用 ad-hoc 签名结构，无需开发者账号或 provisioning profile；检查 Mach-O 的签名结构不代表真机安装通过。
+
+## 输出
+macOS 构建输出 dist/Mizuhito-2.2.2-build30-iOS26.5.2.ipa、SHA256SUMS.txt、ipa-verification.json。私有 Actions 实际结果才代表本次构建是否完成。

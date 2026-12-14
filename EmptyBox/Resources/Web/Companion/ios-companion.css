@@ -1,0 +1,12 @@
+html { --companion-height:100vh;--companion-visible:100vh; }
+input,textarea,select { font-size:16px!important; }
+.ios-return-daily { position:fixed;top:calc(env(safe-area-inset-top) + 4px);left:10px;z-index:9999;border:1px solid #665086;border-radius:16px;background:#191225;color:#eee;padding:7px 12px;font-size:12px; }
+.topbar { padding-top:calc(env(safe-area-inset-top) + 45px)!important; }
+body.companion-keyboard { overflow:hidden; }
+.companion-keyboard .chat-screen .chat-layout { height:calc(var(--companion-visible) - 120px)!important;min-height:0!important; }
+.companion-keyboard .chat-screen .conversation { min-height:0!important; }
+.companion-keyboard .group-screen { height:calc(var(--companion-visible) - 120px)!important;min-height:0!important; }
+.companion-keyboard .art-full .conversation { bottom:calc(var(--companion-height) - var(--companion-visible))!important;max-height:calc(var(--companion-visible) - 90px)!important; }
+.companion-keyboard .date-room .date-stage { height:25vh; }
+.companion-keyboard .date-body { max-height:calc(var(--companion-visible) - 230px);overflow:auto; }
+#lockSection,#usageRow,#usagePerm,#usageTest,#usageStatus,#batteryPerm,#burstRow { display:none!important; }

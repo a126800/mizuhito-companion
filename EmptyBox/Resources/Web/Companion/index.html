@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b10">
+<meta name="description" content="蝶之毒华之锁 · 野宫瑞人陪伴">
+<title>蝶之毒华之锁.伴侣</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="styles.css?v=6.7">
+<link rel="stylesheet" href="ios-companion.css">
+<script src="ios-adapter.js"></script>
+<script src="../GamePrivate/config.js"></script>
+<script src="../js/mizuhito-migration.js"></script>
+<link rel="stylesheet" href="../css/unified.css">
+
+
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <button class="iconbtn" id="backBtn" hidden aria-label="返回">‹</button>
+    <div class="brand">
+      <div class="mark">EB</div>
+      <div>
+        <h1>蝶之毒华之锁.伴侣</h1>
+        <p>野宫瑞人 · 陪伴</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <a class="iconbtn" href="sleep.html" title="睡眠陪伴" aria-label="睡眠陪伴">🌙</a>
+      <button class="iconbtn" id="installBtn" hidden title="安装到主屏幕">＋</button>
+    <button class="iconbtn" id="settingsBtn" title="统一设置">⚙</button>
+    </div>
+  </header>
+
+  <main id="screen-home" class="screen">
+    <section class="hero">
+      <div class="eyebrow">NOMIYA MIZUHITO</div>
+      <h2>瑞人在这里。</h2>
+      <p id="helloLine" class="muted">你来了。</p>
+    </section>
+    <div id="cards" class="cards"></div>
+    <a class="sleep-entry" href="sleep.html">
+      <span class="sleep-icon">🌙</span>
+      <span><strong>睡眠陪伴</strong><small>横屏 · 实时时间 · 睡眠计时 · 他会主动说话</small></span>
+      <span class="sleep-arrow">›</span>
+    </a>
+    <button class="sleep-entry listen-entry" id="listenEntry" type="button">
+      <span class="sleep-icon">🎧</span>
+      <span><strong>一起听歌</strong><small>和瑞人一起听 · 导入自己的歌</small></span>
+      <span class="sleep-arrow">›</span>
+    </button>
+    <p class="tiny">聊天记录只保存在这台设备上。API Key 也只保存在本地。</p>
+  </main>
+
+  <main id="screen-date" class="screen" hidden>
+    <section id="dateGate" class="tab-page">
+      <div class="eyebrow">DATE / 约会</div>
+      <h2>今天和谁约会？</h2>
+      <p class="muted">选一个人，再选一个地方。约会里会有小随机事件。</p>
+      <div id="dateChars" class="date-chars"></div>
+      <div id="datePlaceWrap" hidden>
+        <div class="section-label">去哪里</div>
+        <div id="datePlaces" class="date-places"></div>
+      </div>
+    </section>
+    <section id="dateRoom" class="date-room" hidden>
+      <div class="date-stage" id="dateStage">
+        <img id="dateBg" alt="">
+        <img id="dateSprite" alt="">
+        <button type="button" id="dateBack" class="date-back">‹</button>
+        <div class="date-caption"><strong id="dateWho"></strong><span id="dateWhere"></span></div>
+      </div>
+      <div class="date-body">
+        <div id="dateLines" class="date-lines"></div>
+        <div id="dateChoices" class="date-choices"></div>
+        <div class="date-input">
+          <input id="dateInput" type="text" maxlength="200" placeholder="想对他说什么……">
+          <button id="dateSend" type="button">发送</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <main id="screen-chat" class="screen chat-screen" hidden>
+    <div class="chat-layout">
+      <aside class="stage">
+        <img id="stageBg" class="stage-bg" alt="">
+        <div class="stage-glow"></div>
+        <img id="sprite" class="sprite" alt="">
+        <img id="mouth" class="sprite-mouth" alt="" hidden>
+        <div class="stage-name" id="stageName"></div>
+        <button type="button" id="artExit" class="art-exit" hidden>退出全屏</button>
+        <button type="button" id="artLook" class="art-exit art-look" hidden>换装</button>
+
+      </aside>
+      <section class="conversation">
+        <div class="chat-head">
+          <div>
+            <h2 id="chatName"></h2>
+            <p id="chatSub" class="muted"></p>
+          </div>
+          <div class="top-actions">
+            <button class="iconbtn" id="spriteMode" title="立绘全屏 / 小窗" aria-label="切换人物全屏">⛶</button>
+            <button class="iconbtn" id="musicBtn" title="原版背景音乐">♫</button>
+            <button class="iconbtn" id="memoryBtn" title="长期记忆">記</button>
+            <button class="iconbtn" id="lookBtn" title="场景与服装">衣</button>
+            <button class="iconbtn" id="replayVoice" title="重播上一句语音" hidden>▶</button>
+            <button class="iconbtn" id="voiceBtn" title="配音开关">🔇</button>
+            <button class="iconbtn" id="clearChat" title="清空这个角色的聊天">⌫</button>
+          </div>
+        </div>
+        <div id="lookPanel" class="look-panel" hidden>
+          <div class="look-head">
+            <strong>场景与服装</strong>
+            <button class="iconbtn" id="closeLook" aria-label="关闭">×</button>
+          </div>
+          <div class="look-body" id="lookBody"></div>
+        </div>
+        <div id="musicPanel" class="look-panel music-panel" hidden>
+          <div class="look-head">
+            <strong>原版背景音乐</strong>
+            <button class="iconbtn" id="closeMusic" aria-label="关闭">×</button>
+          </div>
+          <div class="music-now" id="musicNow">未选择</div><section class="music-controls"><label>瑞人原声<select id="original-voice" aria-label="瑞人游戏原声"></select></label><button class="ghost" id="original-voice-play">播放原声</button><button class="ghost" id="original-voice-toggle">暂停 / 继续</button><button class="ghost" id="original-voice-stop">停止</button><p class="tiny" id="original-voice-status" role="status">未播放 · 台词来自对应原作脚本</p></section>
+          <div class="music-list" id="musicList"></div>
+          <div class="music-controls">
+            <button id="bgmToggle" class="ghost">播放 / 暂停</button>
+            <label>音量<input id="bgmVolume" type="range" min="0" max="1" step="0.01"></label>
+          </div>
+        </div>
+        <audio id="bgm" loop preload="metadata"></audio>
+        <div id="memoryPanel" class="look-panel memory-panel" hidden>
+          <div class="look-head">
+            <strong>长期记忆 · <span id="memoryChar"></span></strong>
+            <button class="iconbtn" id="closeMemory" aria-label="关闭">×</button>
+          </div>
+          <p class="tiny">这是他会一直记住的内容。可以手动补充或删掉。</p>
+          <textarea id="memoryText" class="memory-text" placeholder="例如：她喜欢下雨天；她答应过周末回来。"></textarea>
+          <div class="memory-actions">
+            <button id="saveMemory" class="primary">保存记忆</button>
+            <button id="clearMemory" class="ghost">清空</button>
+          </div>
+        </div>
+        <div id="messages" class="messages" aria-live="polite"></div>
+        <div id="attachmentPreview" class="attachment-preview" hidden>
+          <img id="attachmentImage" alt="待发送图片">
+          <button type="button" id="removeAttachment" aria-label="移除图片">×</button>
+        </div>
+        <div class="composer">
+          <button type="button" class="attach" id="imageBtn" title="发图片或打电话">＋</button>
+          <button type="button" class="attach" id="micBtn" title="语音输入">🎙</button>
+          <textarea id="input" rows="1" placeholder="说点什么……"></textarea>
+          <button id="send" class="send" aria-label="发送">↑</button>
+        </div>
+        <div id="attachMenu" class="attach-menu" hidden>
+          <button type="button" id="attachImage">🖼 发图片</button>
+          <button type="button" id="attachCall">📞 打电话</button>
+        </div>
+        <input id="imageInput" type="file" accept="image/*" hidden>
+        <input id="chatBgInput" type="file" accept="image/*" hidden>
+        <p class="tiny">Enter 发送 · Shift+Enter 换行 · 内容为同人二创</p>
+      </section>
+    </div>
+  </main>
+
+  <nav id="tabbar" class="tabbar" hidden>
+    <button type="button" data-tab="home" class="active"><span>⌂</span>返回主页</button>
+    <button type="button" data-tab="date"><span>♡</span>约会</button>
+    <button type="button" data-tab="settings"><span>⚙</span>设置</button>
+  </nav>
+
+
+  <div id="modal" class="modal" hidden inert aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true">
+      <div class="sheet-head">
+        <h2 id="modalTitle">你的资料</h2>
+        <button class="iconbtn" id="closeModal" aria-label="关闭">×</button>
+      </div>
+      <div class="sheet-body">
+        <label>你的名字 <span class="req">必填</span>
+          <input id="f-name" maxlength="40" placeholder="你的名字" autocomplete="nickname">
+        </label>
+        <label>你的生日（可选，MM-DD）
+          <input id="f-birthday" maxlength="5" placeholder="比如 03-15" inputmode="numeric" autocomplete="off">
+        </label>
+        <p class="tiny">生日和跨年当天 00:00，瑞人会发祝福；如果 App 没开，会尽量用系统通知送达。</p>
+
+        <div class="avatar-row" id="avatarRow" hidden>
+          <img id="avatarPreview" class="avatar-preview" alt="我的头像">
+          <div class="avatar-actions">
+            <label class="avatar-upload">换头像
+              <input id="f-avatar" type="file" accept="image/*" hidden>
+            </label>
+            <button type="button" class="avatar-clear" id="clearAvatar">移除</button>
+            <small>只保存在这台设备上</small>
+          </div>
+        </div>
+
+        <div id="charAvatarRows" hidden>
+          <div class="section-label">男主头像</div>
+          <div class="char-avatar-row">
+            <img id="avatar-mizuhito-preview" class="avatar-preview" alt="">
+            <label class="avatar-upload">瑞人 头像<input id="f-avatar-mizuhito" type="file" accept="image/*" hidden></label>
+            <button type="button" class="avatar-clear" data-clear-char="mizuhito">移除</button>
+          </div>
+        </div>
+
+        <div class="section-label">瑞人 的喜好（只用于 瑞人 自己，不会变成玩家的喜好）</div>
+        <div class="grid2">
+          <label>书<input id="f-book" maxlength="60" placeholder="比如《小王子》"></label>
+          <label>食物<input id="f-food" maxlength="60" placeholder="比如苹果派"></label>
+          <label>水果<input id="f-fruit" maxlength="60" placeholder="比如白桃"></label>
+          <label>动物<input id="f-animal" maxlength="60" placeholder="比如狐狸"></label>
+          <label>运动<input id="f-sport" maxlength="60" placeholder="比如射箭"></label>
+          <label>天气<input id="f-weather" maxlength="60" placeholder="比如下雨天"></label>
+          <label>无聊时<input id="f-hobby" maxlength="60" placeholder="比如玩魔方"></label>
+          <label>愿望<input id="f-wish" maxlength="60" placeholder="比如和你一起看雪"></label>
+        </div>
+
+        <div class="section-label">连接</div>
+        <label>DeepSeek API Key（可选）
+          <input id="f-key" type="password" placeholder="可选，留空使用本地模式" autocomplete="off">
+        </label>
+        <label class="inline-check"><input id="f-showkey" type="checkbox"> 显示 Key</label>
+        <label class="inline-check"><input id="f-proactive" type="checkbox" checked> 允许他主动发消息（页面打开时）</label>
+        <label class="inline-check"><input id="f-jealousy" type="checkbox" disabled> 瑞人独立记忆</label>
+        <label class="inline-check"><input id="f-spritefull" type="checkbox"> 立绘全屏（整个页面只显示立绘，关闭则用顶部小窗）</label>
+        <label class="inline-check"><input id="f-background" type="checkbox"> 后台主动消息（安卓，约每 15 分钟一次）</label>
+        <label class="inline-check" id="burstRow" hidden><input id="f-burst" type="checkbox"> 后台消息高频（每 15 分钟生成 3 条，约每 5 分钟一条，API 约 3 倍）</label>
+        <div class="lock-actions">
+          <button type="button" id="testBg" class="ghost" hidden>测试后台通知</button>
+          <button type="button" id="batteryPerm" class="ghost" hidden>电池不限制</button>
+          <button type="button" id="chatBgPick" class="ghost">更换聊天背景图</button>
+          <button type="button" id="chatBgClear" class="ghost" hidden>恢复默认聊天背景</button>
+        </div>
+        <label class="inline-check"><input id="f-calls" type="checkbox"> 男主会主动打电话（吃醋 / 想念时）</label>
+        <label class="inline-check"><input id="f-sleep" type="checkbox"> 23 点后提醒玩家睡觉</label>
+        <label class="inline-check" id="usageRow" hidden><input id="f-usage" type="checkbox"> 允许 瑞人 知道你今天的 App 使用时长（安卓）</label>
+        <button type="button" id="usagePerm" class="ghost" hidden>使用情况访问权限</button>
+        <button type="button" id="usageTest" class="ghost" hidden>测试读取</button>
+        <p id="usageStatus" class="tiny" hidden></p>
+
+        <div id="lockSection" hidden inert aria-hidden="true">
+          <div class="section-label">瑞人 吃醋锁机（安卓，可选）</div>
+          <label class="inline-check"><input id="f-lock" type="checkbox"> 开启锁机（只锁下面勾选的娱乐应用）</label>
+          <label>锁定时长
+            <select id="f-lock-min">
+              <option value="10">10 分钟</option>
+              <option value="30">30 分钟</option>
+            </select>
+          </label>
+          <div class="lock-actions">
+            <button type="button" id="lockOverlayPerm" class="ghost">悬浮窗权限</button>
+            <button type="button" id="lockAccessPerm" class="ghost">无障碍权限</button>
+          </div>
+          <p id="lockStatus" class="tiny"></p>
+          <p class="tiny">不要勾微信、电话、支付。到时间自动解除；想提前结束，点锁机页的“回到陪伴系统”。反复打开会延长锁定，瑞人 也会更生气。</p>
+          <div id="lockApps" class="lock-apps"></div>
+        </div>
+
+        <div class="section-label">瑞人游戏原始日语录音</div>
+        <label class="inline-check"><input id="f-voice" type="checkbox"> 启用原声（无匹配台词时仅显示文字）</label>
+        <button id="testVoice" class="ghost" type="button">试听当前角色日语配音</button>
+
+        <details>
+          <summary>高级（一般不用改）</summary>
+          <label>Base URL<input id="f-base" placeholder="https://api.deepseek.com/v1"></label>
+          <label>模型<input id="f-model" placeholder="deepseek-chat"></label>
+        </details>
+        <p class="tiny">Key 仅保存在设备本机，调用服务时会发送给你配置的服务商。</p>
+      </div>
+      <div class="sheet-foot">
+        <div class="foot-row">
+          <button id="testKey" class="ghost">测试连接</button>
+          <button id="saveProfile" class="primary">保存并开始</button>
+        </div>
+        <p class="tiny">DeepSeek 的 Key 以 sk- 开头；MiniMax 的 Key 不能填在这里。</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+</div>
+<div id="listenOverlay" class="listen-overlay" aria-hidden="true">
+  <iframe id="listenFrame" src="listen.html?embed=1&v=67" title="一起听歌" allow="autoplay"></iframe>
+</div>
+<div id="listenMini" class="listen-mini" hidden>
+  <span class="mini-grip" id="miniGrip" title="拖动移动">⠿</span>
+  <button id="miniToggle" type="button" title="播放/暂停">▶</button>
+  <button id="miniOpen" type="button" class="mini-main">
+    <strong id="miniTitle">一起听歌</strong>
+    <small id="miniMeta">和 瑞人 一起听</small>
+  </button>
+  <button id="miniStop" type="button" title="停止">×</button>
+</div>
+<div id="incomingCall" class="incoming-call" hidden>
+  <img id="incomingBg" class="call-bg" alt="">
+  <div class="call-scrim"></div>
+  <div class="incoming-main">
+    <div class="incoming-eyebrow">INCOMING CALL</div>
+    <img id="incomingAvatar" class="incoming-avatar" alt="">
+    <div id="incomingName" class="call-name">瑞人</div>
+    <div id="incomingReason" class="call-status">……想听你的声音。</div>
+  </div>
+  <div class="incoming-controls">
+    <button type="button" id="incomingDecline" class="incoming-btn decline">挂断</button>
+    <button type="button" id="incomingAccept" class="incoming-btn accept">接听</button>
+  </div>
+</div>
+
+<div id="callOverlay" class="call-overlay" hidden>
+  <img id="callBg" class="call-bg" alt="">
+  <div class="call-scrim"></div>
+  <div class="call-head">
+    <span id="callTimer">00:00</span>
+    <span id="callQuality">正在连接</span>
+  </div>
+  <div class="call-main">
+    <img id="callAvatar" class="call-avatar" alt="">
+    <div id="callName" class="call-name">瑞人</div>
+    <div id="callStatus" class="call-status">正在接通……</div>
+    <div id="callTranscript" class="call-transcript"></div>
+  </div>
+  <div class="call-controls">
+    <button type="button" id="callTalk" title="说完了">说完了</button>
+    <button type="button" id="callMute" title="静音">🎙</button>
+    <button type="button" id="callHangup" class="hangup" title="挂断">结束</button>
+    <button type="button" id="callSpeaker" title="免提">🔊</button>
+  </div>
+</div>
+<script src="../js/model-api.js"></script>
+<script src="../js/speech-pipeline.js"></script>
+<script src="../js/conversation-clock.js?v=70"></script>
+
+<script src="../js/persona-library.js"></script>
+<script src="../js/game-audio.js"></script>
+
+<script src="app.js?v=6.7"></script>
+<script src="../js/original-voice-panel.js"></script>
+</body>
+</html>
