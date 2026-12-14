@@ -16,10 +16,10 @@ final class MizuhitoTests:XCTestCase {
     }
     func testNativeMusicPauseResumeReusesPosition()throws {
         let service=BackgroundMusicService()
-        _=try service.play(file:"bgm_001.wav",volume:0.1)
+        _=try service.play(file:"bgm_001.m4a",volume:0.1)
         _=try service.command(["command":"seek","time":1.0]);service.pause()
         let before=try XCTUnwrap(service.snapshot["elapsed"] as? Double)
-        _=try service.play(file:"bgm_001.wav",volume:0.1)
+        _=try service.play(file:"bgm_001.m4a",volume:0.1)
         XCTAssertGreaterThanOrEqual(try XCTUnwrap(service.snapshot["elapsed"] as? Double),before-0.1);service.stop()
     }
     @MainActor func testWebViewMigrationAndOutfitSceneResources()async throws {
