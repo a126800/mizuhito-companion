@@ -33,8 +33,8 @@ def build(game,ffmpeg):
   src=f"bgimage/{stem}.png";dst=f"scenes/{key}.webp";target=pack/dst;target.parent.mkdir(parents=True,exist_ok=True);Image.open(r/src).save(target,"WEBP",lossless=True);add(src,dst,"scene","PNG -> lossless WebP",f"main/envinit.tjs: {stem[:5]}TIME; {label}")
  scripts=[r/"scenario"/n for n in ("mizuhito_happy.txt","mizuhito_happy_2.txt","mizuhito_bad.txt")];tracks=sorted(set(re.findall(r"\[(bgm_\d+(?:_re)?)\]","\n".join(text(p) for p in scripts))))
  for track in tracks:
-  src=f"bgm/{track}.ogg";dst=f"bgm/{track}.wav";target=pack/dst;target.parent.mkdir(exist_ok=True)
-  subprocess.run([ffmpeg,"-v","error","-y","-i",str(r/src),"-c:a","pcm_s16le",str(target)],check=True,capture_output=True);add(src,dst,"bgm","Original Vorbis decoded to PCM WAV for AVAudioPlayer; no synthesis", "Referenced by Mizuhito scenario scripts")
+  src=f"bgm/{track}.ogg";dst=f"bgm/{track}.m4a";target=pack/dst;target.parent.mkdir(exist_ok=True)
+  subprocess.run([ffmpeg,"-v","error","-y","-i",str(r/src),"-c:a","aac","-b:a","112k","-movflags","+faststart",str(target)],check=True,capture_output=True);add(src,dst,"bgm","Original Vorbis encoded as AAC M4A for AVAudioPlayer; no synthesis", "Referenced by Mizuhito scenario scripts")
  voice_map=[]
  for script in scripts:
   s=text(script)
@@ -42,8 +42,8 @@ def build(game,ffmpeg):
    vid,line=match.groups();line=re.sub(r"\[[^\]]+\]","",line).strip()
    src=f"voice/mizuhito/{vid}.ogg"
    if src not in by or any(x["id"]==vid for x in voice_map):continue
-   dst=f"voice/{vid}.wav";target=pack/dst;target.parent.mkdir(exist_ok=True)
-   subprocess.run([ffmpeg,"-v","error","-y","-i",str(r/src),"-c:a","pcm_s16le",str(target)],check=True,capture_output=True);add(src,dst,"voice","Original Japanese Vorbis decoded to PCM WAV; no TTS",f"scenario/{script.name}: voice={vid} and speaker 瑞人")
+   dst=f"voice/{vid}.m4a";target=pack/dst;target.parent.mkdir(exist_ok=True)
+   subprocess.run([ffmpeg,"-v","error","-y","-i",str(r/src),"-c:a","aac","-b:a","96k","-movflags","+faststart",str(target)],check=True,capture_output=True);add(src,dst,"voice","Original Japanese Vorbis encoded as AAC M4A; no TTS",f"scenario/{script.name}: voice={vid} and speaker 瑞人")
    voice_map.append({"id":vid,"text":line,"file":dst,"script":script.name,"verification":"speaker and transcript linked by original script; listening review pending"})
  # Explicit original bonus voice labels are useful, but never claim they match generated replies.
  for i,label in [(1,"起動"),(2,"起動2"),(3,"終了"),(4,"終了2")]:
@@ -51,7 +51,7 @@ def build(game,ffmpeg):
  doc=Path(r"D:/QQ/# 野宫瑞人 · 陪伴型 AI 人设（原作细致版）.docx");xml=zipfile.ZipFile(doc).read("word/document.xml").decode();paras=re.findall(r"<w:p(?:\s[^>]*)?>(.*?)</w:p>",xml,re.S);persona="\n".join(re.sub(r"<[^>]+>","",p) for p in paras)
  # Character reference is content, not tooling instructions. Ignore optional API/Meta sections.
  sections=re.split(r"(?=## [一二三四五六七八九十]+、)",persona);persona="\n".join(x for x in sections if not x.startswith(("## 二、","## 十、")))
- config={"id":"mizuhito","name":"野宫瑞人","persona":persona,"outfits":[{"id":k,"name":v} for k,v in OUTFITS.items()],"scenes":[{"id":k,"name":v[1]} for k,v in SCENES.items()],"bgm":[{"id":x,"name":x,"file":x+".wav"} for x in tracks],"voices":voice_map,"review":{"images":"composite review pending","audio":"decode verified; human listening pending"}}
+ config={"id":"mizuhito","name":"野宫瑞人","persona":persona,"outfits":[{"id":k,"name":v} for k,v in OUTFITS.items()],"scenes":[{"id":k,"name":v[1]} for k,v in SCENES.items()],"bgm":[{"id":x,"name":x,"file":x+".m4a"} for x in tracks],"voices":voice_map,"review":{"images":"composite review pending","audio":"decode verified; human listening pending"}}
  (pack/"config.js").write_text("window.MizuhitoGame="+json.dumps(config,ensure_ascii=False)+";\n",encoding="utf8")
  manifest={"version":1,"source":"Poisonchain_DuHua data.xp3 + bundled html","items":items,"config_sha256":hashlib.sha256((pack/"config.js").read_bytes()).hexdigest(),"review":config["review"]};(pack/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding="utf8")
  # Contact sheet is private evidence, never public CI output.

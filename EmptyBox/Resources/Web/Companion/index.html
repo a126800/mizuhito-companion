@@ -263,8 +263,10 @@
           <div id="lockApps" class="lock-apps"></div>
         </div>
 
-        <div class="section-label">瑞人游戏原始日语录音</div>
-        <label class="inline-check"><input id="f-voice" type="checkbox"> 启用原声（无匹配台词时仅显示文字）</label>
+        <div class="section-label">瑞人日语配音 · MiniMax 中国大陆</div>
+        <label>MiniMax 中国大陆 API Key<input id="f-minimax" type="password" placeholder="MiniMax API Key" autocomplete="off"></label>
+        <p class="voice-note">预设音色 ID：Japanese_GentleButler（礼貌、温雅的日语音色）。原作录音优先匹配播放；没有对应录音的 AI 新台词翻译为日语后使用此预设音色。</p>
+        <label class="inline-check"><input id="f-voice" type="checkbox"> 启用日语配音</label>
         <button id="testVoice" class="ghost" type="button">试听当前角色日语配音</button>
 
         <details>
@@ -279,7 +281,7 @@
           <button id="testKey" class="ghost">测试连接</button>
           <button id="saveProfile" class="primary">保存并开始</button>
         </div>
-        <p class="tiny">DeepSeek 的 Key 以 sk- 开头；MiniMax 的 Key 不能填在这里。</p>
+        <p class="tiny">DeepSeek 与 MiniMax API Key 分别保存在本机。</p>
       </div>
     </div>
   </div>

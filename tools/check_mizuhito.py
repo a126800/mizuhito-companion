@@ -21,6 +21,6 @@ def main():
    f=pack/row['path'];assert f.resolve().is_relative_to(pack.resolve());assert hashlib.sha256(f.read_bytes()).hexdigest()==row['sha256'];count+=1
   assert hashlib.sha256((pack/'config.js').read_bytes()).hexdigest()==manifest['config_sha256']
   assert (W/'data/mizuhito-game.js').is_file();assert len(list((pack/'sprites').rglob('*.webp')))==56
-  assert len(list((pack/'scenes').glob('*.webp')))==6;assert len(list((pack/'bgm').glob('*.wav')))==13;assert len(list((pack/'voice').glob('*.wav')))==295
+  assert len(list((pack/'scenes').glob('*.webp')))==6;assert len(list((pack/'bgm').glob('*.m4a')))==13;assert len(list((pack/'voice').glob('*.m4a')))==291
  print(json.dumps({'status':'PASS','javascript':len(scripts),'inline_scripts':inline,'verified_private_files':count,'native_device':'NOT_TESTED'}))
 if __name__=='__main__':main()

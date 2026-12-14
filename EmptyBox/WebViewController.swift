@@ -306,6 +306,18 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
                 self.onCompanionClose?(state)
                 if openSettings { parent?.javascript(function:"window.__iosOpenSettings",value:NSNull()) }
             }
+        case "minimax.tts":
+            do {
+                let request=try MiniMaxSpeech.request(args)
+                URLSession.shared.dataTask(with:request){data,response,error in
+                    if let error=error { self.reply(id,error:error.localizedDescription);return }
+                    do {
+                        guard let http=response as? HTTPURLResponse else { throw MiniMaxSpeech.failure("MiniMax 没有返回 HTTP 响应") }
+                        let audio=try MiniMaxSpeech.audio(data ?? Data(),status:http.statusCode)
+                        self.reply(id,result:["data":audio.base64EncodedString(),"type":"audio/mpeg","bytes":audio.count])
+                    } catch { self.reply(id,error:error.localizedDescription) }
+                }.resume()
+            } catch { reply(id,error:error.localizedDescription) }
         case "voice.play":
             stopVoice()
             guard let data=Data(base64Encoded:args["data"] as? String ?? ""),!data.isEmpty,data.count<=20_000_000 else{reply(id,error:"音频为空或超过20MB");return}

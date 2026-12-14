@@ -114,7 +114,7 @@
     return String(month).padStart(2, "0") + "-" + String(day).padStart(2, "0");
   }
 
-  function normalizeProfile(raw){const p={...DEFAULT_PROFILE,...raw};p.name=String(p.name||'');p.voiceEnabled=!!p.voiceEnabled;p.charAvatars={};p.voices={};p.loadFavorites={};p.jealousy=false;p.lockEnabled=false;p.lockApps=[];p.usageAccess=false;p.bgmVolume=Math.max(0,Math.min(1,Number(p.bgmVolume)||.35));return p;}
+  function normalizeProfile(raw){const p={...DEFAULT_PROFILE,...raw};p.name=String(p.name||'');p.minimaxKey=String(p.minimaxKey||'');p.voiceEnabled=!!p.voiceEnabled;p.charAvatars={};p.voices={};p.jealousy=false;p.lockEnabled=false;p.lockApps=[];p.usageAccess=false;p.bgmVolume=Math.max(0,Math.min(1,Number(p.bgmVolume)||.35));return p;}
 
   function favoriteLine(fav) {
     fav = fav || {};
@@ -478,7 +478,7 @@
 
   const ttsCache = new Map();
   const voicePipeline={stop(){GameAudio.stop();}};
-  function prepareVoice(character,text){if(!state.voiceOn||!GameAudio.find(plainDialogue(text,character)))return null;return {play:()=>GameAudio.speak(plainDialogue(text,character))};}
+  function prepareVoice(character,text){if(!state.voiceOn)return null;return {play:()=>GameAudio.speak(plainDialogue(text,character),{minimaxKey:state.profile.minimaxKey,modelKey:state.profile.apiKey,modelBase:state.profile.baseUrl,modelName:state.profile.model})};}
 
   const SILENT_AUDIO = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
 
@@ -585,11 +585,11 @@
     return out;
   }
 
-  async function ttsFetch(character,text){const clip=GameAudio.find(text);if(!clip)throw Error('这句话没有对应的游戏原声，不使用合成音替代');return '../GamePrivate/'+clip.file;}
+  async function ttsFetch(character,text){const clip=GameAudio.find(text);if(clip)return '../GamePrivate/'+clip.file;const jp=await GameAudio.translate(text,{modelKey:state.profile.apiKey,modelBase:state.profile.baseUrl,modelName:state.profile.model});const out=await IOSCompanion.request('minimax.tts',{key:state.profile.minimaxKey,region:'cn',text:jp,voice:GameAudio.preset,model:'speech-02-hd',speed:.92});return 'data:audio/mpeg;base64,'+out.data;}
 
-  async function playUrl(url,character){const file=url.split('GamePrivate/')[1];if(!file)throw Error('仅播放已验证游戏原声');state.lastVoiceUrl=url;return GameAudio.play(file);}
+  async function playUrl(url,character){state.lastVoiceUrl=url;if(url.startsWith('data:'))return IOSCompanion.request('voice.play',{data:url.split(',')[1]});return GameAudio.speak(url,{minimaxKey:state.profile.minimaxKey,modelKey:state.profile.apiKey,modelBase:state.profile.baseUrl,modelName:state.profile.model});}
 
-  async function speakReply(character,text,prepared=null){if(state.voiceOn)await (prepared?prepared.play():GameAudio.speak(plainDialogue(text,character)));}
+  async function speakReply(character,text,prepared=null){if(!state.voiceOn)return;return (prepared?prepared.play():GameAudio.speak(plainDialogue(text,character),{minimaxKey:state.profile.minimaxKey,modelKey:state.profile.apiKey,modelBase:state.profile.baseUrl,modelName:state.profile.model}));}
   async function animateAndSpeak(character,text){
     // Preparation begins before the 700 ms-per-line reveal, rather than afterwards.
     const prepared=prepareVoice(character,text),run=state.voiceRun;
@@ -597,7 +597,7 @@
     if(run===state.voiceRun&&state.current===character)void speakReply(character,text,prepared);
   }
 
-  async function testVoice(){await GameAudio.play('voice/accessory_01.wav');toast('正在播放瑞人游戏原声·起动');}
+  async function testVoice(){await GameAudio.test(state.profile.minimaxKey);toast('MiniMax 中国大陆 · '+GameAudio.preset);}
 
   function parseLine(raw) {
     let emotion = "";
@@ -1668,7 +1668,7 @@
     }
   }
 
-  function openModal(canClose){if(window.__UNIFIED_COMPANION_HOST__){IOSCompanion.openSettings().catch(e=>toast(e.message));return;}const p=state.profile;$('f-name').value=p.name;$('f-birthday').value=p.birthday||'';$('f-key').value=p.apiKey||'';$('f-base').value=p.baseUrl;$('f-model').value=p.model;$('f-voice').checked=!!p.voiceEnabled;$('modal').hidden=false;$('modal').inert=false;}
+  function openModal(canClose){if(window.__UNIFIED_COMPANION_HOST__){IOSCompanion.openSettings().catch(e=>toast(e.message));return;}const p=state.profile;$('f-name').value=p.name;$('f-birthday').value=p.birthday||'';$('f-key').value=p.apiKey||'';$('f-minimax').value=p.minimaxKey||'';$('f-base').value=p.baseUrl;$('f-model').value=p.model;$('f-voice').checked=!!p.voiceEnabled;$('modal').hidden=false;$('modal').inert=false;}
 
   function closeModal() {
     $("modal").hidden = true;
@@ -1678,7 +1678,7 @@
     } else setTabActive("home");
   }
 
-  function saveProfile(){state.profile=normalizeProfile({...state.profile,name:$('f-name').value.trim()||'你',birthday:$('f-birthday').value,apiKey:$('f-key').value.trim(),baseUrl:$('f-base').value.trim(),model:$('f-model').value.trim(),voiceEnabled:$('f-voice').checked});saveJSON(PROFILE_KEY,state.profile);state.voiceOn=state.profile.voiceEnabled;closeModal();renderHome();}
+  function saveProfile(){state.profile=normalizeProfile({...state.profile,name:$('f-name').value.trim()||'你',birthday:$('f-birthday').value,apiKey:$('f-key').value.trim(),minimaxKey:$('f-minimax').value.trim(),baseUrl:$('f-base').value.trim(),model:$('f-model').value.trim(),voiceEnabled:$('f-voice').checked});saveJSON(PROFILE_KEY,state.profile);state.voiceOn=state.profile.voiceEnabled;closeModal();renderHome();}
 
   function clearChat() {
     if (!confirm(`清空和 ${CHARACTERS[state.current].name} 的聊天记录？`)) return;
@@ -1948,7 +1948,7 @@
     return true;
   }
 
-  async function callSpeak(character,text){if(!(await GameAudio.speak(text)))callSetStatus('当前台词没有匹配游戏原声，仅显示文字');}
+  async function callSpeak(character,text){if(!state.voiceOn)return;await GameAudio.speak(text,{minimaxKey:state.profile.minimaxKey,modelKey:state.profile.apiKey,modelBase:state.profile.baseUrl,modelName:state.profile.model});}
 
   async function callStopRecorder() {
     if(!callState.recorder)return;callState.recorder=null;
@@ -2683,7 +2683,7 @@
 
   function dateSetMood(text){$('dateSprite').src='../GamePrivate/sprites/'+getLook('mizuhito').outfit+'/normal.webp';}
 
-  async function dateSpeak(text){if(state.voiceOn)await GameAudio.speak(text);}
+  async function dateSpeak(text){if(state.voiceOn)await GameAudio.speak(text,{minimaxKey:state.profile.minimaxKey,modelKey:state.profile.apiKey,modelBase:state.profile.baseUrl,modelName:state.profile.model});}
 
   function datePush(role, text) {
     const value = String(text || "").trim();

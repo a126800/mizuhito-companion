@@ -37,7 +37,7 @@ final class BackgroundMusicService: NSObject, AVAudioPlayerDelegate {
     }
 
     static func bundledURL(file:String) throws -> URL {
-        guard !file.isEmpty,file == (file as NSString).lastPathComponent,!file.contains(".."),file.lowercased().hasSuffix(".wav"),
+        guard !file.isEmpty,file == (file as NSString).lastPathComponent,!file.contains(".."),file.lowercased().hasSuffix(".m4a"),
               let root=Bundle.main.resourceURL?.appendingPathComponent("Web/GamePrivate/bgm",isDirectory:true) else { throw failure("背景音乐文件名无效") }
         let url=root.appendingPathComponent(file)
         guard FileManager.default.fileExists(atPath:url.path) else { throw failure("安装包中缺少这首背景音乐") }
