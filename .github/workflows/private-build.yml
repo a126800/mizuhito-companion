@@ -30,7 +30,6 @@ jobs:
           work/browser/node_modules/.bin/playwright install chromium
           PLAYWRIGHT_MODULE=../work/browser/node_modules/playwright node tools/mizuhito-tests.cjs
       - name: Unit and UI tests
-        continue-on-error: true
         run: bash scripts/test-ios.sh
       - name: Build ad-hoc ARM64 IPA
         run: bash scripts/build-ipa.sh
