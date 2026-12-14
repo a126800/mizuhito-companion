@@ -30,9 +30,9 @@
 精确匹配到游戏录音的台词优先播放原始日语配音；没有对应录音的新 AI 回复先用聊天模型翻译为日语，再由 MiniMax 中国大陆 TTS (`speech-02-hd`) 合成，预设音色 ID 为 `Japanese_GentleButler`。该音色是 MiniMax 预设，不是游戏声优的声音克隆；需在应用设置中填写 MiniMax 中国大陆 API Key 才能请求合成。未提供有效 Key 时不会伪造合成成功。原音乐面板提供配乐与原声播放、暂停、继续、停止；BGM 由独立单一原生播放器管理。
 
 ## 兼容与安装
-最低系统设置改为 iOS 16.6，以匹配用户的实际设备并移除崩溃日志所示的 iOS 26.5.2 运行时依赖。修复版需以 Mach-O 最低系统字段和对缺失 Foundation 符号的检查通过为构建验收；iOS16.6 真机重装/启动仍需用户端复验。构建记录见 `docs/BUILD-STATUS.md`。
+用户提供的崩溃报告确认旧 build30 因最低系统误设为 26.5.2，并引用 iOS 16.6 缺失的 Foundation 符号而在 dyld 阶段终止。build31 已将最低系统调为 iOS 16.6，并移除了该 UTF-8 API 符号；构建、Mach-O 和缺失符号检查通过。单元/UI 测试在 iOS 26.5 Simulator 通过，iOS 16.6 真机启动尚待设备复验。构建记录见 `docs/BUILD-STATUS.md`。
 
 IPA 使用 ad-hoc 签名结构，无需开发者账号或 provisioning profile；Mach-O 签名结构已通过构建机检查，不代表目标设备安装已验证。
 
 ## 输出
-macOS 构建输出 `dist/Mizuhito-2.2.2-build31-iOS16.6.ipa`、`SHA256SUMS.txt`、`ipa-verification.json`。IPA 经私有 Release 发布；浏览器回归通过，原生 XCTest/UI 是否运行见对应 Actions 结果。
+macOS 构建输出 `dist/Mizuhito-2.2.2-build31-iOS16.6.ipa`、`SHA256SUMS.txt`、`ipa-verification.json`。修复版在私有 Release `ipa-11`；本地路径和 SHA-256 见交付结果。
