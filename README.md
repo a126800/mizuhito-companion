@@ -21,7 +21,7 @@
     bash scripts/test-ios.sh
     bash scripts/build-ipa.sh
 
-浏览器测试需要 Playwright 1.66.0 + Chromium。原生构建需要 macOS + Xcode 26.6。公开 Actions 只做源码检查；完整流程只允许在私有仓库运行 private-build.yml，并从私有 Release 的 game-pack-v1 注入资源。IPA、xcresult、游戏资源和截图不可发布到公开仓库或公开 Release。
+浏览器测试需要 Playwright 1.66.0 + Chromium。原生构建需要 macOS + Xcode 26.6。公开 Actions 只做源码检查；完整流程只在私有仓库运行 `private-build.yml`，从私有 Release 的 `game-pack-v1` 注入资源。构建 IPA 作为私有 Release 资产发布；Actions artifact 受账户存储配额限制。IPA、xcresult、游戏资源和截图不可发布到公开仓库或公开 Release。
 
 ## 记忆与存档
 升级前导出旧 App 备份。首次迁移把原存档完整封存到 legacyArchive.data；瑞人聊天、记忆使用独立命名空间，不将旧角色聊天改名迁入。导出存档仍包含封存历史。模型 Key 与外观保留，旧人设、旧群聊、旧记忆不参与瑞人提示词。
@@ -30,9 +30,9 @@
 精确匹配到游戏录音的台词优先播放原始日语配音；没有对应录音的新 AI 回复先用聊天模型翻译为日语，再由 MiniMax 中国大陆 TTS (`speech-02-hd`) 合成，预设音色 ID 为 `Japanese_GentleButler`。该音色是 MiniMax 预设，不是游戏声优的声音克隆；需在应用设置中填写 MiniMax 中国大陆 API Key 才能请求合成。未提供有效 Key 时不会伪造合成成功。原音乐面板提供配乐与原声播放、暂停、继续、停止；BGM 由独立单一原生播放器管理。
 
 ## 兼容与安装
-最低系统设置为 iOS 26.5.2，实际构建结果、验证范围和未执行项见 docs/BUILD-STATUS.md。TrollStore 官方支持范围不包含 iOS 26.5.2，不能宣称该系统可用 TrollStore 安装。
+最低系统设置为 iOS 26.5.2。已用 Xcode 26.6 / iOS SDK 26.5.0 编译出 ARM64 IPA，Mach-O 最低系统字段为 26.5.2；没有可用 iPhone Simulator，也未真机安装，因此没有经过运行验证的设备系统范围。TrollStore 官方支持范围不包含 iOS 26.5.2；全能签/其他侧载方式的该系统安装同样未验证。证据见 `docs/BUILD-STATUS.md`。
 
-IPA 采用 ad-hoc 签名结构，无需开发者账号或 provisioning profile；检查 Mach-O 的签名结构不代表真机安装通过。
+IPA 使用 ad-hoc 签名结构，无需开发者账号或 provisioning profile；Mach-O 签名结构已通过构建机检查，不代表目标设备安装已验证。
 
 ## 输出
-macOS 构建输出 dist/Mizuhito-2.2.2-build30-iOS26.5.2.ipa、SHA256SUMS.txt、ipa-verification.json。私有 Actions 实际结果才代表本次构建是否完成。
+macOS 构建输出 `dist/Mizuhito-2.2.2-build30-iOS26.5.2.ipa`、`SHA256SUMS.txt`、`ipa-verification.json`。当前 IPA 位于私有 Release `ipa-8`；本地下载副本及 SHA-256 记录在交付结果中。浏览器回归通过；原生 XCTest/UI 因 runner 无可用 iPhone Simulator 未执行。
