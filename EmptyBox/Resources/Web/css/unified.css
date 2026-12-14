@@ -102,3 +102,37 @@ body.unified-route.art-full.companion-keyboard #screen-chat .conversation{bottom
 body.unified-route.sprite-full:not(.art-full) #screen-chat .stage{height:100%!important;max-height:none!important;min-height:0}
 body.unified-route.sprite-full:not(.art-full) #screen-chat .conversation{position:absolute!important;bottom:0!important;height:55%;max-height:65%;background:linear-gradient(transparent,rgba(8,8,12,.8));box-sizing:border-box}
 @media(max-height:740px){.unified-route #screen-chat .chat-head p{display:none}.unified-route #screen-chat .chat-head h2{font-size:18px}.unified-route #screen-chat .chat-head .top-actions{padding-top:4px}}
+
+/* Mizuhito conversation: distinct art and dialogue surfaces, with a calmer phone layout. */
+.unified-route:not(.art-full):not(.sprite-full) #app{width:min(100%,1280px);padding-left:clamp(14px,2.4vw,30px);padding-right:clamp(14px,2.4vw,30px)}
+.unified-route:not(.art-full):not(.sprite-full) .topbar{min-height:68px;gap:14px;padding-bottom:12px}
+.unified-route:not(.art-full):not(.sprite-full) .chat-screen{padding-top:16px}
+.unified-route:not(.art-full):not(.sprite-full) .chat-layout{grid-template-columns:minmax(250px,.82fr) minmax(0,1.18fr);gap:18px}
+.unified-route:not(.art-full):not(.sprite-full) .stage{border-radius:22px;border-color:color-mix(in srgb,var(--ui-line) 78%,var(--ui-accent));box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 14px 38px rgba(0,0,0,.16)}
+.unified-route:not(.art-full):not(.sprite-full) .stage-name{left:18px;top:16px;color:var(--ui-muted);letter-spacing:.16em}
+.unified-route:not(.art-full):not(.sprite-full) .conversation{padding:0 14px 12px;border:1px solid var(--ui-line);border-radius:22px;background:linear-gradient(160deg,rgba(255,255,255,.025),transparent 42%),var(--ui-surface);box-shadow:0 14px 38px rgba(0,0,0,.12);overflow:hidden}
+.unified-route:not(.art-full):not(.sprite-full) .chat-head{align-items:center;min-height:66px;padding:10px 2px;border-bottom-color:var(--ui-line)}
+.unified-route:not(.art-full):not(.sprite-full) .chat-head h2{font-size:calc(21px * var(--text-scale));line-height:1.25}
+.unified-route:not(.art-full):not(.sprite-full) .messages{padding:16px 4px 12px;gap:13px;overscroll-behavior:contain}
+.unified-route:not(.art-full):not(.sprite-full) .msg{max-width:min(92%,620px)}
+.unified-route:not(.art-full):not(.sprite-full) .bubble{padding:11px 14px;border-radius:16px;background:rgba(255,255,255,.035)}
+.unified-route:not(.art-full):not(.sprite-full) .composer{margin-top:8px;border-radius:17px;background:var(--ui-raised);box-shadow:0 5px 18px rgba(0,0,0,.14)}
+.unified-route:not(.art-full):not(.sprite-full) .composer textarea{max-height:24vh;line-height:1.5}
+@media(max-width:860px){
+  .unified-route:not(.art-full):not(.sprite-full) #app{padding-left:14px;padding-right:14px}
+  .unified-route:not(.art-full):not(.sprite-full) .topbar{min-height:60px;padding-bottom:9px}
+  .unified-route:not(.art-full):not(.sprite-full) .chat-screen{padding-top:10px}
+  .unified-route:not(.art-full):not(.sprite-full) .chat-layout{gap:10px}
+  .unified-route:not(.art-full):not(.sprite-full) .stage{height:clamp(174px,24dvh,218px);flex:0 0 clamp(174px,24dvh,218px);border-radius:19px}
+  .unified-route:not(.art-full):not(.sprite-full) .conversation{padding:0 10px 9px;border-radius:19px}
+  .unified-route:not(.art-full):not(.sprite-full) .chat-head{min-height:58px;padding:8px 2px}
+  .unified-route:not(.art-full):not(.sprite-full) .messages{padding:10px 2px 8px;gap:10px}
+  .unified-route:not(.art-full):not(.sprite-full) .msg{max-width:96%}
+  .unified-route:not(.art-full):not(.sprite-full) .bubble{padding:9px 12px}
+  .unified-route:not(.art-full):not(.sprite-full) .composer{margin-top:6px;padding:7px}
+}
+@media(max-width:390px){
+  .unified-route:not(.art-full):not(.sprite-full) .chat-head .top-actions{grid-template-columns:repeat(4,40px);gap:4px}
+  .unified-route:not(.art-full):not(.sprite-full) .chat-head .iconbtn{width:40px;height:40px;min-width:40px;min-height:40px}
+  .unified-route:not(.art-full):not(.sprite-full) .conversation{padding-left:8px;padding-right:8px}
+}
