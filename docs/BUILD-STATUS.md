@@ -1,5 +1,7 @@
 # 验证状态 · 2026-12-15
 
+> 当前交付为独立版 1.0 / build32，Bundle ID 为 `com.lily.mizuhito.companion`；最新完整验收、SHA-256 与私有 Release 见 `BUILD32.md`。下文保留 build31 崩溃修复的历史记录，不代表当前身份和发布版本。
+
 - 现有 UIKit + Swift + WKWebView 架构保留，Bundle ID 保留 `com.lily.emptybox.ios21`。
 - 本地归档读取：data.xp3 5927 条、patchfont.xp3 1 条；逐文件 Adler32 校验。
 - 瑞人私有包：56 张立绘（4 套服装 × 14 种表情）、6 个场景、13 首背景音乐、291 条脚本关联配音、4 条附赠系统语音。
