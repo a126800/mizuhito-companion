@@ -478,7 +478,7 @@
 
   const ttsCache = new Map();
   const voicePipeline={stop(){GameAudio.stop();}};
-  function prepareVoice(character,text){if(!state.voiceOn)return null;return {play:()=>GameAudio.speak(plainDialogue(text,character),{minimaxKey:state.profile.minimaxKey,modelKey:state.profile.apiKey,modelBase:state.profile.baseUrl,modelName:state.profile.model})};}
+  function prepareVoice(character,text){if(!state.voiceOn)return null;return GameAudio.prepare(plainDialogue(text,character),{minimaxKey:state.profile.minimaxKey,modelKey:state.profile.apiKey,modelBase:state.profile.baseUrl,modelName:state.profile.model});}
 
   const SILENT_AUDIO = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
 
@@ -593,8 +593,9 @@
   async function animateAndSpeak(character,text){
     // Preparation begins before the 700 ms-per-line reveal, rather than afterwards.
     const prepared=prepareVoice(character,text),run=state.voiceRun;
-    await animateAssistant(text);
-    if(run===state.voiceRun&&state.current===character)void speakReply(character,text,prepared);
+    const rendered=animateAssistant(text);
+    if(run===state.voiceRun&&state.current===character)void speakReply(character,text,prepared).catch(e=>toast(e.message||'配音失败'));
+    await rendered;
   }
 
   async function testVoice(){await GameAudio.test(state.profile.minimaxKey);toast('MiniMax 中国大陆 · '+GameAudio.preset);}

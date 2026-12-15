@@ -86,14 +86,14 @@
 <body>
 
 <div id="room" hidden>
-  <img id="bg" alt=""><img id="sleep-sprite" src="../GamePrivate/sprites/kimono/okfine.webp" alt="野宫瑞人在身边">
+  <img id="bg" alt=""><img id="sleep-sprite" src="../GamePrivate/sprites/kimono/normal.webp" alt="野宫瑞人在身边">
   <div class="shade"></div>
   <header>
     <div class="who"><small>野宫瑞人 · 陪伴</small><strong id="name">野宫瑞人</strong></div>
     <div style="display:flex;align-items:flex-start">
       <div class="clock"><strong id="clock">00:00:00</strong><small id="date"></small></div>
       <button class="exit" id="fullscreen" style="margin-left:6px">全屏</button>
-      <button class="exit" id="exit">退出</button>
+      <button class="exit" id="sleep-eyes">闭眼休息</button><button class="exit" id="exit">退出</button>
     </div>
   </header>
   <div class="tabs" id="tabs"></div>
@@ -178,6 +178,8 @@
     $("name").textContent = CHARACTERS[char].name;
   }
 
+  let sleepEyesClosed=false;
+  $('sleep-eyes').onclick=()=>{sleepEyesClosed=!sleepEyesClosed;$('sleep-sprite').src='../GamePrivate/sprites/kimono/'+(sleepEyesClosed?'okfine':'normal')+'.webp';$('sleep-eyes').textContent=sleepEyesClosed?'睁眼陪伴':'闭眼休息';};
   function applyChar() {
     const bg = $("bg");
     bg.onerror = () => { $("room").classList.add("no-bg"); };

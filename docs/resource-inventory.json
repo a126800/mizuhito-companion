@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "source": "Poisonchain_DuHua data.xp3 + bundled html",
   "items": [
     {
@@ -3824,7 +3824,7 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "983b68f27f5c72881ca67851d8f9710ba7cc9aa3658d576a017ed166cfe1aa2d",
+      "sha256": "114f53dcc70d5ed0ef947f6c423ffa2e8d2e300bde35c9dcf49c3742737d72a2",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_73.tlg",
       "mouth_source": "fgimage/04_野宮瑞人/瑞人1_45.tlg"
     },
@@ -3836,9 +3836,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "d53a6c20f6cc71813ffd4bf2fe4b4c8f5341da05b7d7526211f926426d1e9c8e",
+      "sha256": "4f070a54933b3a0b1be7728498255fd1419b39285199da1bec32c8ffb638a548",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_73.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",
@@ -3848,7 +3848,7 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "2e93025c583a59db1f9892eedd381c6f925beb2d2c99755d2df0ddc4f01ab238",
+      "sha256": "63a5abbda7dc5e93d94593028036b74af2768e286c4bfcf9fe0ddfe6d257aa29",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_73.tlg",
       "mouth_source": "fgimage/04_野宮瑞人/瑞人1_45.tlg"
     },
@@ -3860,9 +3860,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "b900096d38e814f0e8b0e03b422b3e80d519c0852c91571a8dcf1df9aaccf546",
+      "sha256": "1b85581fb7583db84eb61f4102dfa684989b9261e1a9e91d8a79f29f7a48a162",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_73.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",
@@ -3872,7 +3872,7 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "de3415b8766fdfcdb68393f34489ce48342d46dac6bd28cc22095dadf68f4694",
+      "sha256": "a288ab6709b47077332840b28d464c48722f17afc4b768a5bd9337ae03a8f0a2",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_73.tlg",
       "mouth_source": "fgimage/04_野宮瑞人/瑞人1_45.tlg"
     },
@@ -3884,9 +3884,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "3d44989e37b3ce77429be9122756c25c282be8011b1553a88d6597a03b4d824f",
+      "sha256": "fff69bc707d12bce79f70c8824faf71411ba7105110a74c36ce4c758d161e886",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_73.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",
@@ -3896,7 +3896,7 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "d27ff88bba11c188f86e7a41ec1a83eaa3fa201ba23e1b2a686e2de1de6baec4",
+      "sha256": "2ff8ce107378a7d30a3b67739160e75aab584366769e5d4eba5a3804acb3b6e0",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_73.tlg",
       "mouth_source": "fgimage/04_野宮瑞人/瑞人1_45.tlg"
     },
@@ -3908,9 +3908,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "2e2aaf19f423563784a78b45a886a5e51617b2f83489753d6d96fd50b05051ec",
+      "sha256": "f576fa2ae059df2c689c45aea0da560b67b735b93ec776778df7affd68cd5323",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_73.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",
@@ -3920,7 +3920,7 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "429d6619267194be85ebda9255b8a919aa6b7e896dd2908c67e05d8643f969dc",
+      "sha256": "46ff4bb170f01cc06c5bb03ad995cdcdc46f56322e872efa1cd6206dfee30460",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_73.tlg",
       "mouth_source": "fgimage/04_野宮瑞人/瑞人1_45.tlg"
     },
@@ -3932,9 +3932,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "9140cd6d8fdc18db2e5e8624c93d0beb00ee63d2499cfafa80c79bbda1b13816",
+      "sha256": "05cc7bab8fa58d1ecbd6ab5c87038f6f719a208ed50dadd4ba32588ccc764e1b",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_73.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",
@@ -3944,7 +3944,7 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "0139a12acf6d1d1c612b83896dc3e689061aa30cc6350105e21b45632ad8bfed",
+      "sha256": "3e5f237746368b4869fd37e97037ea0d5dbeb53e0fbd7102c3c609a48293b5f1",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_73.tlg",
       "mouth_source": "fgimage/04_野宮瑞人/瑞人1_45.tlg"
     },
@@ -3956,9 +3956,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "d7966d7b3d966269e4310fe33c6504eedb4bc5fa4dc1d48af5936691bdba144c",
+      "sha256": "0a7a60da0bb4c02233ede51f6b9bbf770404ec35b4c4cdc2b5dc049be894e152",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_73.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",
@@ -3968,7 +3968,7 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "dbb94bac56e4b2f239b912301e7e4dfe7ecf0653925933037d29fa225c8382b7",
+      "sha256": "5c97b3f8529fe7a18103a96a72ee1cc8431c7c2216cf4bce58dec52568361ad3",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_73.tlg",
       "mouth_source": "fgimage/04_野宮瑞人/瑞人1_45.tlg"
     },
@@ -3980,9 +3980,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "9bba9e961a6543dc3c9b60b611dda931f5e5bffc642ad593df7522a4d5934c44",
+      "sha256": "7d78cf765f3f2ca68cebec7100ae650f2b7561dbfdd8f512b2201531eb0dba3c",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_73.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",
@@ -3992,7 +3992,7 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "4a21c78a937f09bcc119f2a97fcff0d3dfa14b05875ca9d4359e7dc91729ae9d",
+      "sha256": "e3fb70551796ab0fb27e6c6130afb584f4ed78f00bd8d4e86a090fc6fc56f373",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_73.tlg",
       "mouth_source": "fgimage/04_野宮瑞人/瑞人1_45.tlg"
     },
@@ -4004,9 +4004,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "c5a0ab71ddd342e9421836f62f02d787ce4c25c099fea4e642e1ef5565172d5b",
+      "sha256": "48f1635299d64495bff158584f1084eacdd9436cd43187af5d43299f7a4bcd80",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_73.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",
@@ -4016,7 +4016,7 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "49892cfdfd0895fcffe001ff704f3c0038d1306f5675fba36a9a1a5ef20d6163",
+      "sha256": "1260c7dd44cc32e0f4ab0c76bfdd75dbad56f07bcffc4462bd4d97441cc4830a",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_73.tlg",
       "mouth_source": "fgimage/04_野宮瑞人/瑞人1_45.tlg"
     },
@@ -4028,9 +4028,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "1d9e489d0c8dc396653136b159effb57eb7c487eb4a2a134919f815db042b3af",
+      "sha256": "4b25d7e8b8efff58aa67b5e240bb8f70b563d8a29795abc5d03b5d04451c182e",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_73.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",
@@ -4040,7 +4040,7 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "88b1e414729c7206c8553d1499585c73230d2952c88f162fbaba8db36fb814e8",
+      "sha256": "b172c4102ee5277097edf1870a6b054447ae827a5ba2d73d24fee426c4f14f89",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_73.tlg",
       "mouth_source": "fgimage/04_野宮瑞人/瑞人1_45.tlg"
     },
@@ -4052,9 +4052,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "001f0c81d63515dc40cd58bf03b0e254be9061ebc96c94b2c5c835d01e4732c4",
+      "sha256": "ccfb5515cbd4f9604fcf10af29dd7d814ad5d7fc9ff69a3a00467e4a0a05b145",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_73.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",
@@ -4064,7 +4064,7 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "af397c5d057bb4f18372fd1abd2e46a1b43ce93139d52db757e07c3466808950",
+      "sha256": "661130cea9afc67d0d659ca833224ecf097478f438ee043d3f2a43fec96fcab0",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_73.tlg",
       "mouth_source": "fgimage/04_野宮瑞人/瑞人1_45.tlg"
     },
@@ -4076,9 +4076,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "fb73aa11130effe59befe69a6095c98cbd00ad6bccd8a0ed04b3ef0e1c3e19c9",
+      "sha256": "08e05b68b12f1f71f818436d7f60366caf0500cd3aa9999c7789f3307983044a",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_73.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",
@@ -4088,7 +4088,7 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "2e93025c583a59db1f9892eedd381c6f925beb2d2c99755d2df0ddc4f01ab238",
+      "sha256": "63a5abbda7dc5e93d94593028036b74af2768e286c4bfcf9fe0ddfe6d257aa29",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_73.tlg",
       "mouth_source": "fgimage/04_野宮瑞人/瑞人1_45.tlg"
     },
@@ -4100,9 +4100,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "b900096d38e814f0e8b0e03b422b3e80d519c0852c91571a8dcf1df9aaccf546",
+      "sha256": "1b85581fb7583db84eb61f4102dfa684989b9261e1a9e91d8a79f29f7a48a162",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_73.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",
@@ -4112,7 +4112,7 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "254178235c476a5b1a30b7d0c1d76eddda1a653006c830411eb7abc3dbd4f070",
+      "sha256": "5bf5beccb496c021c9c535dfa85034e1da4bd71f848342768ccfb66c23e683c9",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_73.tlg",
       "mouth_source": "fgimage/04_野宮瑞人/瑞人1_45.tlg"
     },
@@ -4124,9 +4124,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "69210199742a325244e2ca127c7b5a7059581037cd864e4dc130b6d89a3b849c",
+      "sha256": "69643c51e11d838dd0cefc353f0f9949c435663dff5e2e03b88ab3d2ca49dbcd",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_73.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",
@@ -4136,7 +4136,7 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "1160cbcc83c902fd39e36566463392b87af424226d7361393a9cb126631e69be",
+      "sha256": "8e144dd0948dad547da968fae7e47ecdd06dbad4debc39523e324ec922cbb112",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_73.tlg",
       "mouth_source": "fgimage/04_野宮瑞人/瑞人1_45.tlg"
     },
@@ -4148,9 +4148,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "361f5332fa94d3e359d987e2526e04f7bc11464d631c110a09c043c6f7a71e03",
+      "sha256": "f0ab6927bbbc21bc1164b87ceca25134322e00c1f35bfed673350ff4f59cab56",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_73.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",
@@ -4160,7 +4160,7 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "b8bd0f51ee9eaae00e279d3d7705fd3793d9ccdb0fc7bb6d183b19efd84bc63a",
+      "sha256": "638aaa982e2fc4d98ea6ab693c71f764b2b3b9a84622cee283422eed62232abc",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_74.tlg",
       "mouth_source": "fgimage/04_野宮瑞人/瑞人1_45.tlg"
     },
@@ -4172,9 +4172,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "1af987d7c2015a7b6b0b341847a117349cf76b76f968e73c603d3b9d59085f85",
+      "sha256": "365f5d731dd1c7f05bd1ac0103268be7681e1fb7996c6b466c86565743402960",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_74.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",
@@ -4184,7 +4184,7 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "092afbeaacf37954b6c2da9fa1353eacf4a56fd7273249a3738e1f16208f70b2",
+      "sha256": "6e55782be78c97b2a6eaf9409a74b52c61a0ee46fbb1d9ac5c5624d7dbbeb150",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_74.tlg",
       "mouth_source": "fgimage/04_野宮瑞人/瑞人1_45.tlg"
     },
@@ -4196,9 +4196,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "cb69c918301079f686529649695f221f10ce6890f4e9307951ef0f6dc627003a",
+      "sha256": "7c1f8c2fe94ad051351f304cf7bbc898fcb232d5a2df9db6ecc6f8693031e86e",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_74.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",
@@ -4208,7 +4208,7 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "890a10a6c80faaf74734492054fe6a9d5dc6ce8118686da5bef701b2b73368d9",
+      "sha256": "e86c8e952cd205afa00bec41bb0277f508dc5d3435508b5e1a24623d00a9cbfa",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_74.tlg",
       "mouth_source": "fgimage/04_野宮瑞人/瑞人1_45.tlg"
     },
@@ -4220,9 +4220,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "99dbdfc799c95f200589ea20b5c5630b64a85ffbebd144c69ffee973bcc3b4b6",
+      "sha256": "112c5ad3d93fbfc8f18e28d4cf7d22cf208af8c5d5ec6b9ada42865b90a09e66",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_74.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",
@@ -4232,7 +4232,7 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "0304d9941c4214f505645189dbdd562face06e0c12e668a10291f1b1138726d2",
+      "sha256": "6ad9e740be34bdccc09629da8e29030b4e768bb5cc46ccd5d43cdb3301f9fcfd",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_74.tlg",
       "mouth_source": "fgimage/04_野宮瑞人/瑞人1_45.tlg"
     },
@@ -4244,9 +4244,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "2b74bb3b3f787c4613a7a7b3ad490558c73db1a078fd9bbb80c6f6910afe4037",
+      "sha256": "6052ce3b3d6f30fcc39e87da2198e06f0923c6296847163da3ae6000f03777c1",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_74.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",
@@ -4256,7 +4256,7 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "9cfc6a8cb1156160d67c87da782715748239f6f191a2e77e5963f5eeaee2682b",
+      "sha256": "c4afe4a45eccf27282164535a9f2141b1a194e93359c8f8ada6d998880e69165",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_74.tlg",
       "mouth_source": "fgimage/04_野宮瑞人/瑞人1_45.tlg"
     },
@@ -4268,9 +4268,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "81d428ccb370a9ae2e2f7b19a9fd44447df8c60e059e694b0b2890b74c026f37",
+      "sha256": "27f4cb0f8ddf5d92f9abed2d4e7167c4fe2ffc17eb383e0a426094ec793b2c77",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_74.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",
@@ -4280,7 +4280,7 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "0c425eebc3eb944fc2469cc28a07cf5edddb568a01f808c36c4b81f506bf0e9c",
+      "sha256": "22b858e0e2ffb35d5918b78e7f56e8d5573189eaae359e60b56300ee7f0f34b6",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_74.tlg",
       "mouth_source": "fgimage/04_野宮瑞人/瑞人1_45.tlg"
     },
@@ -4292,9 +4292,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "819d3adce6ab692a955f4c4e18f46f5d1d6e489ecbe2ffcd2988dd5ef87735e2",
+      "sha256": "30a51fd806e17e1b472411931ad7b01bd9da0f75aafaa8ec2fdab343d6b26239",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_74.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",
@@ -4304,7 +4304,7 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "e1d6666ed2f7d8cbd8f06e19b1eb1447158f69ad3f5cf01203cc3cb9a40b7923",
+      "sha256": "d1a1bc799125ef7c52bc2d860d8efb505a2c721187c0777c88c148690e71d124",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_74.tlg",
       "mouth_source": "fgimage/04_野宮瑞人/瑞人1_45.tlg"
     },
@@ -4316,9 +4316,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "23ac0775f32df62908c60a953c0e12aef7e4805448be4c0649894b4f34e1b6bd",
+      "sha256": "25d17f3e6f17667456c12f20b3bcc7f1904bf96bf2d7a5a8b69fa1479beba9ea",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_74.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",
@@ -4328,7 +4328,7 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "fc53e96511b096fc5a08d798c3edb287cf70688e4c24e63d8afb09b223f6b55c",
+      "sha256": "ba39edb7bfda0f2f81bf00a35c879a1c045598fb42cb6c4f9db684a0b1713368",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_74.tlg",
       "mouth_source": "fgimage/04_野宮瑞人/瑞人1_45.tlg"
     },
@@ -4340,9 +4340,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "f173c302f404509e038748b86029730c21e72d85bafae079e5eec230776b233e",
+      "sha256": "44ba2f4f95fb7dc6639a56ea36099ed80dd5f42819d5181cc16cebc28aecb84b",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_74.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",
@@ -4352,7 +4352,7 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "886987cf3fbb5ed73cadddffc82ab887b3e710c03da3a408273575978e60cff9",
+      "sha256": "8ab496e62f4f6bf19524a6a2f88aab0293b03c792bc291bebeaf2a826c718119",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_74.tlg",
       "mouth_source": "fgimage/04_野宮瑞人/瑞人1_45.tlg"
     },
@@ -4364,9 +4364,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "1e9ce7f2e753e2f7b01189483e27a94100a6049adbd348f55ecb44e7bd94df84",
+      "sha256": "d9a171e9d766a46bdf0f974a7b6de2561febc15b00fa54f24d76d7b0d1863a27",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_74.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",
@@ -4376,7 +4376,7 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "0724762af2372d562912b10bca31c4c0a20e13328e13cf1b238307bbc0aa62cc",
+      "sha256": "92812a5ff0a4331f146def28996a5dc86fcc0ffdc4dff2f9a6dd349626cae403",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_74.tlg",
       "mouth_source": "fgimage/04_野宮瑞人/瑞人1_45.tlg"
     },
@@ -4388,9 +4388,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "3b821a0443c3d82d3575c083e99224b2ec24f6a732f5a4bfba23ece30ebe5c81",
+      "sha256": "53aea5b4c7fc699887e4031dca12a9147c2a775524db55f9eb78f6745ae9e058",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_74.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",
@@ -4400,7 +4400,7 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "dbf29984f0af197f032031af14d080e77fd27a82634ac93d35aa01ae6c99ffdc",
+      "sha256": "fc5aa07950f7d890a22904691fb3afe0c6ccedc8cefbbab44d12ab3964897935",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_74.tlg",
       "mouth_source": "fgimage/04_野宮瑞人/瑞人1_45.tlg"
     },
@@ -4412,9 +4412,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "5af8223b6ecf53a5e99765dcf4e660ca46214a2b91c60b25ebee484f98a34572",
+      "sha256": "c99976e421d89f6a39f9c6e324620f3f2dbd072fda1cdab20de238bd14acf178",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_74.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",
@@ -4424,7 +4424,7 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "092afbeaacf37954b6c2da9fa1353eacf4a56fd7273249a3738e1f16208f70b2",
+      "sha256": "6e55782be78c97b2a6eaf9409a74b52c61a0ee46fbb1d9ac5c5624d7dbbeb150",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_74.tlg",
       "mouth_source": "fgimage/04_野宮瑞人/瑞人1_45.tlg"
     },
@@ -4436,9 +4436,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "cb69c918301079f686529649695f221f10ce6890f4e9307951ef0f6dc627003a",
+      "sha256": "7c1f8c2fe94ad051351f304cf7bbc898fcb232d5a2df9db6ecc6f8693031e86e",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_74.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",
@@ -4448,7 +4448,7 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "0365bbdbe7f8224057016a5701cbffbf3d842d9252b0aa2cf4fe297c1281eef6",
+      "sha256": "6b45a49e713b25f98bdc7b399f851e317b5fb7e7d1038d10ca61fd3613f199b8",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_74.tlg",
       "mouth_source": "fgimage/04_野宮瑞人/瑞人1_45.tlg"
     },
@@ -4460,9 +4460,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "ce7016deeb4dbb019779d05ff6b39df34e8efc962e97b8161bf2f3c77fe8f8e3",
+      "sha256": "7636541178a1ca9161b17505209fbab7ae3447167abd6e15ef284d5cec9c26c1",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_74.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",
@@ -4472,7 +4472,7 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "a4390388c437b8d89882ef38bbf4196d24b7c3d6bfcf73a8ef58c1454d149933",
+      "sha256": "10c7ba26951798c14befb3928848cf9f161ebbf99cc6187b5e9242b73cb4af73",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_74.tlg",
       "mouth_source": "fgimage/04_野宮瑞人/瑞人1_45.tlg"
     },
@@ -4484,9 +4484,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "fc788ba22782f679ac359a5a2b49be2547288da3d9c65defae433aadc9584b88",
+      "sha256": "793ded3616939af8e1210af9be7764bd2d376a647f6bd17c74c6f6c0fb07b7e4",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_74.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",
@@ -4496,7 +4496,7 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "1a286f3e6dab4beb8c706bff4b46dc244430c2622b8e368ea8adfa0cf2b9d3b1",
+      "sha256": "0d86c49a829a4ad9ae5e2136e3ab15091cfe2d213550fa536aa2eac6997f2e5e",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_75.tlg",
       "mouth_source": "fgimage/04_野宮瑞人/瑞人1_45.tlg"
     },
@@ -4508,9 +4508,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "001e84a62a07dc0d3da3d048c66be37a156ea878240ad980a2d596e2b8427438",
+      "sha256": "7213a91b29b894d4f897c69f42d743bd4e5fd6bb1771b18d572771920683db90",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_75.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",
@@ -4520,7 +4520,7 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "7613bd7ee4cf248de11a56f5d16afa8263a562d36573efc480417772256e9068",
+      "sha256": "64a3b4c98733f03ae996bfd10ed86434c72f8a08bccf52c2e92974e188e1ff05",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_75.tlg",
       "mouth_source": "fgimage/04_野宮瑞人/瑞人1_45.tlg"
     },
@@ -4532,9 +4532,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "f292dadefba07c34e2f5f5d2ecb913b0165b2f16ebb5397e09815c78ef4ca850",
+      "sha256": "f028917e6bea7c578d31a236ac6d46f7cf36f195220f9e46dc10a30a917aae4b",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_75.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",
@@ -4544,7 +4544,7 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "f5932d8b763ce45d67f5d91550fa02b1d57f7f9138087ea911b64a37bb1134bf",
+      "sha256": "5c3c68ab7b07de14c3b2ad4c718ba9d86468a8e953a4fe7a77a9a6913c274d53",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_75.tlg",
       "mouth_source": "fgimage/04_野宮瑞人/瑞人1_45.tlg"
     },
@@ -4556,9 +4556,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "84f0bbb44a6df385034e638bef8d4128f39dfc70aa9955339017a92e4ef1e27e",
+      "sha256": "ef2ece3dc84f0c76c4b1d9e40a61e0b1d4936d5275ce79a07e08f5d6ab68fed1",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_75.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",
@@ -4568,7 +4568,7 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "829ef98fa493e6bc8da482a9fe5b1267c5b11832c078e45acf25c1f5a8c05951",
+      "sha256": "50d8d251d2ebb63745f38bd25bf5a679d1ebeecfe97f12221e831b07c8be18cd",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_75.tlg",
       "mouth_source": "fgimage/04_野宮瑞人/瑞人1_45.tlg"
     },
@@ -4580,9 +4580,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "19a337691bca325f0321027011b39786206c536235e30da72aa0fdef53ecc59d",
+      "sha256": "273b162ac38d8c7931ca0314e3cc510e7442c7100a7a44a428aac70755935e15",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_75.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",
@@ -4592,7 +4592,7 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "a867b9f9858d2574873776f5cba54a7ae5849cf1d098d92bfabb4653884e86e9",
+      "sha256": "499aa5104373c6ec404f4df4c089728fdd8dfed66bb51e89cb6f9b552e003ada",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_75.tlg",
       "mouth_source": "fgimage/04_野宮瑞人/瑞人1_45.tlg"
     },
@@ -4604,9 +4604,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "f7504ca2b62b309e83068a7c5e9d8724542e5fd22f32bc7d16f8fec87e09ea94",
+      "sha256": "0e279867fbad578ff0a6fa01549d41d8f6821e00378efeec1bbc9cf5bac76372",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_75.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",
@@ -4616,7 +4616,7 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "b04343e2a602a44b2ad9e5e4555351032f4304dc66c08dbaaf229abb508c6ebc",
+      "sha256": "cc9165a70a43b88842e3b02a9e371617c03cfa5d3a48192f50b14e7513d395c9",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_75.tlg",
       "mouth_source": "fgimage/04_野宮瑞人/瑞人1_45.tlg"
     },
@@ -4628,9 +4628,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "7dcb7e2b30f203d68fc9c1e6327372ee8259ef2c4333a9119e6d135b206f8aab",
+      "sha256": "9e750011f4dcca30601b948e47628ee0e33bdbb5876b9a445f05fefae958ceb3",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_75.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",
@@ -4640,7 +4640,7 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "a35e9298e64757c5c82f1c766d8514ed515d0cc168abf08fad197d989603476a",
+      "sha256": "fe16343bd1b5cbe515fffa46f251e4de83a657288fdf6ff8e4bcf1b5e601dc9e",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_75.tlg",
       "mouth_source": "fgimage/04_野宮瑞人/瑞人1_45.tlg"
     },
@@ -4652,9 +4652,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "f9eb8da93d10b5552dc9282e3d18e449b63c7b6a488b9a30eb3e68592b8c98d7",
+      "sha256": "3a8e0f9864039f9ecef89f3d25f9866fa86df20b847d2d89cc945558e1c6bcc3",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_75.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",
@@ -4664,7 +4664,7 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "61a4a4e2ed16f2be3b0fd3073947d6648868dcac4b05c5cc08507f33d57d8689",
+      "sha256": "9dcc520833c84abbabbe8f54cb1070a5ef104e6ac229dfc1f48336bcafcdd754",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_75.tlg",
       "mouth_source": "fgimage/04_野宮瑞人/瑞人1_45.tlg"
     },
@@ -4676,9 +4676,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "8120a36985197e470bf44fc0f2e6dfacb9caa374fcb8fb80515b09eb0c1d0598",
+      "sha256": "1441059377a78806324ca603d64545ebc57792658cea1f8f31b76b71d8f4dbd0",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_75.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",
@@ -4688,7 +4688,7 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "8078144d0af2155a0039dd73f3dadcc3ca6bda2ee15f46f23f3a6560d5e006a6",
+      "sha256": "9464fe9ee47e21eef03c01f34719e2e90b6fda97d716a2fcfa5c88c5bb72ff4c",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_75.tlg",
       "mouth_source": "fgimage/04_野宮瑞人/瑞人1_45.tlg"
     },
@@ -4700,9 +4700,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "e12c37830f960c070a25c324aea565ea82f0c20070b4e4f74de0a09a6ed8c1dd",
+      "sha256": "254c1aa94a2236e7229964d3bb251d22ff7f6a7594129a6d7d3895eb764fea71",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_75.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",
@@ -4712,7 +4712,7 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "69a980ad459afc41c87a0fb8b2d583bcd2a733ff67b998ce184a51cfaa214ad6",
+      "sha256": "994e68203559340edf249270b7dccd0fb77b0ac5d759079e8bc4ed042eba275d",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_75.tlg",
       "mouth_source": "fgimage/04_野宮瑞人/瑞人1_45.tlg"
     },
@@ -4724,9 +4724,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "2517d8fd6d48af5c6e26949de4e2875d0ea2a78c856c5bf529e2c44ca772e209",
+      "sha256": "07149095f08f13b0211360a0c4dc6f4e55b2140a78887734084e2668012b6bcf",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_75.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",
@@ -4736,7 +4736,7 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "21e420fad49aa0dbd8e219680ad49c7f08211ab267db5790b9c14f66e3e7782e",
+      "sha256": "31b4ebb5e29041728ea28224234d91344fcd4292b35f64d05023900680e4b865",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_75.tlg",
       "mouth_source": "fgimage/04_野宮瑞人/瑞人1_45.tlg"
     },
@@ -4748,9 +4748,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "7087334145c70a370fcf29bd39b905b55fb3f84f90e19193e484328845209d86",
+      "sha256": "2d741383a9748ffa30c5914d16681fd14918dd529b6a077a46dbdaa49e27c3c6",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_75.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",
@@ -4760,7 +4760,7 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "7613bd7ee4cf248de11a56f5d16afa8263a562d36573efc480417772256e9068",
+      "sha256": "64a3b4c98733f03ae996bfd10ed86434c72f8a08bccf52c2e92974e188e1ff05",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_75.tlg",
       "mouth_source": "fgimage/04_野宮瑞人/瑞人1_45.tlg"
     },
@@ -4772,9 +4772,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "f292dadefba07c34e2f5f5d2ecb913b0165b2f16ebb5397e09815c78ef4ca850",
+      "sha256": "f028917e6bea7c578d31a236ac6d46f7cf36f195220f9e46dc10a30a917aae4b",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_75.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",
@@ -4784,7 +4784,7 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "7fdeb092d0cbd6632114721f87477220edea49df54c4995fe489eaa9151ea80d",
+      "sha256": "28bad7d4f19ba8623b91272f1abc380a44db264133ad98cbbc54dcb8e32ffb97",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_75.tlg",
       "mouth_source": "fgimage/04_野宮瑞人/瑞人1_45.tlg"
     },
@@ -4796,9 +4796,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "3a569b62e87e10337ed85ee46e04f293828530b9e70debfc83f755eec51722ad",
+      "sha256": "98d1c45ca5dd5872ee0a224e55c51dab8a6146127b93fbb8d3da117079e53708",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_75.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",
@@ -4808,7 +4808,7 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "58d518cd01fd0229b5297990079875ec262873301aa368c906ac6e192ba43e25",
+      "sha256": "7f872315bfa51e5c6f8b8a5f44c08225e31451e5edbe12ea2a3c00c9d87ed229",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_75.tlg",
       "mouth_source": "fgimage/04_野宮瑞人/瑞人1_45.tlg"
     },
@@ -4820,9 +4820,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "f0d2191fe42188dc27e3d686b8835403788dc032f5c077ac98aa0b72c261dc86",
+      "sha256": "6d2da32cadf6e5704cdf5f78bee5b86913cbb7a1601aa4db50523e2644d17fae",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_75.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",
@@ -4832,7 +4832,7 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "e6c4af790becb28f9c48832aa0bd59bb6465122f659d290334664268a1b9ad72",
+      "sha256": "e5c75dff16b1296986a94028c8e9e46a70e2bc7b57e64abb0f19dfc8852daee5",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_80.tlg",
       "mouth_source": "fgimage/04_野宮瑞人/瑞人1_45.tlg"
     },
@@ -4844,9 +4844,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "114871c0cd50568c3f029ad61c6791f610ee32087d961b744755afca0a072282",
+      "sha256": "869a4979beca2f87382a337b4d7e025da9beed73a827d0c2d21c5a58dbd02cb1",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_80.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",
@@ -4856,7 +4856,7 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "3ec54359fc09ca52170d6792a5dd9a96a457a4d674e5d42d7674c25a620be156",
+      "sha256": "c9ab3317bb0e30bfec91a402227e7ca3447e593012ded0f6646d2bf06032ce0b",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_80.tlg",
       "mouth_source": "fgimage/04_野宮瑞人/瑞人1_45.tlg"
     },
@@ -4868,9 +4868,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "044accaed509d0bc421179afaeb38b890e2a328aed53acf7d6163bb4b49dc6e4",
+      "sha256": "557b4076e7f4de05d57952d6a8e873327cf0794ca6d87a72eddc15ad70299aed",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_80.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",
@@ -4880,7 +4880,7 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "47c0e443a13f597d5a8b05a79d5e62e5d746b75ca1853bd6856b1e24cbb2577f",
+      "sha256": "79634ba3223602502e6cc0d907309bb1db3c6679f9df71ebb8b15be58515ecdd",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_80.tlg",
       "mouth_source": "fgimage/04_野宮瑞人/瑞人1_45.tlg"
     },
@@ -4892,9 +4892,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "8c0289f2acfda8d890728732cb98a81bac69e426c3e7b63bb3e6a4c6a2767f3a",
+      "sha256": "22635a3b7eff2ee5334dd741e74ee31ef87dfd487125ae23bc774f82a83e03f2",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_80.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",
@@ -4904,7 +4904,7 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "f64e322ba0e58d2a553084f2706c8206c858b18e6eb546ea2902657c54871a0c",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_80.tlg",
       "mouth_source": "fgimage/04_野宮瑞人/瑞人1_45.tlg"
     },
@@ -4916,9 +4916,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "d189f9dd7ed29a809adf776c68792153cba1658a7f47d16df98777b760a4e803",
+      "sha256": "26b8831e0877a26f2aa4927884256ca974a788a1945c090f932b1aee542c9749",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_80.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",
@@ -4940,9 +4940,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "87ba084ace65012bdcf9ff663e35ac33100ff30c04c0e2964e9ac01323419961",
+      "sha256": "f5fd1cc68f0a14104bff03abcabb95b320824d20860f69a899a0bd6a3df6f99c",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_80.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",
@@ -4964,9 +4964,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "3a75217c90ed43394d92fb2a0ba1322bb05ce8de8064eeb748b0a4444d0820f7",
+      "sha256": "43eae3652549594e1498824fd41abd55cc58ed0df658e98ebac2bb391d7005f3",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_80.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",
@@ -4988,9 +4988,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "a398ef337ab0b80e0658782902eb79f1b03b56f21c42f3d45f0b5637fa854c72",
+      "sha256": "dd0118aeac52b70160eace549eb9495e4b6e812e6267a09be9ad2b777af5f534",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_80.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",
@@ -5012,9 +5012,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "1dc0fcc444392cb129bbd247c1ce799b122fd3dd52c862ed7ad246c73b0a3825",
+      "sha256": "d3b1effa0014ae1498f1d11d8e0f8beb4ac9bc8c0131270a6feccbda4014f42e",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_80.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",
@@ -5036,9 +5036,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "1f25f9419b1d21fe9015e11a98f9f07f39778d058be2bcbe9363b9e41ce93eaa",
+      "sha256": "bfb58aaab888353a13aabd57c67425528ced4011133387d9fe426d6adc4ed99c",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_80.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",
@@ -5060,9 +5060,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "0c068fb40305b5ace977b12133f644463f2f5196346c7864fc4bb6dbec1c8d79",
+      "sha256": "eea5a981ae20195d84f3c4284be1980c5591939f5083f4ca6cafc849715740f7",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_80.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",
@@ -5084,9 +5084,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "ad568dbf3bb599d10c4eca76c9b957a569dc6d50d69fde1247f92dd40286ff45",
+      "sha256": "1ccde95b4ad4fa56c656027f19ca43e6be14092bfb4328568c307f5fcb3f5e08",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_80.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",
@@ -5108,9 +5108,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "a41a55aff1aec812d20af76edc51dd6da26760a814e8bad35a29c6300990242c",
+      "sha256": "557b4076e7f4de05d57952d6a8e873327cf0794ca6d87a72eddc15ad70299aed",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_80.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",
@@ -5132,9 +5132,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "da7ad19b6db9af667262099bb206d61f39104a0cc88a9c820bf99e584a29c54c",
+      "sha256": "12f22ef4f88c6f50022d64057b77c9a978067412b533fc3b5e446ce6d0e4108b",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_80.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",
@@ -5156,9 +5156,9 @@
       "kind": "mouth_frame",
       "conversion": "Original body and expression composite; replace only mouth region with original closed/open feature crop",
       "evidence": "瑞人1.txt original offsets; two-frame mouth, not phoneme-level synthesis",
-      "sha256": "6dd8047ccb8079ead689fe47491834baec2f8b60bcf31e53910d01cce4ec9bc5",
+      "sha256": "0d4025a89adb7efcb66abb8eb2d498ca40b281eb78f41ab2996dc0bdaa94ec6c",
       "body_source": "fgimage/04_野宮瑞人/瑞人1_80.tlg",
-      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_28.tlg"
+      "mouth_source": "fgimage/04_野宮瑞人/瑞人1_31.tlg"
     },
     {
       "source_archive": "data.xp3",

@@ -37,10 +37,10 @@ $('btn-stop-voice').onclick=()=>{stopSpeech();$('voice-status').textContent='已
   async function testVoice(){const key=cleanKey($('set-minimax').value);Store.saveSettings({minimaxKey:key,minimaxRegion:'cn'});save();await GameAudio.test(key);}
   function stopSpeech(){GameAudio.stop();}
   function storyMode(){return prefs().voiceEnabled?'original':'off';}
-  async function playStoryLine(line){if(prefs().voiceEnabled)await GameAudio.speak(line.text,{minimaxKey:prefs().minimaxKey,modelKey:prefs().key,modelBase:prefs().base,modelName:prefs().model});}
+  async function playStoryLine(line){if(prefs().voiceEnabled)await (line.prepared?line.prepared.play():GameAudio.speak(line.text,{minimaxKey:prefs().minimaxKey,modelKey:prefs().key,modelBase:prefs().base,modelName:prefs().model}));}
   const speechServices={translate:async t=>t,synthesize:async(cid,text)=>{const clip=GameAudio.find(text);if(!clip)throw Error('当前台词没有匹配原声');return {file:clip.file};}};
   const storyPipeline={stop:()=>GameAudio.stop()};
-  function prepareStoryLine(){return null;}
+  function prepareStoryLine(line){if(!prefs().voiceEnabled)return null;return GameAudio.prepare(line.text,{minimaxKey:prefs().minimaxKey,modelKey:prefs().key,modelBase:prefs().base,modelName:prefs().model});}
   async function speak(cid,text){if(prefs().voiceEnabled)await GameAudio.speak(text,{minimaxKey:prefs().minimaxKey,modelKey:prefs().key,modelBase:prefs().base,modelName:prefs().model});}
 
   window.UnifiedUI={speechServices,openRoute,openChat,refreshSettings,savePreferences,testVoice,speak,stopSpeech,storyMode,playStoryLine,prepareStoryLine,applyAppearance,compressImage};

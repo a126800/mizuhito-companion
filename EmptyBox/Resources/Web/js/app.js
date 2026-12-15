@@ -65,7 +65,7 @@
   }
 
   function show(screen) {
-    if(screen!==el.chat){window.UnifiedUI?.stopSpeech();window.Voice?.stop?.();activeStoryLine=null;}
+    if(screen!==el.chat){window.MizuhitoPortrait?.stop('story-text');window.UnifiedUI?.stopSpeech();window.Voice?.stop?.();activeStoryLine=null;}
     [el.home, el.chat, el.settings].forEach(s => s.classList.remove('active'));
     screen.classList.add('active');
   }
@@ -249,6 +249,7 @@
     const say = spritePath(charId, key + '_say');
     el.sprite.src = (withSay && say) ? say : base;
     el.sprite.dataset.key = key;
+    window.MizuhitoPortrait?.set((set||'mizuhito_kimono').replace('mizuhito_',''),key);
     updateEarring(charId, set);
     if (el.sprite.complete) el.sprite.style.opacity = '1';
     if (withSay && say) {
@@ -652,7 +653,7 @@
     setTimeout(() => { try { if (el.sprite.getAttribute('src')) el.sprite.style.opacity = '1'; } catch (e) {} }, 260);
     if (!el.sprite.dataset.hooked) {
       el.sprite.dataset.hooked = '1';
-      el.sprite.addEventListener('mizuhito', () => {
+      el.sprite.addEventListener('load', () => {
         el.sprite.style.opacity = '1';
         setTimeout(() => { window.__spriteBaseH = el.sprite.getBoundingClientRect().height; }, 60);
       });
@@ -833,7 +834,7 @@
   function finishTyping() {
     if (!lineTyping) return;
     clearTimeout(lineTimer);
-    lineTyping = false;
+    lineTyping = false;window.MizuhitoPortrait?.stop('story-text');
     if (el.lineTypingText) el.lineText.textContent = el.lineTypingText;
     el.lineHint.hidden = false;
     completeStoryVoice();
@@ -848,7 +849,7 @@
   }
 
   function showLine(m) {
-    window.UnifiedUI?.stopSpeech();window.Voice?.stop?.();
+    window.UnifiedUI?.stopSpeech();window.Voice?.stop?.();window.MizuhitoPortrait?.stop('story-text');
     if(m.role!=='user')m={...m,text:DialogueTags.clean(m.text),emotion:DialogueTags.emotion(m.text)||m.emotion};
     const c = C[current];
     const who = m.who || (m.role === 'user' ? '我' : (c ? c.name : ''));
@@ -879,6 +880,7 @@
     setDistance(m.emotion, m.text);
     setEmotion(current, m.emotion || c.defaultEmotion, true);
 
+    window.MizuhitoPortrait?.start('story-text');
     const chars = Array.from(shown);
     let i = 0;
     lineTyping = true;
@@ -889,7 +891,7 @@
       if (i < chars.length) {
         lineTimer = setTimeout(step, 26);
       } else {
-        lineTyping = false;
+        lineTyping = false;window.MizuhitoPortrait?.stop('story-text');
         el.lineHint.hidden = false;
         if (autoAdvance && lineQueue.length) {
           const completedLine=activeStoryLine;

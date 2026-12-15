@@ -20,7 +20,7 @@ jobs:
           set -euo pipefail
           sudo xcode-select -s /Applications/Xcode_26.6.app
           mkdir -p work/private
-          gh release download game-pack-v2 --pattern game-pack.zip --dir work/private
+          gh release download game-pack-v3 --pattern game-pack.zip --dir work/private
           unzip -q work/private/game-pack.zip -d work/private/pack
           python3 tools/inject_resources.py --pack work/private/pack
           python3 tools/check_mizuhito.py
@@ -39,7 +39,7 @@ jobs:
         run: |
           set -euo pipefail
           gh release create "ipa-${{ github.run_number }}" \
-            dist/Mizuhito-1.0-build32-iOS16.6.ipa dist/SHA256SUMS.txt \
+            dist/Mizuhito-1.0-build33-iOS16.6.ipa dist/SHA256SUMS.txt \
             --repo "$GITHUB_REPOSITORY" \
             --title "Private IPA build #${{ github.run_number }}" \
             --notes "Ad-hoc ARM64 IPA from commit $GITHUB_SHA. Game assets remain in this private repository."
