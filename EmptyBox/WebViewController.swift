@@ -351,6 +351,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         case "companion.pending": reply(id,result:ProactiveService.shared.takeCompanionPending())
         case "record.start": recording.start{ok,error in self.reply(id,result:ok,error:error)}
         case "record.stop": do{reply(id,result:try recording.stop())}catch{reply(id,error:error.localizedDescription)}
+        case "record.level": reply(id,result:recording.level())
         case "record.cancel": recording.cancel();reply(id,result:true)
         case "media.state":do{try media.update(args);reply(id,result:true)}catch{reply(id,error:error.localizedDescription)}
         case "netease.login":

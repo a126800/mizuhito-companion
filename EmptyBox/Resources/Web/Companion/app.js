@@ -661,15 +661,18 @@
 
   function segmentsOf(text, character, playerText) {
     const lines = String(text || "").split(/\n+/).map((l) => l.trim()).filter(Boolean);
-    return (lines.length ? lines : ["……"]).map((line, i) => {
+    const result = [];
+    for (const [i, line] of (lines.length ? lines : ["……"]).entries()) {
       const p = parseLine(line);
-      if (p.narrate) return p;
+      if (p.narrate) { result.push(p); continue; }
       if (!p.emotion || p.emotion === "neutral") {
         p.emotion = inferEmotion(p.text, character, i, playerText);
       }
       p.emotion = contextualEmotion(character, p.text, p.emotion, playerText);
-      return p;
-    });
+      const sentences = p.text.match(/[^。！？!?]+[。！？!?]+|[^。！？!?]+$/gu) || [p.text];
+      for (const sentence of sentences.map(s => s.trim()).filter(Boolean)) result.push({...p,text:sentence});
+    }
+    return result;
   }
 
   const preloadedImages = new Set();
@@ -1801,6 +1804,8 @@
     speechFrames: 0,
     silenceAt: 0,
     recordStartedAt: 0,
+    speechStartedAt: 0,
+    measureBusy: false,
     processing: false,
     muted: false,
     timer: null,
@@ -1811,10 +1816,13 @@
   function callAddLine(text, role) {
     const box = $("callTranscript");
     if (!box) return;
-    const line = document.createElement("div");
-    line.className = "call-line" + (role === "user" ? " user" : "");
-    line.textContent = text;
-    box.appendChild(line);
+    const parts = String(text || "").split(/(?<=[。！？!?])\s*|\n+/u).map(s=>s.trim()).filter(Boolean);
+    for (const part of (parts.length ? parts : [String(text || "")])) {
+      const line = document.createElement("div");
+      line.className = "call-line" + (role === "user" ? " user" : " assistant");
+      if (role !== "user") { const label=document.createElement("small");label.className="call-caption-label";label.textContent="瑞人 · 中文字幕";line.appendChild(label); }
+      const caption=document.createElement("span");caption.textContent=part;line.appendChild(caption);box.appendChild(line);
+    }
     box.scrollTop = box.scrollHeight;
   }
 
@@ -1952,7 +1960,7 @@
     return true;
   }
 
-  async function callSpeak(character,text){if(!state.voiceOn)return;await GameAudio.speak(text,{minimaxKey:state.profile.minimaxKey,modelKey:state.profile.apiKey,modelBase:state.profile.baseUrl,modelName:state.profile.model});}
+  async function callSpeak(character,text){if(!state.voiceOn)return;const restart=callState.active&&!!callState.recorder;if(restart){callState.recorder=null;await IOSCompanion.recordCancel().catch(()=>{});}try{await GameAudio.speak(text,{minimaxKey:state.profile.minimaxKey,modelKey:state.profile.apiKey,modelBase:state.profile.baseUrl,modelName:state.profile.model});}finally{if(restart&&callState.active&&!callState.processing)void callStartRecorder();}}
 
   async function callStopRecorder() {
     if(!callState.recorder)return;callState.recorder=null;
@@ -1960,7 +1968,7 @@
   }
   async function callStartRecorder() {
     if(!callState.active||callState.processing||callState.recorder)return;
-    try {await IOSCompanion.recordStart();callState.recorder={state:'recording'};$("callTalk").textContent="说完了";}
+    try {await IOSCompanion.recordStart();callState.recorder={state:'recording'};callState.recordStartedAt=Date.now();callState.speechStartedAt=0;$("callTalk").textContent="结束本句";callSetStatus("我在听，说话后会自动识别");}
     catch(error){callSetStatus(error.message);}
   }
   async function callProcessVoice(blob) {
@@ -2010,34 +2018,38 @@
       callState.silenceAt = 0;
       callState.speaking = false;
       callState.recordStartedAt = 0;
+      if(callState.active&&!callState.muted)void callStartRecorder();
     }
   }
 
-  function callMonitorTick() {
-    if (!callState.active || callState.processing || callState.muted) return;
-    if (!callState.analyser || !callState.data) return;
-    callState.analyser.getFloatTimeDomainData(callState.data);
-    let sum = 0;
-    for (let i = 0; i < callState.data.length; i++) sum += callState.data[i] * callState.data[i];
-    const rms = Math.sqrt(sum / callState.data.length);
+  async function callMonitorTick() {
+    if (!callState.active || callState.processing || callState.muted || !callState.recorder || callState.measureBusy) return;
+    callState.measureBusy=true;
+    let level;
+    try { level=Number(await IOSCompanion.recordLevel()); }
+    catch (_) { return; }
+    finally { callState.measureBusy=false; }
     const now = Date.now();
-    if (rms > 0.025) {
+    if (level > -42) {
       callState.silenceAt = 0;
       callState.speechFrames += 1;
-      if (!callState.speaking && callState.speechFrames >= 2) {
+      if (!callState.speaking && callState.speechFrames >= 3) {
         callState.speaking = true;
-        callStartRecorder();
+        callState.speechStartedAt=now;
+        callSetStatus("听到你说话了，停顿后会自动识别");
       }
     } else if (callState.speaking) {
       callState.speechFrames = 0;
       if (!callState.silenceAt) callState.silenceAt = now;
-      const tooLong = callState.recordStartedAt && now - callState.recordStartedAt > 20000;
-      if (now - callState.silenceAt > 1800 || tooLong) {
+      const enoughSpeech=now-callState.speechStartedAt>450;
+      const tooLong=now-callState.recordStartedAt>25000;
+      if ((now-callState.silenceAt>1100&&enoughSpeech)||tooLong) {
         callState.speaking = false;
-        callStopRecorder();
+        void callStopRecorder();
       }
     } else {
       callState.speechFrames = 0;
+      if(callState.recordStartedAt&&now-callState.recordStartedAt>25000){void (async()=>{callState.recorder=null;await IOSCompanion.recordCancel().catch(()=>{});await callStartRecorder();})();}
     }
   }
 
@@ -2067,7 +2079,7 @@
     const callFallback = characterAvatarFallback(character);
     setImageWithFallback($("callAvatar"), callPrimary, callFallback);
     setImageWithFallback($("callBg"), callPrimary, callFallback);
-    $("callTalk").textContent = "说话";
+    $("callTalk").textContent = "结束本句";
     $("callMute").classList.remove("off");
     $("callMute").textContent = "🎙";
     $("callSpeaker").classList.remove("off");
@@ -2081,7 +2093,9 @@
       callState.timer=setInterval(()=>{
         const sec=Math.floor((Date.now()-callState.startedAt)/1000);$("callTimer").textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');
       },1000);
-      $("callQuality").textContent="角色语音对话";callSetStatus("点击说话，结束后点说完了");
+      $("callQuality").textContent="角色语音对话 · 自动断句";callSetStatus("正在打开麦克风……");
+      await callStartRecorder();
+      callState.monitor=setInterval(()=>void callMonitorTick(),180);
       if(opts.opening){callAddLine(opts.opening,'assistant');await callSpeak(character,opts.opening);}
     }catch(error){callSetStatus(error.message);toast(error.message);setTimeout(hangupCall,1500);}
   }
@@ -2384,10 +2398,7 @@
         callState.speaking = false;
         callStopRecorder();
       } else {
-        callState.speaking = true;
-        callState.silenceAt = 0;
-        callState.speechFrames = 0;
-        callSetStatus("我在听，说完点“说完了”。");
+        callSetStatus("正在重新打开麦克风……");
         callStartRecorder();
       }
     });
@@ -2828,7 +2839,8 @@
   }
 
   document.addEventListener('persona-library-changed', () => { syncBackgroundConfig(); });
-  window.CompanionFeatures={state,showTab,openChat,saveProfile,dateStart,dateSend,
+  window.CompanionFeatures={state,showTab,openChat,saveProfile,dateStart,dateSend,startCall,hangupCall,
+    splitReply:text=>segmentsOf(text,'mizuhito').filter(s=>!s.narrate).map(s=>s.text),addCallCaption:callAddLine,
     resume:()=>importBackgroundPending(),snapshot:()=>({state,dateState}),
     testConnection,askAI,ttsFetch,transcribeVoice,renderHome,stopVoice,playUrl,translateLines};
   boot();
