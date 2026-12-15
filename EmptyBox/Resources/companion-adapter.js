@@ -229,7 +229,7 @@
       if(audio.id==='bgm')return; // Native BGM state is not listening-room metadata.
       const report=()=>{
         if(Date.now()-lastMedia<900&&!audio.paused)return;lastMedia=Date.now();
-        const title=document.getElementById('songTitle')?.textContent||document.getElementById('musicNow')?.textContent||'空盒子音乐';
+        const title=document.getElementById('songTitle')?.textContent||document.getElementById('musicNow')?.textContent||'瑞人伴侣音乐';
         request('media.state',{title,character:document.getElementById('whoName')?.textContent||document.getElementById('chatName')?.textContent||'',playing:!audio.paused,elapsed:audio.currentTime||0,duration:Number.isFinite(audio.duration)?audio.duration:0}).catch(()=>{});
       };
       for(const event of ['play','pause','timeupdate','loadedmetadata'])audio.addEventListener(event,report);

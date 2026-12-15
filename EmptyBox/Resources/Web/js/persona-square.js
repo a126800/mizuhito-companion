@@ -73,7 +73,7 @@
   }
   async function share(id){
     status('正在准备人设文件…');const text=library.exportCard(id);if(window.webkit?.messageHandlers?.emptybox&&window.IOSBridge){const result=await IOSBridge.request('persona.export',{text});status(result?.shared?'已完成分享':'分享已关闭；人设仍保存在本机');return;}
-    const blob=new Blob([text],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='EmptyBox-persona.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),3000);status('人设文件已导出');
+    const blob=new Blob([text],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='Mizuhito-persona.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),3000);status('人设文件已导出');
   }
   function editor(id=null,copy=null){
     view='editor';editing=id;const card=id?library.find(id):copy;cover=card?.cover||'';dirty=false;heading(id?'编辑人设':'创建人设');const box=body(),intro=node('div','ps-editor-intro');intro.append(node('h1','',id?'继续完善他的故事':'写下你心中的他'),node('p','ps-muted','直接粘贴人设正文，也可以从头写起。保存后再选择是否应用。'));box.appendChild(intro);

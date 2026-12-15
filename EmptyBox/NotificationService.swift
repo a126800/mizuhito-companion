@@ -27,7 +27,7 @@ enum NotificationService {
             guard allowed else{completion("通知权限未允许");return}
             let group=DispatchGroup();let lock=NSLock();var failure:String?
             for item in items.prefix(60){
-                let content=UNMutableNotificationContent();content.title=item["title"] as? String ?? "空盒子";content.body=item["body"] as? String ?? "";content.sound = .default
+                let content=UNMutableNotificationContent();content.title=item["title"] as? String ?? "瑞人伴侣";content.body=item["body"] as? String ?? "";content.sound = .default
                 if let extra=item["extra"] as? [String:Any]{content.userInfo=extra}
                 let schedule=item["schedule"] as? [String:Any] ?? [:]
                 guard let date=scheduledDate(schedule["at"]),date.timeIntervalSinceNow>0 else{failure="通知日期无效或已过期，未发送通知";continue}
@@ -55,7 +55,7 @@ enum NotificationService {
 
     static func scheduleDaily() {
         let content = UNMutableNotificationContent()
-        content.title = "空盒子 · 日常"
+        content.title = "瑞人伴侣 · 日常"
         content.body = "他还在等你。今天要不要去见一面？"
         content.sound = .default
         var date = DateComponents(); date.hour = 20; date.minute = 0

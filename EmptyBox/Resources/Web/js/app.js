@@ -1418,7 +1418,7 @@
     el.modalBody.innerHTML =
       '<div style="font-size:13px;line-height:2;color:#d9d2ee">' +
       '1. 打开手机「设置」<br>' +
-      '2. 应用管理 → 找到「空盒子日常 2.0」<br>' +
+      '2. 应用管理 → 找到「蝶之毒华之锁.伴侣」<br>' +
       '3. 特殊权限 / 其他权限 → 使用情况访问<br>' +
       '4. 允许<br><br>' +
       '不同品牌路径略有差异，也可以在设置顶部直接搜索「使用情况」。' +
@@ -1705,7 +1705,7 @@
           'padding:28px 22px;font:14px/1.9 system-ui,-apple-system,sans-serif;overflow:auto;';
         document.body.appendChild(box);
       }
-      box.innerHTML = '<div style="font-size:12px;letter-spacing:3px;color:#b49cff">EMPTY BOX</div>' +
+      box.innerHTML = '<div style="font-size:12px;letter-spacing:3px;color:#b49cff">蝶之毒 华之锁</div>' +
         '<h2 style="margin:10px 0 8px;font-size:22px">页面没能正常启动</h2>' +
         '<p style="color:#a8a0be;margin:0 0 16px">' + String(msg || '未知错误') + '</p>' +
         '<p style="color:#a8a0be;margin:0 0 10px">可以试试：</p>' +

@@ -85,7 +85,7 @@
   function importCard(raw) {
     if(typeof raw!=='string'||raw.length>350000)throw new Error('文件过大，请导入单份人设 JSON');
     let data;try{data=JSON.parse(raw);}catch(_){throw new Error('文件不是有效的 JSON 人设');}
-    if(!data||typeof data!=='object'||data.format!=='emptybox.persona'||data.version!==1)throw new Error('请选择空盒子导出的 v1 人设文件');
+    if(!data||typeof data!=='object'||data.format!=='emptybox.persona'||data.version!==1)throw new Error('请选择兼容的 v1 人设文件');
     return save(data.persona);
   }
   root.PersonaLibrary=Object.freeze({read,all,find,current,save,apply,reset,remove,prompt,resolve,exportCard,importCard,names:NAMES,ids:IDS});
