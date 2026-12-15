@@ -6,7 +6,7 @@
   dialog.id='persona-square';dialog.setAttribute('aria-labelledby','ps-title');
   dialog.innerHTML='<header class="ps-header"><button id="ps-back" class="ps-nav-back" type="button">返回</button><h2 id="ps-title">人设广场</h2><button id="ps-new" class="ps-nav-create" type="button">创建</button></header><p id="ps-status" class="ps-status" role="status" aria-live="polite"></p><div id="ps-body" class="ps-body"></div><footer id="ps-footer" class="ps-footer" hidden></footer>';
   document.body.appendChild(dialog);
-  let tab='hot',query='',sort='updated',view='list',editing='',cover='',dirty=false,origin=null;
+  let tab='mine',query='',sort='updated',view='list',editing='',cover='',dirty=false,origin=null;
   const labels=library.names;
   function node(tag,className,text){const el=document.createElement(tag);if(className)el.className=className;if(text!=null)el.textContent=text;return el;}
   function button(text,run,className=''){const el=node('button',className,text);el.type='button';el.onclick=()=>{try{const task=run();if(task?.catch)task.catch(error=>status(error.message,true));}catch(error){status(error.message,true);}};return el;}
@@ -19,7 +19,7 @@
   function open(){if(dialog.open)return;origin=document.activeElement;view='list';dirty=false;window.UnifiedUI?.stopSpeech();dialog.showModal();window.HomeCardVideos?.setCovered(true);renderList();$('ps-back').focus();}
   function activePanel(box){
     const panel=node('details','ps-active ps-current'),summary=node('summary','ps-current-summary');
-    summary.append(node('span','','当前角色人设'),node('small','',Object.keys(labels).filter(cid=>library.current(cid)).length+' / 3 已自定义'));panel.appendChild(summary);panel.id='ps-current';
+    summary.append(node('span','','当前角色人设'),node('small','',Object.keys(labels).filter(cid=>library.current(cid)).length+' / 1 已自定义'));panel.appendChild(summary);panel.id='ps-current';
     for(const cid of Object.keys(labels)){
       const card=library.current(cid),row=node('div','ps-active-row'),copy=node('span','ps-active-copy');
       copy.append(node('strong','',labels[cid]),node('small','',card?card.title:'原版人设'));row.appendChild(copy);
@@ -32,9 +32,9 @@
     view='list';heading('人设广场');const box=body(),intro=node('section','ps-intro');
     intro.append(node('p','ps-eyebrow','角色 · 灵感 · 陪伴'),node('h1','','给熟悉的他，新的故事'),node('p','ps-muted','挑选一份人设，或写下你心中的他。'));box.appendChild(intro);
     const tabs=node('div','ps-tabs');tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','人设分类');
-    for(const [id,title]of [['hot','热门'],['mine','我的人设']]){
+    for(const [id,title]of [['mine','我的人设']]){
       const b=button(title,()=>{tab=id;query='';renderList();$('ps-tab-'+id).focus();});b.id='ps-tab-'+id;b.setAttribute('role','tab');b.setAttribute('aria-selected',String(tab===id));b.setAttribute('aria-controls','ps-grid');b.tabIndex=tab===id?0:-1;
-      b.onkeydown=event=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();const next=event.key==='Home'?'hot':event.key==='End'?'mine':tab==='hot'?'mine':'hot';$('ps-tab-'+next).click();};tabs.appendChild(b);
+      b.onkeydown=event=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();const next='mine';$('ps-tab-'+next).click();};tabs.appendChild(b);
     }
     box.appendChild(tabs);
     const toolbar=node('div','ps-toolbar'),searchWrap=node('div','ps-search-wrap'),search=node('input');search.type='search';search.id='ps-search';search.placeholder='搜索名称、角色或关键词';search.setAttribute('aria-label','搜索人设');search.value=query;searchWrap.appendChild(search);toolbar.append(searchWrap,button('导入文件',()=>$('ps-import').click(),'ps-secondary'));box.appendChild(toolbar);
@@ -59,7 +59,7 @@
   function detail(id){
     const card=library.find(id);if(!card){renderList();status('这份人设已不存在',true);return;}view='detail';heading('人设详情');const box=body(),hero=node('section','ps-detail-hero');
     if(card.cover){const image=node('img','ps-cover');image.src=card.cover;image.alt=card.title+'封面';hero.appendChild(image);}
-    const copy=node('div','ps-detail-copy');copy.append(node('p','ps-eyebrow',card.source==='hot'?'热门人设':'我的人设'),node('h1','ps-detail-title',card.title));if(card.description)copy.appendChild(node('p','ps-detail-description',card.description));if(card.author)copy.appendChild(node('p','ps-muted','作者：'+card.author));hero.appendChild(copy);box.appendChild(hero);
+    const copy=node('div','ps-detail-copy');copy.append(node('p','ps-eyebrow','我的人设'),node('h1','ps-detail-title',card.title));if(card.description)copy.appendChild(node('p','ps-detail-description',card.description));if(card.author)copy.appendChild(node('p','ps-muted','作者：'+card.author));hero.appendChild(copy);box.appendChild(hero);
     const apply=node('section','ps-active ps-apply');apply.append(node('h3','','应用到角色'),node('p','ps-muted','只改变所选角色的人设，长期记忆与已有聊天保持不变。'));const checks=node('div','ps-checks');
     for(const cid of card.characters){const label=node('label','ps-check'),input=node('input');input.type='checkbox';input.value=cid;input.name='ps-apply';input.checked=library.current(cid)?.id===id;if(card.characters.length===1)input.checked=true;label.append(input,document.createTextNode(labels[cid]));checks.appendChild(label);}apply.append(checks,button('应用所选角色',()=>{const ids=[...checks.querySelectorAll('input:checked')].map(el=>el.value);library.apply(id,ids);status('已应用到 '+ids.map(cid=>labels[cid]).join('、')+'；记忆未改动');},'ps-primary'));box.appendChild(apply);
     const content=node('section','ps-content-panel'),contentHead=node('div','ps-section-heading');contentHead.append(node('h3','','完整人设'),button('复制全文',()=>copyText(card.content),'ps-text-button'));content.append(contentHead,node('div','ps-prose',card.content));box.appendChild(content);
@@ -94,7 +94,7 @@
     form.onsubmit=event=>{event.preventDefault();try{const card=library.save({title:$('ps-name').value,description:$('ps-description').value,author:$('ps-author').value,content:$('ps-content').value,cover,characters:[...form.querySelectorAll('[name=ps-character]:checked')].map(n=>n.value)},editing);dirty=false;document.activeElement?.blur();tab='mine';detail(card.id);status('已保存到我的人设；应用到角色后生效');}catch(error){status(error.message,true);}};box.appendChild(form);
   }
   $('ps-back').onclick=back;$('ps-new').onclick=()=>{if(discard())editor();};dialog.addEventListener('cancel',event=>{event.preventDefault();back();});$('persona-square-entry').onclick=open;
-  const group=document.createElement('section');group.className='group';group.innerHTML='<h3>角色人设</h3><p class="hint">独立于长期记忆，分别管理三个角色的人设。</p>';const settingsButton=button('打开人设广场',open,'btn ps-settings-row');settingsButton.id='settings-persona-square';group.appendChild(settingsButton);$('unified-settings-body')?.insertBefore(group,$('unified-settings-body').firstChild);
+  const group=document.createElement('section');group.className='group';group.innerHTML='<h3>角色人设</h3><p class="hint">独立于长期记忆，只管理野宫瑞人的人设。</p>';const settingsButton=button('打开人设广场',open,'btn ps-settings-row');settingsButton.id='settings-persona-square';group.appendChild(settingsButton);$('unified-settings-body')?.insertBefore(group,$('unified-settings-body').firstChild);
   function installBack(){const previousBack=window.__backHandler;window.__backHandler=()=>{if(dialog.open){back();return true;}return previousBack?.();};}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',installBack);else installBack();
   window.PersonaSquare=Object.freeze({open,close});

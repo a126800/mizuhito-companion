@@ -5,7 +5,7 @@ import Security
 // Background refresh is opportunistic on iOS, not an Android-style permanent service.
 final class ProactiveService {
     static let shared = ProactiveService()
-    static let identifier = "com.lily.emptybox.ios21.refresh"
+    static let identifier = "com.lily.mizuhito.companion.refresh"
     private let defaults = UserDefaults.standard
     private init() {
         let d=UserDefaults.standard
@@ -18,7 +18,7 @@ final class ProactiveService {
     private let queue = DispatchQueue(label: "emptybox.proactive")
 
     private func keyQuery() -> [String: Any] {
-        [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: "com.lily.emptybox.ios21.ai", kSecAttrAccount as String: "api-key"]
+        [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: "com.lily.mizuhito.companion.ai", kSecAttrAccount as String: "api-key"]
     }
 
     private func saveKey(_ key: String) {

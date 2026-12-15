@@ -23,7 +23,7 @@
   <section class="screen" id="screen-onboard">
   <div class="onboard">
     <div class="ob-step" id="ob-step1">
-      <div class="ob-kicker">EMPTY BOX · FIRST TIME</div>
+      <div class="ob-kicker">蝶之毒 华之锁 · 初见</div>
       <h1>先告诉我，<br />瑞人该怎么叫你</h1>
       <p class="ob-sub">告诉瑞人该怎么称呼你。</p>
       <label class="ob-label">瑞人叫你</label>
@@ -82,11 +82,12 @@
       <div id="activity-grid" class="activity-grid">
         <button data-route="date"><span class="activity-symbol">♡</span><strong>约会</strong><small>陪瑞人去一个地方</small></button>
         <button data-route="listen"><span class="activity-symbol">♫</span><strong>一起听歌</strong><small>音乐与本地歌单</small></button>
-        <button data-route="sleep"><span class="activity-symbol">☾</span><strong>睡眠陪伴</strong><small>横屏时钟与计时</small></button>
+        <button data-route="sleep"><span class="activity-symbol">☾</span><strong>睡眠陪伴</strong><small>瑞人在身边 · 时钟与计时</small></button>
+        <button id="persona-square-entry" type="button"><span class="activity-symbol">✧</span><strong>人设广场</strong><small>创建与管理瑞人的人设</small></button>
       </div>
     </section>
 
-    <button id="persona-square-entry" class="persona-home-entry" type="button"><span>人设广场</span><small>发现与自定义瑞人的性格</small><b aria-hidden="true">›</b></button>
+
     <footer class="home-foot">
       <span id="home-foot-text">野宫瑞人 · 陪伴 · 囚禁线</span>
       <span class="dot">·</span>
@@ -154,7 +155,11 @@
         <p class="hint">填入任意 OpenAI 兼容接口即可在后台生成对话（全程不会切到别的 App）；不填就用本地对话。</p>
         <label>接口地址 <input id="set-base" type="url" placeholder="https://api.deepseek.com/v1" /></label>
         <label>API Key <input id="set-key" type="password" placeholder="sk-..." /></label>
-        <label>模型 <input id="set-model" type="text" placeholder="deepseek-flash" /></label>
+        <label>模型 ID（可手填）<input id="set-model" type="text" placeholder="填写中转站实际提供的模型 ID" list="relay-model-ids" /></label>
+        <datalist id="relay-model-ids"></datalist>
+        <div class="row"><button class="btn" id="btn-fetch-models" type="button">获取 / 选择模型</button></div>
+        <label id="relay-model-label" hidden>可用模型<select id="relay-model-select" aria-label="选择中转站模型"></select></label>
+        <p class="status" id="relay-model-status" role="status"></p>
         <div class="row">
           <button class="btn" id="btn-test">测试连接</button>
           <span class="status" id="test-status"></span>
@@ -167,7 +172,7 @@
         
         <label class="toggle-row"><span>启用日语配音</span><input id="set-voice" type="checkbox"></label>
         
-        <p class="hint">瑞人原始日语录音；没有匹配原声的 AI 台词仅显示文字。</p>
+        <p class="hint">匹配台词使用原作配音；新对话通过 MiniMax 日语预设合成。</p>
         <div class="row"><button class="btn" id="btn-test-voice">试听日语配音</button><button class="btn ghost" id="btn-stop-voice">停止</button></div><p class="status" id="voice-status" role="status" aria-live="polite"></p>
       </div>
       <div class="group">
@@ -178,7 +183,7 @@
 
       <div class="group">
         <h3>记忆</h3>
-        <p class="hint">每个角色的对话与「游戏内记忆」都会保存在本机；聊天中会自动提取长期记忆。</p>
+        <p class="hint">原作记忆与本机聊天记忆分别保存；原作结局不会冒充你们已经经历的事情。</p>
         <div class="row" style="margin-bottom:12px">
           <button class="btn small" id="btn-mem-toggle">自动记忆：开</button>
           <button class="btn small" id="btn-memory-isolation" disabled>瑞人独立记忆</button>
@@ -218,8 +223,8 @@
 
       <div class="group about">
         <h3>关于</h3>
-        <p class="app-version">版本 2.2.2</p>
-        <p class="hint" id="about-author">作者：川野  抖音号：83462624018 本软件为同人二创，无偿分享，禁止倒卖！！</p>
+        <p class="app-version">版本 1.0</p>
+        <p class="hint" id="about-author">作者：川野 · 本软件为同人二创，禁止倒卖。</p>
         <p class="hint">同人向日常对话应用。人物与游戏资源来自本机《蝶の毒 華の鎖 幻想夜話》，资源私有注入。</p>
       </div>
     </div>
@@ -280,5 +285,6 @@
 <script src="js/speech-pipeline.js"></script>
 <script src="js/unified-ui.js"></script>
 <script src="js/persona-square.js"></script>
+<script src="js/mizuhito-settings.js"></script>
 </body>
 </html>

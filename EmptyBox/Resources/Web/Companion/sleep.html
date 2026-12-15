@@ -76,6 +76,8 @@
     .timers{bottom:calc(56px + env(safe-area-inset-bottom))}
     .message{bottom:calc(132px + env(safe-area-inset-bottom));font-size:13px}
   }
+#sleep-sprite{position:absolute;bottom:0;left:25%;height:92%;width:58%;object-fit:contain;object-position:center bottom;pointer-events:none;z-index:1;filter:drop-shadow(0 12px 30px rgba(0,0,0,.4))}.shade{z-index:2;pointer-events:none}.timers,.message,.tabs{z-index:3} @media(orientation:portrait){#sleep-sprite{left:5%;width:90%;height:78%}}
+#room>header{padding-top:calc(env(safe-area-inset-top) + 60px)} @media(orientation:landscape){#room>header{padding-top:calc(env(safe-area-inset-top) + 50px)}}
 </style>
 <link rel="stylesheet" href="ios-companion.css">
 <script src="ios-adapter.js"></script>
@@ -84,10 +86,10 @@
 <body>
 
 <div id="room" hidden>
-  <img id="bg" alt="">
+  <img id="bg" alt=""><img id="sleep-sprite" src="../GamePrivate/sprites/kimono/okfine.webp" alt="野宫瑞人在身边">
   <div class="shade"></div>
   <header>
-    <div class="who"><small>野宫瑞人 · 陪伴</small><strong id="name">Load</strong></div>
+    <div class="who"><small>野宫瑞人 · 陪伴</small><strong id="name">野宫瑞人</strong></div>
     <div style="display:flex;align-items:flex-start">
       <div class="clock"><strong id="clock">00:00:00</strong><small id="date"></small></div>
       <button class="exit" id="fullscreen" style="margin-left:6px">全屏</button>

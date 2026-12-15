@@ -269,7 +269,7 @@
     window.HomeCardVideos?.reset();
     el.cards.innerHTML = '';
     Object.values(C).forEach(c => {
-      const avatar = A.chars[c.spriteSet] && A.chars[c.spriteSet].avatar;
+      const avatar = Store.settings().companionProfile?.charAvatars?.mizuhito || 'GamePrivate/portraits/mizuhito.png';
       const lastMsg = Store.last(c.id);
       const memN = Store.memories(c.id).length;
       const card = document.createElement('button');
@@ -1562,6 +1562,7 @@
       const st = $('#test-status');
       st.textContent = '连接中…';
       try {
+        window.UnifiedUI?.savePreferences();
         const r = await AI.test();
         st.textContent = '连接成功：' + r;
         toast('AI 已就绪，去和他说说话吧');

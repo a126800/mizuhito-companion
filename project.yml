@@ -34,12 +34,12 @@ targets:
         buildPhase: resources
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.lily.emptybox.ios21
+        PRODUCT_BUNDLE_IDENTIFIER: com.lily.mizuhito.companion
         INFOPLIST_FILE: EmptyBox/Info.plist
         GENERATE_INFOPLIST_FILE: NO
         PRODUCT_NAME: EmptyBox
-        MARKETING_VERSION: '2.2.2'
-        CURRENT_PROJECT_VERSION: '31'
+        MARKETING_VERSION: '1.0'
+        CURRENT_PROJECT_VERSION: '32'
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
     scheme:
       testTargets: [EmptyBoxTests, EmptyBoxUITests]
@@ -51,7 +51,7 @@ targets:
       - target: EmptyBox
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.lily.emptybox.ios21.tests
+        PRODUCT_BUNDLE_IDENTIFIER: com.lily.mizuhito.companion.tests
         GENERATE_INFOPLIST_FILE: YES
   EmptyBoxUITests:
     type: bundle.ui-testing
@@ -61,6 +61,6 @@ targets:
       - target: EmptyBox
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.lily.emptybox.ios21.uitests
+        PRODUCT_BUNDLE_IDENTIFIER: com.lily.mizuhito.companion.uitests
         TEST_TARGET_NAME: EmptyBox
         GENERATE_INFOPLIST_FILE: YES

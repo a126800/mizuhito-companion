@@ -25,7 +25,7 @@
 
   const CHARACTERS = {mizuhito:{name:'野宫瑞人',tag:'NOMIYA MIZUHITO',sub:'温柔、飘忽的画家。',greeting:'……你来了。陪我坐一会儿吧。',persona:window.MizuhitoGame.persona}};
 
-  const EMO_MAP = {mizuhito:{normal:'normal',smile:'smile',happy:'happy',shy:'shy',shy2:'shy2',worry:'worry',sad:'sad',angry:'angry',eye:'eye',fun:'fun',think:'think',okfine:'okfine',cute:'cute',jealous:'worry',possessive:'eye',upset:'sad',cold:'eye',serious:'think'}};
+  const EMO_MAP = {mizuhito:{normal:'normal',smile:'smile',happy:'happy',shy:'shy',shy2:'shy2',worry:'worry',sad:'sad',angry:'angry',eye:'eye',fun:'fun',think:'think',okfine:'okfine',cute:'cute',eye_smile:'eye_smile',jealous:'worry',possessive:'eye',upset:'sad',cold:'eye',serious:'think'}};
 
   const LOOKS = {mizuhito:{outfits:window.MizuhitoGame.outfits,backgrounds:window.MizuhitoGame.scenes,defaultOutfit:'kimono',defaultBg:'room'}};
 
@@ -114,7 +114,7 @@
     return String(month).padStart(2, "0") + "-" + String(day).padStart(2, "0");
   }
 
-  function normalizeProfile(raw){const p={...DEFAULT_PROFILE,...raw};p.name=String(p.name||'');p.minimaxKey=String(p.minimaxKey||'');p.voiceEnabled=!!p.voiceEnabled;p.charAvatars={};p.voices={};p.jealousy=false;p.lockEnabled=false;p.lockApps=[];p.usageAccess=false;p.bgmVolume=Math.max(0,Math.min(1,Number(p.bgmVolume)||.35));return p;}
+  function normalizeProfile(raw){const p={...DEFAULT_PROFILE,...raw};p.name=String(p.name||'');p.minimaxKey=String(p.minimaxKey||'');p.voiceEnabled=!!p.voiceEnabled;p.charAvatars={mizuhito:raw?.charAvatars?.mizuhito||''};p.voices={};p.jealousy=false;p.lockEnabled=false;p.lockApps=[];p.usageAccess=false;p.bgmVolume=Math.max(0,Math.min(1,Number(p.bgmVolume)||.35));return p;}
 
   function favoriteLine(fav) {
     fav = fav || {};
@@ -126,7 +126,7 @@
 
   const LOAD_DEEP_PERSONA = '';
 
-  function systemPrompt(character,includeTime=true){return (includeTime?timeContext():'')+(window.PersonaLibrary?.prompt('mizuhito')||CHARACTERS.mizuhito.persona)+' 当前对方称呼：'+(state.profile.name||'你')+'。每轮1–3句，句首使用[emotion:normal][action:none]等标签。不替对方说话。记忆只来自当前瑞人真实对话，不读取封存聊天、旧人设或其他角色记录。原作结局不是当前已发生事实。';}
+  function systemPrompt(character,includeTime=true){return (includeTime?timeContext():'')+(window.PersonaLibrary?.prompt('mizuhito')||CHARACTERS.mizuhito.persona)+' 可用表情标签：normal、smile、happy、worry、sad、angry、eye、think、shy、fun、cute、okfine。根据情绪切换，不要始终 normal。对方喜好：'+JSON.stringify(state.profile.favorites||{})+'【原作资料，非当前共同经历】'+JSON.stringify(window.MizuhitoGame?.originalMemories||[])+' 当前对方称呼：'+(state.profile.name||'你')+'。每轮1–3句，句首使用[emotion:normal][action:none]等标签。不替对方说话。记忆只来自当前瑞人真实对话，不读取封存聊天、旧人设或其他角色记录。原作结局不是当前已发生事实。';}
 
   function endpoint(base) {
     if(window.ModelAPI)return ModelAPI.url(base||DEFAULT_PROFILE.baseUrl);
@@ -587,7 +587,7 @@
 
   async function ttsFetch(character,text){const clip=GameAudio.find(text);if(clip)return '../GamePrivate/'+clip.file;const jp=await GameAudio.translate(text,{modelKey:state.profile.apiKey,modelBase:state.profile.baseUrl,modelName:state.profile.model});const out=await IOSCompanion.request('minimax.tts',{key:state.profile.minimaxKey,region:'cn',text:jp,voice:GameAudio.preset,model:'speech-02-hd',speed:.92});return 'data:audio/mpeg;base64,'+out.data;}
 
-  async function playUrl(url,character){state.lastVoiceUrl=url;if(url.startsWith('data:'))return IOSCompanion.request('voice.play',{data:url.split(',')[1]});return GameAudio.speak(url,{minimaxKey:state.profile.minimaxKey,modelKey:state.profile.apiKey,modelBase:state.profile.baseUrl,modelName:state.profile.model});}
+  async function playUrl(url,character){state.lastVoiceUrl=url;if(url.startsWith('data:'))return IOSCompanion.request('voice.play',{data:url.split(',')[1]});const file=url.split('GamePrivate/')[1];if(!file)throw Error('音频路径无效');return GameAudio.play(file);}
 
   async function speakReply(character,text,prepared=null){if(!state.voiceOn)return;return (prepared?prepared.play():GameAudio.speak(plainDialogue(text,character),{minimaxKey:state.profile.minimaxKey,modelKey:state.profile.apiKey,modelBase:state.profile.baseUrl,modelName:state.profile.model}));}
   async function animateAndSpeak(character,text){
@@ -691,7 +691,7 @@
     setTimeout(() => img.classList.remove("act-" + a), 1300);
   }
 
-  function setSprite(character,emotion){const key=(EMO_MAP.mizuhito[String(emotion||'normal').toLowerCase()]||'normal'),look=getLook('mizuhito');state.emotion.mizuhito=key;const img=$('sprite');img.onerror=()=>toast('缺少瑞人原始立绘，请检查私有资源包');img.src='../GamePrivate/sprites/'+look.outfit+'/'+key+'.webp';}
+  function setSprite(character,emotion){const key=(EMO_MAP.mizuhito[String(emotion||'normal').toLowerCase()]||'normal'),look=getLook('mizuhito');state.emotion.mizuhito=key;const img=$('sprite');img.onerror=()=>toast('缺少瑞人原始立绘，请检查私有资源包');img.src='../GamePrivate/sprites/'+look.outfit+'/'+key+'.webp';window.MizuhitoPortrait?.set(look.outfit,key);}
 
   function applyLook(character) {
     const cfg = LOOKS[character] || LOOKS.mizuhito;
@@ -712,6 +712,9 @@
     const look = getLook(state.current);
     const body = $("lookBody");
     body.innerHTML = "";
+    const expressionTitle=document.createElement('div');expressionTitle.className='look-sec';expressionTitle.textContent='表情';body.appendChild(expressionTitle);
+    const expressions=document.createElement('div');expressions.className='chips';
+    for(const [id,name] of Object.entries({normal:'平静',smile:'微笑',happy:'开心',worry:'担忧',sad:'忧伤',angry:'生气',eye:'移开视线',think:'认真',shy:'害羞',fun:'轻笑',cute:'笑颜',okfine:'闭眼',eye_smile:'侧目'})){const b=document.createElement('button');b.className='chip'+(state.emotion.mizuhito===id?' active':'');b.dataset.emotion=id;b.textContent=name;expressions.appendChild(b);}body.appendChild(expressions);
     if (cfg.outfits.length) {
       const label = document.createElement("div");
       label.className = "look-sec";
@@ -1587,7 +1590,7 @@
     const heldAction = (spoken.find((s) => s.action) || {}).action || "";
     setSprite(character, heldEmotion);
     setAction(heldAction);
-    $("sprite").classList.add("talking");
+    $("sprite").classList.add("talking");window.MizuhitoPortrait?.start("text");
     for (const seg of segs) {
       if (state.current !== character || $("screen-chat").hidden) break;
       const row = messageRow("assistant", character);
@@ -1596,7 +1599,7 @@
       box.scrollTop = box.scrollHeight;
       await sleep(700);
     }
-    $("sprite").classList.remove("talking");
+    $("sprite").classList.remove("talking");window.MizuhitoPortrait?.stop("text");
   }
 
   async function send() {
@@ -1844,9 +1847,9 @@
     el.src = primary || fallback || "";
   }
 
-  function characterAvatarUrl(character,useCustom){return '../GamePrivate/sprites/'+getLook('mizuhito').outfit+'/normal.webp';}
+  function characterAvatarUrl(character,useCustom){return (useCustom!==false&&state.profile.charAvatars?.mizuhito)||'../GamePrivate/portraits/mizuhito.png';}
 
-  function characterAvatarFallback(character){return '../GamePrivate/sprites/kimono/normal.webp';}
+  function characterAvatarFallback(character){return '../GamePrivate/portraits/mizuhito.png';}
 
   const incomingState = {
     active: false,
@@ -2196,6 +2199,7 @@
       if (!el) return;
       if (el.dataset.outfit) setLook("outfit", el.dataset.outfit);
       if (el.dataset.bg) setLook("bg", el.dataset.bg);
+      if (el.dataset.emotion) { setSprite(state.current,el.dataset.emotion);renderLookPanel(); }
     });
     if ($("lockOverlayPerm")) {
       $("lockOverlayPerm").addEventListener("click", () => {

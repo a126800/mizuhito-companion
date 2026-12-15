@@ -104,6 +104,22 @@ body.unified-route.sprite-full:not(.art-full) #screen-chat .conversation{positio
 @media(max-height:740px){.unified-route #screen-chat .chat-head p{display:none}.unified-route #screen-chat .chat-head h2{font-size:18px}.unified-route #screen-chat .chat-head .top-actions{padding-top:4px}}
 
 /* Mizuhito conversation: distinct art and dialogue surfaces, with a calmer phone layout. */
+/* A dialog has its own viewport scroll owner: never squeeze source controls into one row. */
+.mizuhito-modal-panel{position:fixed!important;z-index:10020!important;left:14px!important;right:14px!important;top:calc(env(safe-area-inset-top) + 72px)!important;bottom:calc(env(safe-area-inset-bottom) + 16px)!important;width:auto!important;max-width:540px;max-height:none!important;margin:0 auto;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;box-shadow:0 0 0 100vmax rgba(0,0,0,.48)}
+.mizuhito-modal-panel .look-head{position:sticky;top:-12px;z-index:2;background:var(--ui-surface);padding:10px 0;gap:12px}
+.mizuhito-modal-panel .music-list{display:block;max-height:none!important;overflow:visible!important;min-width:0;padding:8px 0}
+.mizuhito-modal-panel .music-controls{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:center;min-width:0;padding:12px 0}
+.mizuhito-modal-panel .music-controls label,.mizuhito-modal-panel .music-controls p{grid-column:1/-1;min-width:0;width:100%;white-space:normal;overflow-wrap:break-word}
+.mizuhito-modal-panel .music-controls label{display:block!important;font-size:14px}
+.mizuhito-modal-panel .music-controls button{font-size:14px}
+.mizuhito-modal-panel .music-controls button{min-width:0;min-height:44px;padding:10px 8px;white-space:normal}
+.mizuhito-modal-panel .music-controls select{display:block;width:100%;min-width:0;max-width:100%;min-height:44px;margin-top:8px;background:var(--ui-bg);color:var(--ui-text);border:1px solid var(--ui-line);border-radius:10px;padding:8px}
+.mizuhito-modal-panel .music-controls p{margin:0;line-height:1.6;font-size:12px}
+.mizuhito-modal-panel .music-item{min-height:48px;padding:12px;min-width:0}
+.mizuhito-modal-panel .music-item span{overflow-wrap:anywhere;min-width:0}.mizuhito-modal-panel .music-item small{flex:none}
+.mizuhito-modal-panel .music-now{white-space:normal;line-height:1.6;min-height:40px}
+#mizuhito-personal-settings input{width:100%}.activity-grid #persona-square-entry{margin:0}
+@media(orientation:landscape){.mizuhito-modal-panel{top:calc(env(safe-area-inset-top) + 14px)!important;bottom:calc(env(safe-area-inset-bottom) + 14px)!important}}
 .unified-route:not(.art-full):not(.sprite-full) #app{width:min(100%,1280px);padding-left:clamp(14px,2.4vw,30px);padding-right:clamp(14px,2.4vw,30px)}
 .unified-route:not(.art-full):not(.sprite-full) .topbar{min-height:68px;gap:14px;padding-bottom:12px}
 .unified-route:not(.art-full):not(.sprite-full) .chat-screen{padding-top:16px}

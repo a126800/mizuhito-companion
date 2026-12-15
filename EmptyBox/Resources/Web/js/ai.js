@@ -2,7 +2,7 @@
 const AI = (() => {
   const EMOTIONS = ['neutral', 'smile', 'happy', 'shy', 'sad', 'angry', 'worried', 'surprised', 'thinking', 'loving'];
 
-  function playerCard(c){return '对方称呼：'+(Store.profile().names?.mizuhito||'你')+'。不要编造对方经历。';}
+  function playerCard(c){return '对方称呼：'+(Store.profile().names?.mizuhito||'你')+'。对方喜好：'+JSON.stringify(Store.settings().companionProfile?.favorites||{})+'。不要编造对方经历。';}
 
   function longTerm(c) {
     const mems = Store.memories(c.id);
@@ -109,7 +109,7 @@ const AI = (() => {
     }
   }
 
-  function systemPrompt(c,userText){return [window.PersonaLibrary?.prompt('mizuhito')||c.identity,timeBlock(c),locationBlock(c),longTerm(c),playerCard(c),'只根据当前瑞人对话整理记忆；旧聊天封存区、人设、剧情结局不是用户事实。回复1–3句，第一行为<emotion>normal</emotion>。'].join('\n');}
+  function systemPrompt(c,userText){return [window.PersonaLibrary?.prompt('mizuhito')||c.identity,timeBlock(c),locationBlock(c),longTerm(c),'【原作资料，非当前共同经历】'+(c.memories||[]).join('\n'),playerCard(c),'只根据当前瑞人对话整理记忆；旧聊天封存区、人设、剧情结局不是用户事实。回复1–3句，第一行使用 <emotion>smile</emotion> 等情绪标签，可用 normal、smile、happy、shy、sad、angry、worried、serious，根据真实情绪选择。'].join('\n');}
 
   function ownHistory(c, limit) {
     limit = limit || 18;

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>一起听歌 · Empty Box</title>
+<title>一起听歌 · 野宫瑞人</title>
 <style>
   :root{color-scheme:dark;--bg:#0b080d;--panel:#18121c;--text:#f2edf6;--muted:#a79bae;--accent:#ff5c8a;--accent2:#b58cff;--line:rgba(255,255,255,.11)}
   *{box-sizing:border-box}
@@ -102,13 +102,14 @@
 .netease-account{background:var(--ui-surface,#181620);border:1px solid var(--ui-line,#393243);border-radius:18px;padding:16px;margin:16px 0;color:var(--ui-text,#f3eff9)}
 .netease-account h2{font:600 17px -apple-system,sans-serif;margin:0 0 8px}.netease-account p{font-size:13px;line-height:1.65;overflow-wrap:anywhere}.netease-actions,.music-source-tabs{display:flex;gap:8px;flex-wrap:wrap}
 .netease-actions button,.music-source-tabs button{min-height:44px;padding:10px 12px;color:var(--ui-text,#f3eff9);background:var(--ui-raised,#211e2d);border:1px solid var(--ui-line,#393243);border-radius:12px;font:14px -apple-system,sans-serif}.music-source-tabs{margin-top:18px}.music-source-tabs .active{border-color:var(--ui-accent,#b9a5ff)}
+.page{padding-top:calc(env(safe-area-inset-top) + 54px)}.embedded .page{padding-top:0}.person img,.vinyl img{object-position:center center}
 </style>
 <link rel="stylesheet" href="ios-companion.css">
 <script src="ios-adapter.js"></script>
 <link rel="stylesheet" href="../css/unified.css">
 </head>
 <body>
-<div class="bg"><img id="bgImg" src="../GamePrivate/sprites/kimono/normal.webp" alt=""></div>
+<div class="bg"><img id="bgImg" src="../GamePrivate/portraits/mizuhito.png" alt=""></div>
 <div class="page">
   <div id="gate" class="gate">
     <div class="top">
@@ -120,7 +121,7 @@
     <p>他会在旁边陪你听。可以导入自己的歌，歌只保存在这台设备。</p>
     <div class="choices">
       <button class="choice" data-char="mizuhito">
-        <img src="../GamePrivate/sprites/kimono/normal.webp" alt="">
+        <img src="../GamePrivate/portraits/mizuhito.png" alt="">
         <span><b>野宫瑞人</b><small>温柔、飘忽的画家</small></span>
         <span class="go">›</span>
       </button>
@@ -159,7 +160,7 @@
         <span id="meName">你</span>
       </div>
       <div class="person">
-        <img id="whoAvatar" src="../GamePrivate/sprites/kimono/normal.webp" alt="野宫瑞人">
+        <img id="whoAvatar" src="../GamePrivate/portraits/mizuhito.png" alt="野宫瑞人">
         <span id="whoName">野宫瑞人</span>
       </div>
     </div>
@@ -174,7 +175,7 @@
     <div class="now-card">
       <div class="visual">
         <div class="vinyl" id="vinyl">
-          <img id="cover" src="../GamePrivate/sprites/kimono/normal.webp" alt="cover">
+          <img id="cover" src="../GamePrivate/portraits/mizuhito.png" alt="cover">
         </div>
       </div>
       <div class="bubble" style="margin:0 auto 10px;max-width:100%;text-align:center"><b id="bubbleName">野宫瑞人</b><span id="bubbleText">……你选吧，我听着。</span></div>
@@ -224,7 +225,7 @@
 </div>
 <script>
 (() => {
-  const CHARACTERS={mizuhito:{name:"野宫瑞人",img:"../GamePrivate/sprites/kimono/normal.webp",lines:["……你选吧，我听着。","这首，我也想听。"]}};
+  const CHARACTERS={mizuhito:{name:"野宫瑞人",img:"../GamePrivate/portraits/mizuhito.png",lines:["……你选吧，我听着。","这首，我也想听。"]}};
   const ME_FALLBACK = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
     '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200">' +
     '<rect width="200" height="200" fill="#2a2131"/>' +
@@ -488,6 +489,7 @@
 
   function setProfileImage(image,source) {if(image.getAttribute('src')!==source)image.src=source;}
   function renderListeningProfile() {
+    const customCover=profile?.charAvatars?.mizuhito;if(!tracks[current]?.cover)$("cover").src=customCover||CHARACTERS.mizuhito.img;
     const custom = profile && profile.charAvatars && profile.charAvatars[char];
     setProfileImage($("meAvatar"), profile.avatar || ME_FALLBACK);
     $("meName").textContent = String(profile.names?.[char] || profile.name || "你").trim() || "你";
@@ -585,7 +587,7 @@
     e.target.value = "";
     if (!file || current < 0) return;
     if (!file.type.startsWith("image/")) return;
-    tracks[current].cover = await new Promise((resolve,reject)=>{const r=new FileReader();r.onmizuhito=()=>resolve(r.result);r.onerror=()=>reject(new Error("封面读取失败"));r.readAsDataURL(file);});
+    tracks[current].cover = await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(new Error("封面读取失败"));r.readAsDataURL(file);});
     if (!db) db = await openDB();
     await new Promise((resolve, reject) => {
       const tx = db.transaction(STORE, "readwrite");

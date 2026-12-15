@@ -7,7 +7,8 @@ expressions=['normal','smile','happy','worry','sad','angry','eye','think','shy',
 scenes=[{'id':'home','name':'瑞人的房间·昼','bg':'room','weight':8,'why':'在瑞人的房间','notes':['……你来了。'] }]
 scenes += [{'id':s['id'],'name':s['name'],'bg':s['id'],'weight':2,'why':'去了'+s['name'],'notes':['我在这里。……你来吧。']} for s in config['scenes'] if s['id']!='room']
 char={'id':'mizuhito','name':'野宫瑞人','alias':['瑞人'],'callUser':'你','title':'野宫瑞人','tagline':'……你来了。陪我坐一会儿吧。','color':'#7b5cff','accent':'#b6a6ff','spriteSet':'mizuhito_kimono','defaultEmotion':'normal','defaultBg':'room','bgs':[s['id'] for s in config['scenes']],'identity':config['persona'],'personality':['温柔、飘忽，带着倦意；画画是他的真心。'],'style':['说话轻而慢，短句，保留停顿。'],'memories':[],'examples':['……你来了。','慢慢说，我听着。'],'openers':['……你来了。陪我坐一会儿吧。'],'topics':['今天想画什么？','陪我坐一会儿','去庭园看看'],'places':scenes,'noteChance':0,'outfits':{'home':['mizuhito_kimono'],'out':['mizuhito_kimono','mizuhito_haori','mizuhito_tuxedo']},'voice':{}}
-assets={'chars':{},'bg':{}}
+char['memories']=['【原作资料 · '+m['source']+'】'+m['title']+'：'+m['text'] for m in config.get('originalMemories',[])]
+assets={'chars':{},'bg':{},'cg':{'mizuhito':['GamePrivate/'+c['file'] for c in config.get('cg',[])]}}
 for outfit in outfits:
  key='mizuhito_'+outfit
  assets['chars'][key]={'avatar':'GamePrivate/sprites/'+outfit+'/normal.webp','expressions':{x:'GamePrivate/sprites/'+outfit+'/'+x+'.webp' for x in expressions}}

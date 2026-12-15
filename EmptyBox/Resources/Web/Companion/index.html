@@ -23,7 +23,7 @@
   <header class="topbar">
     <button class="iconbtn" id="backBtn" hidden aria-label="返回">‹</button>
     <div class="brand">
-      <div class="mark">EB</div>
+      <img class="mark" src="icon-192.png" alt="蝶之毒华之锁">
       <div>
         <h1>蝶之毒华之锁.伴侣</h1>
         <p>野宫瑞人 · 陪伴</p>
@@ -126,7 +126,7 @@
             <strong>原版背景音乐</strong>
             <button class="iconbtn" id="closeMusic" aria-label="关闭">×</button>
           </div>
-          <div class="music-now" id="musicNow">未选择</div><section class="music-controls"><label>瑞人原声<select id="original-voice" aria-label="瑞人游戏原声"></select></label><button class="ghost" id="original-voice-play">播放原声</button><button class="ghost" id="original-voice-toggle">暂停 / 继续</button><button class="ghost" id="original-voice-stop">停止</button><p class="tiny" id="original-voice-status" role="status">未播放 · 台词来自对应原作脚本</p></section>
+          <div class="music-now" id="musicNow">未选择</div><section class="music-controls original-voice-controls"><label>瑞人原声<select id="original-voice" aria-label="瑞人游戏原声"></select></label><button class="ghost" id="original-voice-play">播放原声</button><button class="ghost" id="original-voice-toggle">暂停 / 继续</button><button class="ghost" id="original-voice-stop">停止</button><p class="tiny" id="original-voice-status" role="status">未播放 · 台词来自对应原作脚本</p></section>
           <div class="music-list" id="musicList"></div>
           <div class="music-controls">
             <button id="bgmToggle" class="ghost">播放 / 暂停</button>
@@ -344,5 +344,7 @@
 
 <script src="app.js?v=6.7"></script>
 <script src="../js/original-voice-panel.js"></script>
+<script src="../js/mizuhito-portrait.js"></script>
+<script src="../js/mizuhito-panels.js"></script>
 </body>
 </html>
