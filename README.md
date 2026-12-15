@@ -1,6 +1,6 @@
 # 蝶之毒华之锁.伴侣
 
-在既有 EmptyBox 项目中原位改造，保留 UIKit + Swift + WKWebView、紫灰主题及聊天、设置、存档架构。当前版本 1.0（build33），单角色为野宫瑞人。独立 Bundle ID 为 `com.lily.mizuhito.companion`，可与原空盒子并存，不再覆盖原应用。两个应用的本机存档及 API Key 不会自动共享；安装前可在旧版导出备份。
+在既有 EmptyBox 项目中原位改造，保留 UIKit + Swift + WKWebView、紫灰主题及聊天、设置、存档架构。当前版本 1.0（build34），单角色为野宫瑞人。独立 Bundle ID 为 `com.lily.mizuhito.companion`，可与原空盒子并存，不再覆盖原应用。两个应用的本机存档及 API Key 不会自动共享；安装前可在旧版导出备份。
 
 ## 私有资源注入
 公开仓库不包含游戏立绘、场景、音乐、配音、剧情语料或用户 DOCX 正文。缺少私有资源时检查失败，不使用占位素材冒充成品。
@@ -45,7 +45,7 @@
 IPA 使用 ad-hoc 签名结构，无需开发者账号或 provisioning profile；Mach-O 签名结构已通过构建机检查，不代表目标设备安装已验证。
 
 ## 输出
-macOS 构建输出 `dist/Mizuhito-1.0-build33-iOS16.6.ipa`、`SHA256SUMS.txt`、`ipa-verification.json`。最低系统为 iOS16.6，保留 build31 对旧 Foundation 缺失符号的修复。实际测试与发布结果见 `docs/BUILD33.md`。
+macOS 构建输出 `dist/Mizuhito-1.0-build34-iOS16.6.ipa`、`SHA256SUMS.txt`、`ipa-verification.json`。最低系统为 iOS16.6，保留 build31 对旧 Foundation 缺失符号的修复。实际测试与发布结果见 `docs/BUILD33.md`。
 
-## build33 配音与音乐
+## build34 配音与音乐
 网易云与本地导入改用正确的原生方法；剧情/日程接入口型；原画闭口/张口帧已核对；睡眠默认睁眼并可切换。配音在文字显示时预取，长句分段和重复台词缓存减少额外等待，真实网络耗时尚未测试。资源更新使用 {"items": 522, "original_memories": 39, "CG": 39, "mouth_frames": 112, "portrait": 1}，输出私有 v3 包。

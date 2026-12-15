@@ -1475,7 +1475,11 @@
     const ltHtml = lt.length
       ? lt.map((m, i) => `<li>${escapeHtml(m.t)} <button class="btn small ghost" data-del="${i}">删除</button></li>`).join('')
       : '<li>（还没有长期记忆，多聊几次他就会记住你的事了）</li>';
-    const prefs = (Store.profile().prefs || []).map((v, i) => `<li>${escapeHtml(PREF_ITEMS[i][0])} <b>${escapeHtml(v)}</b></li>`).join('');
+    // Old installs can retain preference values even when this single-character build has no labels.
+    const prefs = (Array.isArray(Store.profile().prefs) ? Store.profile().prefs : []).map((v, i) => {
+      const label = PREF_ITEMS[i]?.[0] || `偏好 ${i + 1}`;
+      return `<li>${escapeHtml(label)} <b>${escapeHtml(v)}</b></li>`;
+    }).join('');
     const notes = Object.entries(Store.profile().names || {}).map(([k, v]) => `<li>${escapeHtml((C[k] && C[k].name) || k)} 叫你 <b>${escapeHtml(v)}</b></li>`).join('');
     el.modalBody.innerHTML = `
       <div class="mem-head">他已记住的关于你的事</div>
@@ -1709,19 +1713,15 @@
       }
       box.innerHTML = '<div style="font-size:12px;letter-spacing:3px;color:#b49cff">蝶之毒 华之锁</div>' +
         '<h2 style="margin:10px 0 8px;font-size:22px">页面没能正常启动</h2>' +
-        '<p style="color:#a8a0be;margin:0 0 16px">' + String(msg || '未知错误') + '</p>' +
-        '<p style="color:#a8a0be;margin:0 0 10px">可以试试：</p>' +
-        '<ol style="color:#cfc8e6;padding-left:20px;margin:0 0 18px">' +
-        '<li>点“重新加载”重试当前页面</li>' +
-        '<li>检查设备剩余空间和网络，不要卸载或清空存档</li>' +
-        '<li>仍不行请保留错误截图，便于定位问题</li></ol>' +
+        '<p style="color:#a8a0be;margin:0 0 16px">' + escapeHtml(msg || '未知错误') + '</p>' +
+        '<p style="color:#a8a0be;margin:0 0 10px">可重新加载当前页面；如果仍然出现，请截图反馈。</p>' +
         '<button onclick="location.reload()" style="padding:12px 22px;border:0;border-radius:12px;' +
         'background:#7b5cff;color:#fff;font-size:15px">重新加载</button>';
     } catch (e) {}
   }
 
   window.addEventListener('error', function (e) {
-    if (e && e.message) showFatal('脚本错误：' + e.message);
+    if (e && (e.message || e.filename)) showFatal('脚本错误：' + (e.message || 'Script error') + (e.filename ? ' · ' + String(e.filename).split('/').pop() + ':' + e.lineno : ''));
   });
   window.addEventListener('unhandledrejection', function (e) {
     const r = e && e.reason;
