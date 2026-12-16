@@ -1807,6 +1807,8 @@
     recordStartedAt: 0,
     speechStartedAt: 0,
     measureBusy: false,
+    levelErrors: 0,
+    resumeStatus: "",
     processing: false,
     muted: false,
     timer: null,
@@ -1965,11 +1967,11 @@
 
   async function callStopRecorder() {
     if(!callState.recorder)return;callState.recorder=null;
-    try {const wav=await IOSCompanion.recordStop();if(callState.active)await callProcessVoice(wav);}catch(error){if(callState.active)callSetStatus(error.message);}
+    try {const wav=await IOSCompanion.recordStop();if(callState.active)await callProcessVoice(wav);}catch(error){if(callState.active){callState.resumeStatus="录音读取失败："+(error.message||"请再说一次");callSetStatus(callState.resumeStatus);void callStartRecorder();}}
   }
   async function callStartRecorder() {
     if(!callState.active||callState.processing||callState.recorder)return;
-    try {await IOSCompanion.recordStart();callState.recorder={state:'recording'};callState.recordStartedAt=Date.now();callState.speechStartedAt=0;$("callTalk").textContent="结束本句";callSetStatus("我在听，说话后会自动识别");}
+    try {await IOSCompanion.recordStart();callState.recorder={state:'recording'};callState.recordStartedAt=Date.now();callState.speechStartedAt=0;callState.levelErrors=0;$("callTalk").textContent="结束本句";callSetStatus(callState.resumeStatus||"我在听，说话后停顿会自动回复");}
     catch(error){callSetStatus(error.message);}
   }
   async function callProcessVoice(blob) {
@@ -1985,8 +1987,8 @@
       const text = await transcribeVoice(wav);
       if (!callState.active || run !== callState.run) return;
       if (!text) {
-        callSetStatus("我没听清，再说一次。");
-        setTimeout(() => { if (callState.active) callSetStatus("我在听"); }, 900);
+        callState.resumeStatus="没识别到语音，请再说一次或点“结束本句”";
+        callSetStatus(callState.resumeStatus);
         return;
       }
       callAddLine(text, "user");
@@ -2007,12 +2009,13 @@
       callSetStatus("他正在说……");
       await callSpeak(character, ai);
       if (!callState.active || run !== callState.run) return;
-      callSetStatus("我在听");
+      callState.resumeStatus="";
+      callSetStatus("我在听，说话后停顿会自动回复");
       maybeUpdateMemory(character);
     } catch (e) {
       if (callState.active && run === callState.run) {
-        callSetStatus(e && e.message ? e.message : "通话出了点问题");
-        setTimeout(() => { if (callState.active) callSetStatus("我在听"); }, 1400);
+        callState.resumeStatus=e && e.message ? e.message : "通话出了点问题";
+        callSetStatus(callState.resumeStatus);
       }
     } finally {
       callState.processing = false;
@@ -2027,11 +2030,12 @@
     if (!callState.active || callState.processing || callState.muted || !callState.recorder || callState.measureBusy) return;
     callState.measureBusy=true;
     let level;
-    try { level=Number(await IOSCompanion.recordLevel()); }
-    catch (_) { return; }
+    try { level=Number(await IOSCompanion.recordLevel());callState.levelErrors=0; }
+    catch (error) { callState.levelErrors++;if(callState.levelErrors===3)callSetStatus("自动检测暂不可用；说完点“结束本句”发送");return; }
     finally { callState.measureBusy=false; }
     const now = Date.now();
-    if (level > -42) {
+    // Peak-assisted native metering plus a quieter threshold handles soft speech on distant/quiet mics.
+    if (level > -58) {
       callState.silenceAt = 0;
       callState.speechFrames += 1;
       if (!callState.speaking && callState.speechFrames >= 3) {
@@ -2042,9 +2046,9 @@
     } else if (callState.speaking) {
       callState.speechFrames = 0;
       if (!callState.silenceAt) callState.silenceAt = now;
-      const enoughSpeech=now-callState.speechStartedAt>450;
+      const enoughSpeech=now-callState.speechStartedAt>280;
       const tooLong=now-callState.recordStartedAt>25000;
-      if ((now-callState.silenceAt>1100&&enoughSpeech)||tooLong) {
+      if ((now-callState.silenceAt>750&&enoughSpeech)||tooLong) {
         callState.speaking = false;
         void callStopRecorder();
       }

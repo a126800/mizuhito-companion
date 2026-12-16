@@ -13,7 +13,7 @@ final class RecordingService {
                 self.cancel()
                 do {
                     let session=AVAudioSession.sharedInstance()
-                    try session.setCategory(.playAndRecord,mode:.default,options:[.defaultToSpeaker,.allowBluetooth])
+                    try session.setCategory(.playAndRecord,mode:.voiceChat,options:[.defaultToSpeaker,.allowBluetooth])
                     try session.setActive(true)
                     let file=FileManager.default.temporaryDirectory.appendingPathComponent("emptybox-"+UUID().uuidString+".wav")
                     let settings:[String:Any]=[AVFormatIDKey:kAudioFormatLinearPCM,AVSampleRateKey:16000,AVNumberOfChannelsKey:1,AVLinearPCMBitDepthKey:16,AVLinearPCMIsFloatKey:false,AVLinearPCMIsBigEndianKey:false]
@@ -38,7 +38,8 @@ final class RecordingService {
     func level() -> Double {
         guard let recorder=recorder,recorder.isRecording else { return -160 }
         recorder.updateMeters()
-        return Double(recorder.averagePower(forChannel:0))
+        // Peak tracking catches quiet speech that the averaged meter can miss at the start of a phrase.
+        return max(Double(recorder.averagePower(forChannel:0)),Double(recorder.peakPower(forChannel:0))-8)
     }
     func cancel(){limit?.invalidate();limit=nil;recorder?.stop();recorder=nil;if let file=url{try? FileManager.default.removeItem(at:file)};url=nil}
 }
