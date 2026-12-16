@@ -82,7 +82,7 @@
     copyText: text => notify('clipboard', { text }), copyToClipboard: text => notify('clipboard', { text }),
     openUrl: url => notify('open', { url }),
     async testMiniMax(key) {
-      const result=await request('minimax.tts',{key,text:'测试日语配音。',voice:'Japanese_Anime',model:'speech-02-hd',speed:0.95});
+      const result=await request('minimax.tts',{key,text:'测试日语配音。',voice:'Japanese_IntellectualSenior',model:'speech-02-hd',speed:0.95});
       return result.bytes ? ('音频 '+result.bytes+' bytes') : '已返回音频';
     }
   };

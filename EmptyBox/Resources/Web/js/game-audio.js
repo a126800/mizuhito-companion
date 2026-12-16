@@ -1,7 +1,7 @@
 /* Prepare speech during text rendering, cache repeat lines, and ignore superseded playback. */
 (() => {
   'use strict';
-  const PRESET='Japanese_GentleButler',cache=new Map();
+  const PRESET='Japanese_IntellectualSenior',cache=new Map();
   let run=0,currentAudio=null,currentURL='',nativePlaying=false,lastPrepared=null;
   const normalize=s=>String(s||'').replace(/\[[^\]]*\]|[\s「」『』，。！？、,.!?…]/g,'');
   const bridge=()=>window.IOSCompanion?.request?window.IOSCompanion:window.IOSBridge?.request?window.IOSBridge:null;

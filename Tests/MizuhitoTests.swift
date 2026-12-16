@@ -8,7 +8,7 @@ final class MizuhitoTests:XCTestCase {
     func testApplicationIsIndependentAndVersionOne() {
         XCTAssertEqual(Bundle.main.bundleIdentifier,"com.lily.mizuhito.companion")
         XCTAssertEqual(Bundle.main.object(forInfoDictionaryKey:"CFBundleShortVersionString") as? String,"1.0")
-        XCTAssertEqual(Bundle.main.object(forInfoDictionaryKey:"CFBundleVersion") as? String,"43")
+        XCTAssertEqual(Bundle.main.object(forInfoDictionaryKey:"CFBundleVersion") as? String,"44")
     }
     func testBundledSingleCharacterAndOriginalAssets()throws {
         let html=try String(contentsOf:root.appendingPathComponent("index.html"),encoding:.utf8)
