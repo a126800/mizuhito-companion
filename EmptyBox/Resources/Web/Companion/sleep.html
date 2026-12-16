@@ -192,6 +192,8 @@
   $('sleep-eyes').onclick=()=>{sleepEyesClosed=!sleepEyesClosed;$('sleep-sprite').src='../GamePrivate/sprites/kimono/'+(sleepEyesClosed?'okfine':'normal')+'.webp';$('sleep-eyes').textContent=sleepEyesClosed?'睁眼陪伴':'闭眼休息';};
   function applyChar() {
     const bg = $("bg");
+    // Custom scenery is a wallpaper-only mode; restore the character on built-in backgrounds.
+    $("sleep-sprite").hidden = !!wallpapers[char+"_custom"];
     bg.onerror = () => { $("room").classList.add("no-bg"); };
     bg.onload = () => { $("room").classList.remove("no-bg"); };
     bg.src = wallpapers[char+"_custom"] || (wallpapers[char] ? CHARACTERS[char].alt : CHARACTERS[char].bg);
