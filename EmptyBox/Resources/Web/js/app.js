@@ -27,6 +27,7 @@
     const m = e && e.reason && e.reason.message ? e.reason.message : String(e && e.reason);
     window.__lastError = 'rejection: ' + m;
   });
+  document.addEventListener('game-voice-state',e=>{if(e.detail?.phase==='translation-fallback')toast(e.detail.error);});
 
   let current = null;
   let pendingEscort = false;

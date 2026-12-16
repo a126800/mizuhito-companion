@@ -103,6 +103,7 @@
     clearTimeout(toast._t);
     toast._t = setTimeout(() => { el.hidden = true; }, 2800);
   }
+  document.addEventListener('game-voice-state',e=>{if(e.detail?.phase==='translation-fallback')toast(e.detail.error);});
   function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
 
   function normalizeBirthday(value) {
@@ -903,7 +904,7 @@
       renderMessages();
       animateAssistant(list[list.length - 1]).catch(() => {});
       setSprite("mizuhito", "worry");
-      if (state.voiceOn) speakReply("mizuhito", list.join(" "));
+      if (state.voiceOn) void speakReply("mizuhito", list.join(" ")).catch(e=>toast(e.message||"配音失败"));
     } else {
       state.unread.load = (state.unread.load || 0) + list.length;
       renderHomeUnread();
