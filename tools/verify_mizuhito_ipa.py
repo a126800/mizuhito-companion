@@ -4,7 +4,7 @@ def verify(path):
  with zipfile.ZipFile(path) as z:
   assert z.testzip() is None;prefix='Payload/EmptyBox.app/';info=plistlib.loads(z.read(prefix+'Info.plist'))
   assert info['CFBundleDisplayName']=='蝶之毒华之锁.伴侣';assert info['CFBundleIdentifier']=='com.lily.mizuhito.companion'
-  assert info['CFBundleShortVersionString']=='1.0';assert info['CFBundleVersion']=='35';assert info.get('CFBundleIcons')
+  assert info['CFBundleShortVersionString']=='1.0';assert info['CFBundleVersion']=='36';assert info.get('CFBundleIcons')
   assert not any('three-person' in n or '/assets/chars/' in n or '/Companion/full/' in n for n in z.namelist())
   manifest=json.loads(z.read(prefix+'Web/GamePrivate/manifest.json'))
   for row in manifest['items']:assert hashlib.sha256(z.read(prefix+'Web/GamePrivate/'+row['path'])).hexdigest()==row['sha256']
