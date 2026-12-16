@@ -11,7 +11,7 @@
       const native = window.webkit?.messageHandlers?.emptybox;
       if (!native) { reject(new Error('此功能需要 iOS 应用原生桥接')); return; }
       const id = String(++serial);
-      const timer = setTimeout(() => { pending.delete(id); reject(new Error('原生请求超时')); }, ['http','http.request','minimax.tts'].includes(action) ? 190000 : action==='voice.play' ? 240000 : ['netease.login','persona.export','state.export','scene.background.import'].includes(action) ? 900000 : action==='netease.favorites' ? 180000 : action==='netease.play' ? 65000 : 35000);
+      const timer = setTimeout(() => { pending.delete(id); reject(new Error('原生请求超时')); }, ['http','http.request','minimax.tts'].includes(action) ? 190000 : action==='speech.authorize' ? 180000 : action==='voice.play' ? 240000 : ['netease.login','persona.export','state.export','scene.background.import'].includes(action) ? 900000 : action==='netease.favorites' ? 180000 : action==='netease.play' ? 65000 : 35000);
       pending.set(id, { resolve, reject, timer });
       try { native.postMessage({ id, action, args }); }
       catch (error) { clearTimeout(timer); pending.delete(id); reject(error); }

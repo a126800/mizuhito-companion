@@ -35,6 +35,18 @@ final class RecordingService {
         guard bytes.count>44 else { throw NSError(domain:"Recording",code:3,userInfo:[NSLocalizedDescriptionKey:"录音为空"]) }
         return ["data":bytes.base64EncodedString(),"type":"audio/wav","bytes":bytes.count]
     }
+    func stopForSpeech(completion: @escaping (Result<URL,Error>) -> Void) {
+        guard let file=url,recorder != nil else {
+            completion(.failure(NSError(domain:"Recording",code:2,userInfo:[NSLocalizedDescriptionKey:"当前没有录音"])))
+            return
+        }
+        recorder?.stop();limit?.invalidate();limit=nil;recorder=nil;url=nil
+        do {
+            let bytes=try Data(contentsOf:file)
+            guard bytes.count>44 else { throw NSError(domain:"Recording",code:3,userInfo:[NSLocalizedDescriptionKey:"录音为空"]) }
+            completion(.success(file))
+        } catch { try? FileManager.default.removeItem(at:file);completion(.failure(error)) }
+    }
     func level() -> Double {
         guard let recorder=recorder,recorder.isRecording else { return -160 }
         recorder.updateMeters()

@@ -114,6 +114,8 @@
     async recordStart(){return request('record.start');},
     async recordStop(){const result=await request('record.stop');return new Blob([Uint8Array.from(atob(result.data),c=>c.charCodeAt(0))],{type:'audio/wav'});},
     async recordLevel(){return Number(await request('record.level'));},
+    async speechAuthorize(){return !!(await request('speech.authorize'));},
+    async recordTranscribe(){const result=await request('record.transcribe');return String(result.text||'').trim();},
     async recordCancel(){return request('record.cancel');},
     async idle(active){return request('idle',{active:!!active});}
   };

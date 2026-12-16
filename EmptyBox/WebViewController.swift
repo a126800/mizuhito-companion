@@ -36,6 +36,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
     private let seedSession=UUID().uuidString
     private var onCompanionClose: (([String:Any]?) -> Void)?
     private let recording = RecordingService()
+    private let speechRecognition = SpeechRecognitionService()
     private lazy var backgroundMusic:BackgroundMusicService={
         let service=BackgroundMusicService()
         service.progress={[weak self]state in self?.javascript(function:"window.__iosBgmState",value:state)}
@@ -123,7 +124,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
     // End the old screen's audio before another character can be opened.
     func stopCompanionPlayback() {
         companionClosed=true
-        backgroundMusic.stop();recording.cancel();stopVoice();media.clear()
+        backgroundMusic.stop();recording.cancel();speechRecognition.cancel();stopVoice();media.clear()
         webView?.evaluateJavaScript("document.querySelectorAll('audio,video').forEach(m=>{m.pause();m.removeAttribute('src');m.load();});")
     }
     override func viewDidAppear(_ animated: Bool) {
@@ -352,7 +353,17 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         case "record.start": recording.start{ok,error in self.reply(id,result:ok,error:error)}
         case "record.stop": do{reply(id,result:try recording.stop())}catch{reply(id,error:error.localizedDescription)}
         case "record.level": reply(id,result:recording.level())
-        case "record.cancel": recording.cancel();reply(id,result:true)
+        case "speech.authorize": speechRecognition.authorize{allowed,error in self.reply(id,result:allowed,error:error)}
+        case "record.transcribe": recording.stopForSpeech{result in
+            switch result {
+            case .failure(let error): self.reply(id,error:error.localizedDescription)
+            case .success(let file): self.speechRecognition.transcribe(file:file){text,error in
+                try? FileManager.default.removeItem(at:file)
+                if let text { self.reply(id,result:["text":text]) } else { self.reply(id,error:error ?? "语音识别失败，请再试一次") }
+            }
+            }
+        }
+        case "record.cancel": recording.cancel();speechRecognition.cancel();reply(id,result:true)
         case "media.state":do{try media.update(args);reply(id,result:true)}catch{reply(id,error:error.localizedDescription)}
         case "netease.login":
             guard presentedViewController == nil else{reply(id,error:"请先关闭当前弹窗");return}

@@ -357,7 +357,7 @@
 
   function takePlayerToLoad(){}
 
-  async function askAI(character) {
+  async function askAI(character, options = {}) {
     const profile = state.profile;
     if (!profile.apiKey) return window.CompanionLocalReply ? window.CompanionLocalReply(character,(state.chats[character]||[]).at(-1)?.text||"") : "[emotion:normal]……我在听。";
     const history = state.chats[character] || [];
@@ -395,6 +395,7 @@
     }
     const res = await fetch(endpoint(profile.baseUrl), {
       method: "POST",
+      signal: options.signal,
       headers: {
         "Content-Type": "application/json",
         "Authorization": "Bearer " + profile.apiKey,
@@ -1722,20 +1723,7 @@
     reader.readAsDataURL(file);
   }
 
-  async function transcribeVoice(blob) {
-    const profile = state.profile;
-    if (!profile.apiKey) throw new Error("没有 DeepSeek Key。");
-    const fd = new FormData();
-    fd.append("file", blob, "voice.wav");
-    const res = await fetch("https://api.deepseek.com/v1/tools/asr", {
-      method: "POST",
-      headers: { "Authorization": "Bearer " + profile.apiKey },
-      body: fd,
-    });
-    if (!res.ok) throw new Error("语音识别失败（HTTP " + res.status + "）");
-    const data = await res.json();
-    return String(data.text || "").trim();
-  }
+  async function transcribeVoice(){return IOSCompanion.recordTranscribe();}
 
   function encodeWav(buffer) {
     const source = buffer.getChannelData(0);
@@ -1782,12 +1770,12 @@
     if (state.recording) {
       state.recording=false;$("micBtn").textContent="🎙";$("micBtn").classList.remove("recording");
       try {
-        const wav=await IOSCompanion.recordStop();toast("正在识别语音……");
-        const text=await transcribeVoice(wav);if(!text)throw new Error("没有识别到内容");
+        toast("正在使用 iPhone 中文识别……");
+        const text=await IOSCompanion.recordTranscribe();if(!text)throw new Error("没有识别到内容");
         $("input").value=text;$("input").focus();
       }catch(error){toast(error.message||"录音识别失败");}return;
     }
-    try {await IOSCompanion.recordStart();state.recording=true;$("micBtn").textContent="■";$("micBtn").classList.add("recording");}
+    try {await IOSCompanion.speechAuthorize();await IOSCompanion.recordStart();state.recording=true;$("micBtn").textContent="■";$("micBtn").classList.add("recording");}
     catch(error){toast(error.message||"麦克风不可用");}
   }
 
@@ -1809,6 +1797,8 @@
     measureBusy: false,
     levelErrors: 0,
     resumeStatus: "",
+    turnAbort: null,
+    starting: false,
     processing: false,
     muted: false,
     timer: null,
@@ -1966,25 +1956,31 @@
   async function callSpeak(character,text){if(!state.voiceOn)return;const restart=callState.active&&!!callState.recorder;if(restart){callState.recorder=null;await IOSCompanion.recordCancel().catch(()=>{});}try{await GameAudio.speak(text,{minimaxKey:state.profile.minimaxKey,modelKey:state.profile.apiKey,modelBase:state.profile.baseUrl,modelName:state.profile.model});}finally{if(restart&&callState.active&&!callState.processing)void callStartRecorder();}}
 
   async function callStopRecorder() {
-    if(!callState.recorder)return;callState.recorder=null;
-    try {const wav=await IOSCompanion.recordStop();if(callState.active)await callProcessVoice(wav);}catch(error){if(callState.active){callState.resumeStatus="录音读取失败："+(error.message||"请再说一次");callSetStatus(callState.resumeStatus);void callStartRecorder();}}
+    if(!callState.recorder||callState.processing)return;
+    const run=callState.run;callState.recorder=null;callState.processing=true;
+    callSetStatus("正在识别你的中文……");
+    try {
+      const text=await IOSCompanion.recordTranscribe();
+      if(!callState.active||run!==callState.run||callState.muted)return;
+      await callProcessVoice(text,run);
+    }catch(error){
+      if(callState.active&&run===callState.run){callState.resumeStatus="语音识别："+(error.message||"请再说一次");callSetStatus(callState.resumeStatus);}
+    }finally{
+      if(run===callState.run){callState.processing=false;callState.silenceAt=0;callState.speaking=false;callState.speechFrames=0;callState.recordStartedAt=0;if(callState.active&&!callState.muted)void callStartRecorder();}
+    }
   }
   async function callStartRecorder() {
-    if(!callState.active||callState.processing||callState.recorder)return;
-    try {await IOSCompanion.recordStart();callState.recorder={state:'recording'};callState.recordStartedAt=Date.now();callState.speechStartedAt=0;callState.levelErrors=0;$("callTalk").textContent="结束本句";callSetStatus(callState.resumeStatus||"我在听，说话后停顿会自动回复");}
-    catch(error){callSetStatus(error.message);}
+    if(!callState.active||callState.muted||callState.processing||callState.recorder||callState.starting)return;
+    const run=callState.run;callState.starting=true;
+    try {await IOSCompanion.recordStart();if(!callState.active||run!==callState.run||callState.muted){await IOSCompanion.recordCancel().catch(()=>{});return;}callState.recorder={state:'recording'};callState.recordStartedAt=Date.now();callState.speechStartedAt=0;callState.levelErrors=0;callState.speechFrames=0;$("callTalk").textContent="结束本句";callSetStatus(callState.resumeStatus||"我在听，说话后停顿会自动回复");}
+    catch(error){if(run===callState.run)callSetStatus("麦克风："+error.message);}
+    finally{if(run===callState.run)callState.starting=false;}
   }
-  async function callProcessVoice(blob) {
-    if (!callState.active || callState.processing) return;
-    const run = callState.run;
-    callState.processing = true;
-    callSetStatus("正在听清……");
+  async function callProcessVoice(text,run) {
+    if (!callState.active || run!==callState.run) return;
+    let stage="回复服务",deadline=null;
     try {
-      const ctx = new AudioContext();
-      const decoded = await ctx.decodeAudioData(await blob.arrayBuffer());
-      const wav = encodeWav(decoded);
-      await ctx.close();
-      const text = await transcribeVoice(wav);
+      text=String(text||'').trim();
       if (!callState.active || run !== callState.run) return;
       if (!text) {
         callState.resumeStatus="没识别到语音，请再说一次或点“结束本句”";
@@ -1998,7 +1994,10 @@
       history.push({ role: "user", text, ts: Date.now() });
       saveChats();
       if (state.current === character) renderMessages();
-      const ai = await askAI(character);
+      const controller=new AbortController();callState.turnAbort=controller;
+      deadline=setTimeout(()=>controller.abort(),35000);
+      const ai = await askAI(character,{signal:controller.signal});
+      clearTimeout(deadline);deadline=null;callState.turnAbort=null;
       if (!callState.active || run !== callState.run) return;
       history.push({ role: "assistant", text: ai, ts: Date.now() });
       saveChats();
@@ -2007,6 +2006,7 @@
         .map((s) => s.text).join("\n").trim() || "……";
       callAddLine(shown, "assistant");
       callSetStatus("他正在说……");
+      stage="回复配音";
       await callSpeak(character, ai);
       if (!callState.active || run !== callState.run) return;
       callState.resumeStatus="";
@@ -2014,15 +2014,11 @@
       maybeUpdateMemory(character);
     } catch (e) {
       if (callState.active && run === callState.run) {
-        callState.resumeStatus=e && e.message ? e.message : "通话出了点问题";
+        callState.resumeStatus=stage+"："+(e?.name==='AbortError'?"请求超时，请再试一次":e?.message||"请求失败");
         callSetStatus(callState.resumeStatus);
       }
     } finally {
-      callState.processing = false;
-      callState.silenceAt = 0;
-      callState.speaking = false;
-      callState.recordStartedAt = 0;
-      if(callState.active&&!callState.muted)void callStartRecorder();
+      clearTimeout(deadline);if(run===callState.run)callState.turnAbort=null;
     }
   }
 
@@ -2077,6 +2073,7 @@
     callState.speaking = false;
     callState.speechFrames = 0;
     callState.silenceAt = 0;
+    callState.starting=false;callState.measureBusy=false;callState.resumeStatus="";
     callState.startedAt = Date.now();
     $("callOverlay").hidden = false;
     $("callName").textContent = CHARACTERS[character].name;
@@ -2093,8 +2090,10 @@
     $("callQuality").textContent = "正在连接";
     callSetStatus("正在接通……");
     callBeep();
+    const authorizationRun=callState.run;
     try {
-      await IOSCompanion.recordStart();await IOSCompanion.recordCancel();
+      await IOSCompanion.speechAuthorize();
+      if(!callState.active||callState.run!==authorizationRun)return;
       callState.timer=setInterval(()=>{
         const sec=Math.floor((Date.now()-callState.startedAt)/1000);$("callTimer").textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');
       },1000);
@@ -2102,16 +2101,16 @@
       await callStartRecorder();
       callState.monitor=setInterval(()=>void callMonitorTick(),180);
       if(opts.opening){callAddLine(opts.opening,'assistant');await callSpeak(character,opts.opening);}
-    }catch(error){callSetStatus(error.message);toast(error.message);setTimeout(hangupCall,1500);}
+    }catch(error){if(authorizationRun===callState.run){callSetStatus("通话授权："+error.message);toast(error.message);}}
   }
 
   function hangupCall() {
-    IOSCompanion.recordCancel().catch(()=>{});
     callState.active = false;
     callState.run += 1;
+    callState.turnAbort?.abort();callState.turnAbort=null;callState.starting=false;callState.recorder=null;
+    IOSCompanion.recordCancel().catch(()=>{});
     clearInterval(callState.timer);
     clearInterval(callState.monitor);
-    callStopRecorder();
     try { if (callState.stream) callState.stream.getTracks().forEach((t) => t.stop()); } catch (e) {}
     try { if (callState.ctx) callState.ctx.close(); } catch (e) {}
     try { speechSynthesis.cancel(); } catch (e) {}
@@ -2135,7 +2134,9 @@
     }
     if (callState.muted) {
       callState.speaking = false;
-      callStopRecorder();
+      callState.recorder=null;callState.turnAbort?.abort();IOSCompanion.recordCancel().catch(()=>{});
+    }else if(!callState.processing){
+      void callStartRecorder();
     }
     $("callMute").classList.toggle("off", callState.muted);
     $("callMute").textContent = callState.muted ? "🔇" : "🎙";
