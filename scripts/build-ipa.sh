@@ -18,7 +18,7 @@ STAGE=$(mktemp -d)
 trap 'rm -rf "$STAGE"' EXIT
 mkdir -p "$STAGE/Payload"
 ditto "$APP" "$STAGE/Payload/EmptyBox.app"
-OUT="$PWD/dist/Mizuhito-1.0-build37-iOS16.6.ipa"
+OUT="$PWD/dist/Mizuhito-1.0-build38-iOS16.6.ipa"
 if [ -f "$OUT" ]; then mv "$OUT" "$OUT.previous"; fi
 (cd "$STAGE" && /usr/bin/zip -qry "$OUT" Payload)
 python3 tools/verify_mizuhito_ipa.py "$OUT" --out dist/ipa-verification.json

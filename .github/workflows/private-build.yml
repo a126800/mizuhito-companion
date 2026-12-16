@@ -39,7 +39,7 @@ jobs:
         run: |
           set -euo pipefail
           gh release create "ipa-${{ github.run_number }}" \
-            dist/Mizuhito-1.0-build37-iOS16.6.ipa dist/SHA256SUMS.txt \
+            dist/Mizuhito-1.0-build38-iOS16.6.ipa dist/SHA256SUMS.txt \
             --repo "$GITHUB_REPOSITORY" \
             --title "Private IPA build #${{ github.run_number }}" \
             --notes "Ad-hoc ARM64 IPA from commit $GITHUB_SHA. Game assets remain in this private repository."
@@ -48,7 +48,7 @@ jobs:
         continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
-          name: mizuhito-private-build37
+          name: mizuhito-private-build38
           path: |
             dist/
             build/logs/
